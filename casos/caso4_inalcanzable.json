@@ -1,0 +1,13 @@
+{
+  "nombre": "C4. Objetivo inalcanzable",
+  "tipo": "grafo",
+  "inicio": "A",
+  "objetivo": "Z",
+  "criterio": "menos_pasos",
+  "grafo": {
+    "A": [{"destino": "B", "costo": 1}],
+    "B": [{"destino": "C", "costo": 1}],
+    "C": [{"destino": "B", "costo": 1}],
+    "Z": []
+  }
+}

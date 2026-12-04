@@ -1,0 +1,14 @@
+{
+  "nombre": "C2. Grafo ponderado con heurística engañosa",
+  "tipo": "grafo",
+  "inicio": "A",
+  "objetivo": "H",
+  "criterio": "menor_costo",
+  "grafo": {
+    "A": [{"destino": "B", "costo": 1}, {"destino": "C", "costo": 3}],
+    "B": [{"destino": "H", "costo": 20}],
+    "C": [{"destino": "H", "costo": 1}],
+    "H": []
+  },
+  "heuristica": {"A": 5, "B": 0, "C": 10, "H": 0}
+}

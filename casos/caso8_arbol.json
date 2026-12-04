@@ -1,0 +1,14 @@
+{
+  "nombre": "C8. Árbol sin costos (formato de listas del manual)",
+  "tipo": "arbol",
+  "inicio": "A",
+  "objetivo": "D",
+  "criterio": "menos_pasos",
+  "grafo": {
+    "A": ["B", "C"],
+    "B": ["A", "D"],
+    "C": ["A", "E"],
+    "D": ["B"],
+    "E": ["C"]
+  }
+}

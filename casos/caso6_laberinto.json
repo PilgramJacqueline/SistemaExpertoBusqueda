@@ -1,0 +1,14 @@
+{
+  "nombre": "C6. Laberinto con heurística Manhattan",
+  "tipo": "laberinto",
+  "criterio": "menos_pasos",
+  "matriz": [
+    "S000111",
+    "1110101",
+    "0000101",
+    "0111101",
+    "0000001",
+    "1111101",
+    "000000M"
+  ]
+}
