@@ -1,147 +1,67 @@
-"""Ejecuta los ocho casos, genera evidencia real, tablas Markdown y figuras.
+"""Ejecuta los experimentos sugeridos para cada ejemplo y guarda la evidencia en evidencias/.
 
-Uso:
+Uso (desde la carpeta del proyecto):
     python scripts/ejecutar_experimentos.py
+
+Genera, por cada caso y algoritmo, la tabla de iteraciones en CSV y un JSON
+con resultados, comparación y conclusión. Sirve para reproducir las
+evidencias del reporte sin abrir la interfaz.
 """
 
 from __future__ import annotations
 
+import csv
 import json
 import sys
-from datetime import date
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(RAIZ))
 
-from motor import experimentos as exp_mod  # noqa: E402
-from motor import preguntas as preg_mod  # noqa: E402
-from motor import validacion as val_mod  # noqa: E402
-from motor import visualizacion as vis  # noqa: E402
-from motor.base_conocimiento import inferir  # noqa: E402
+from sistema_experto import servicio  # noqa: E402
 
-CASOS = sorted((RAIZ / "casos").glob("*.json"))
-FIGURAS = RAIZ / "reporte" / "figuras"
-TABLAS = RAIZ / "reporte" / "tablas"
-
-
-def preparar_caso(datos: dict):
-    """Valida, responde automáticamente lo que falta (modo CLI) y vuelve a analizar."""
-    validacion = val_mod.analizar(datos)
-    criterio = datos.get("criterio") or (
-        "optimizacion" if validacion.tipo_problema == "optimizacion" else None
-    )
-    preguntas = preg_mod.construir_preguntas(validacion, datos, criterio)
-    respuestas = {p.id: preg_mod.respuesta_por_defecto(p) for p in preguntas}
-    datos_resueltos = preg_mod.apply_respuestas(datos, respuestas)
-    validacion = val_mod.analizar(datos_resueltos)
-    hechos = dict(validacion.hechos)
-    hechos["criterio_usuario"] = datos_resueltos.get("criterio") or criterio
-    return datos_resueltos, validacion, hechos, preguntas, respuestas
+# Respuestas usadas para cada ejemplo (las mismas que se darían en la interfaz).
+RESPUESTAS = {
+    "01_grafo_sin_costos_no_dirigido.json": {"meta": "pocos_pasos", "inicio": "A", "objetivo": "G"},
+    "02_grafo_sin_costos_dirigido.json": {"meta": "explorar", "inicio": "A", "objetivo": "F"},
+    "03_grafo_ponderado_no_dirigido.json": {"meta": "menor_costo", "inicio": "A", "objetivo": "D"},
+    "04_grafo_ponderado_dirigido.json": {"meta": "menor_costo", "inicio": "S", "objetivo": "G"},
+    "05_grafo_dirigido_con_ciclo.json": {"meta": "explorar"},
+    "06_laberinto_con_salida.json": {"meta": "menor_costo", "inicio": [0, 0], "objetivo": [3, 3]},
+    "07_laberinto_sin_salida.json": {"meta": "pocos_pasos"},
+    "08_grafo_con_heuristica.json": {"meta": "menor_costo"},
+    "09_grafo_heuristica_no_admisible.json": {"meta": "menor_costo"},
+    "10_arbol_no_dirigido_hill_climbing.json": {"meta": "optimizar", "modo": "maximizar", "max_laterales": 2, "reinicios": 3},
+    "11_arbol_dirigido_hill_climbing.json": {"meta": "optimizar", "modo": "maximizar"},
+    "12_optimizacion_paisaje.json": {"modo": "maximizar"},
+    "13_grafo_costo_negativo.json": {"meta": "menor_costo"},
+}
 
 
 def main() -> None:
-    FIGURAS.mkdir(parents=True, exist_ok=True)
-    TABLAS.mkdir(parents=True, exist_ok=True)
-    vis.dibujar_arquitectura(str(FIGURAS / "figura1_arquitectura.png"))
-
-    evidencia = {
-        "fecha": date.today().isoformat(),
-        "sistema": "Sistema experto para selección, ejecución y comparación de algoritmos de búsqueda y optimización",
-        "casos": [],
-        "figuras": [{"id": "figura1", "archivo": "figura1_arquitectura.png",
-                     "titulo": "Arquitectura general del sistema experto (seis módulos)"}],
-    }
-
-    tabla_casos = []
-
-    for archivo in CASOS:
-        datos = json.loads(archivo.read_text(encoding="utf-8"))
-        datos, validacion, hechos, preguntas, respuestas = preparar_caso(datos)
-        recomendacion = inferir(hechos)
-
-        registro = {
-            "archivo": archivo.name,
-            "nombre": datos.get("nombre", archivo.stem),
-            "json": datos,
-            "validacion": validacion.a_dict(),
-            "preguntas": [
-                {"id": p.id, "texto": p.texto, "recomendada": p.recomendada, "campo": p.campo}
-                for p in preguntas
-            ],
-            "respuestas_cli": respuestas,
-            "reglas_activadas": [r.id for r in recomendacion.reglas_activadas],
-            "recomendacion": recomendacion.a_dict(),
-        }
-
-        if validacion.valido and not validacion.faltantes:
-            corrida = exp_mod.correr_experimentos(recomendacion.experimentos, validacion.datos)
-            registro["experimentos"] = corrida["experimentos"]
-            registro["resumen"] = corrida["resumen"]
-            principales = corrida["experimentos"][0]["comparacion"]["filas"]
-            ganador = corrida["experimentos"][0]["comparacion"]["ganador"]
-            tabla_casos.append([
-                archivo.stem.split("_")[0].upper(),
-                datos.get("nombre", "").split(". ")[-1],
-                f"{datos.get('inicio')} -> {datos.get('objetivo')}",
-                ", ".join(recomendacion.experimentos[0].algoritmos),
-                f"{ganador or 'ninguno'}: {recomendacion.experimentos[0].hipotesis}",
-            ])
-
-            if archivo.name.startswith("caso1"):
-                ruta = next((f["Ruta"].split(" -> ") for f in principales
-                             if f["Algoritmo"] == (ganador or "A*") and f["Estado"] == "Éxito"), [])
-                vis.dibujar_grafo(validacion.datos, ruta, str(FIGURAS / "figura2_grafo_c1.png"),
-                                  "Ruta de menor costo en el caso C1")
-                vis.dibujar_comparacion(principales, str(FIGURAS / "figura4_comparacion_c1.png"))
-                evidencia["figuras"].append({"id": "figura2", "archivo": "figura2_grafo_c1.png",
-                                             "titulo": "Ruta obtenida en C1 (A -> H)"})
-                evidencia["figuras"].append({"id": "figura4", "archivo": "figura4_comparacion_c1.png",
-                                             "titulo": "Comparación de expansiones y costo en C1"})
-                traza = next((r for r in corrida["experimentos"][0]["resultados"]
-                              if r["algoritmo"] == "A*"), None)
-                if traza:
-                    vis.dibujar_traza(traza, str(FIGURAS / "figura6_traza_astar.png"))
-                    evidencia["figuras"].append({"id": "figura6", "archivo": "figura6_traza_astar.png",
-                                                 "titulo": "Expansiones acumuladas de A* en C1"})
-
-            if archivo.name.startswith("caso2"):
-                ruta = next((f["Ruta"].split(" -> ") for f in principales
-                             if f["Algoritmo"] == "UCS" and f["Estado"] == "Éxito"), [])
-                vis.dibujar_grafo(validacion.datos, ruta, str(FIGURAS / "figura5_grafo_c2.png"),
-                                  "Ruta de UCS frente a la heurística engañosa (C2)")
-                evidencia["figuras"].append({"id": "figura5", "archivo": "figura5_grafo_c2.png",
-                                             "titulo": "Ruta de UCS en C2 con heurística engañosa"})
-
-            if archivo.name.startswith("caso6"):
-                ruta = next((f["Ruta"].split(" -> ") for f in principales
-                             if f["Estado"] == "Éxito"), [])
-                vis.dibujar_laberinto(validacion.datos, ruta, str(FIGURAS / "figura3_laberinto_c6.png"),
-                                      "Laberinto resuelto con A* (C6)")
-                evidencia["figuras"].append({"id": "figura3", "archivo": "figura3_laberinto_c6.png",
-                                             "titulo": "Laberinto C6 con la ruta obtenida"})
-        else:
-            registro["experimentos"] = []
-            registro["resumen"] = {"total_algoritmos_ejecutados": 0, "total_omitidos": 0, "total_exitosos": 0}
-
-        evidencia["casos"].append(registro)
-        print(f"{archivo.name}: reglas {registro['reglas_activadas']} | "
-              f"recomienda {recomendacion.principal} | "
-              f"errores {len(validacion.errores)}")
-
-    # Tablas reutilizables por el generador del reporte
-    (TABLAS / "tabla_casos.md").write_text(
-        "| Caso | Problema | Inicio/objetivo | Algoritmos | Hipótesis |\n"
-        "|---|---|---|---|---|\n"
-        + "\n".join("| " + " | ".join(celda.replace("|", "/") for celda in fila) + " |"
-                    for fila in tabla_casos),
-        encoding="utf-8",
-    )
-
-    (RAIZ / "reporte" / "evidencias.json").write_text(
-        json.dumps(evidencia, ensure_ascii=False, indent=2), encoding="utf-8"
-    )
-    print("\nEvidencia escrita en reporte/evidencias.json")
+    salida = RAIZ / "evidencias"
+    salida.mkdir(exist_ok=True)
+    for archivo, respuestas in RESPUESTAS.items():
+        contenido = json.loads((RAIZ / "ejemplos_json" / archivo).read_text(encoding="utf-8"))
+        proceso = servicio.procesar(contenido, respuestas)
+        plan = proceso.get("plan")
+        if not plan or not plan["experimento_sugerido"]:
+            print(f"{archivo}: sin experimento aplicable")
+            continue
+        resultado = servicio.ejecutar(contenido, respuestas, plan["experimento_sugerido"])
+        caso = archivo.removesuffix(".json")
+        carpeta = salida / caso
+        carpeta.mkdir(exist_ok=True)
+        (carpeta / "resultado.json").write_text(json.dumps(resultado, ensure_ascii=False, indent=2), encoding="utf-8")
+        for r in resultado["resultados"]:
+            nombre = r["algoritmo"].replace("*", "_estrella").replace(" ", "_").lower()
+            with open(carpeta / f"traza_{nombre}.csv", "w", newline="", encoding="utf-8-sig") as f:
+                escritor = csv.DictWriter(f, fieldnames=r["columnas_traza"])
+                escritor.writeheader()
+                escritor.writerows(r["traza"])
+        favorecido = resultado["comparacion"]["conclusion"]["Algoritmo favorecido"]
+        print(f"{archivo}: {plan['experimento_sugerido']} → {favorecido}")
+    print(f"Evidencias guardadas en {salida}")
 
 
 if __name__ == "__main__":
