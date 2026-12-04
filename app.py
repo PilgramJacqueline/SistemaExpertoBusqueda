@@ -126,14 +126,14 @@ def badge(estado: str) -> str:
     return f'<span class="badge badge-red">{esc(estado)}</span>'
 
 
-st.set_page_config(page_title="Sistema experto de búsqueda", page_icon="🧠", layout="wide")
+st.set_page_config(page_title="Sistema experto de búsqueda", page_icon=None, layout="wide")
 st.markdown(CSS, unsafe_allow_html=True)
 
 st.markdown(
     """
     <div class="hero">
       <div class="hero-eyebrow">FUNDAMENTOS DE INTELIGENCIA ARTIFICIAL · PROYECTO INTEGRADOR</div>
-      <h1>🧠 Sistema experto de búsqueda y optimización</h1>
+      <h1>Sistema experto de búsqueda y optimización</h1>
       <p>De un archivo JSON a una recomendación explicable: valida, infiere, ejecuta y compara.</p>
       <span class="pill">6 módulos</span><span class="pill">7 algoritmos</span>
       <span class="pill">10 reglas IF–THEN</span><span class="pill">8 casos de prueba</span>
@@ -153,7 +153,7 @@ st.markdown(
 # ---------------------------------------------------------------- Módulo 1
 with st.sidebar:
     st.markdown(
-        '<div class="side-brand"><h3>🎛️ Panel de control</h3>'
+        '<div class="side-brand"><h3>Panel de control</h3>'
         '<p>Elige una entrada y ajusta el criterio de selección.</p></div>',
         unsafe_allow_html=True,
     )
@@ -236,11 +236,11 @@ hechos["criterio_usuario"] = datos_resueltos.get("criterio") or criterio_explici
 recomendacion = inferir(hechos)
 
 tabs = st.tabs([
-    "📥 1. Datos",
-    "🔎 2. Validación",
-    "🧩 4. Inferencia",
-    "🧪 5. Trazas",
-    "📊 6. Comparación",
+    "1. Datos",
+    "2. Validación",
+    "4. Inferencia",
+    "5. Trazas",
+    "6. Comparación",
 ])
 
 with tabs[0]:
@@ -295,7 +295,7 @@ with tabs[2]:
         f"<tr class='{'active' if r.id in activadas else ''}'>"
         f"<td><b>{esc(r.id)}</b></td><td>{esc(r.condicion)}</td><td>{esc(r.accion)}</td>"
         f"<td>{esc(r.fundamento)}</td><td>{esc(r.referencia)}</td>"
-        f"<td>{'✔ Activada' if r.id in activadas else '—'}</td></tr>"
+        f"<td>{'Activada' if r.id in activadas else '—'}</td></tr>"
         for r in reglas
     )
     st.markdown(
@@ -331,7 +331,7 @@ with tabs[2]:
     )
 
     puede_ejecutar = validacion.valido and not validacion.faltantes
-    if st.button("▶ Ejecutar experimentos", type="primary", disabled=not puede_ejecutar):
+    if st.button("Ejecutar experimentos", type="primary", disabled=not puede_ejecutar):
         with st.spinner("Ejecutando algoritmos y registrando trazas..."):
             st.session_state["corrida"] = exp_mod.correr_experimentos(
                 recomendacion.experimentos, validacion.datos, con_trazas=True
@@ -355,8 +355,7 @@ with tabs[3]:
                 for resultado in experimento["resultados"]:
                     seguro = (resultado["algoritmo"].replace("*", "Estrella")
                               .replace("/", "_").replace("\\", "_"))
-                    icono = {"Éxito": "✅", "OMITIDO": "⏭️"}.get(resultado["estado_tabla"], "⚠️")
-                    titulo = f"{icono} Traza de {resultado['algoritmo']} — {resultado['estado_tabla']}"
+                    titulo = f"Traza de {resultado['algoritmo']} — {resultado['estado_tabla']}"
                     with st.expander(titulo):
                         if resultado["omitido"]:
                             st.warning(resultado["motivo_omision"])
@@ -369,7 +368,7 @@ with tabs[3]:
                              for t in resultado["traza"]],
                         ), hide_index=True, width="stretch")
                         st.download_button(
-                            f"↓ Traza {resultado['algoritmo']} (CSV)",
+                            f"Descargar traza {resultado['algoritmo']} (CSV)",
                             data=descargar_csv([{"Paso": t["paso"], "Nodo": t["actual"],
                                                  "Frontera": ", ".join(t["frontera"]),
                                                  "g": t["g"], "h": t["h"], "f": t["f"],
@@ -411,7 +410,7 @@ with tabs[4]:
                     f'<div class="value">{esc(comparacion["razon"] or "Sin solución")}</div></div>',
                     unsafe_allow_html=True)
         st.download_button(
-            "↓ Descargar evidencia completa (JSON)",
+            "Descargar evidencia completa (JSON)",
             data=json.dumps(corrida, ensure_ascii=False, indent=2).encode("utf-8"),
             file_name="evidencia_ejecucion.json",
             mime="application/json",
