@@ -193,6 +193,41 @@ def dibujar_comparacion(filas: List[Dict[str, Any]], salida: str, criterio: str 
     return str(destino)
 
 
+def dibujar_diagrama(pasos: List[str], decision: str, salida: str, titulo: str) -> str:
+    """Diagrama de flujo compacto para la sección de funcionamiento de un algoritmo."""
+    fig, ejes = plt.subplots(figsize=(5.4, 0.72 * (len(pasos) + 2)))
+    ejes.set_xlim(0, 10)
+    ejes.set_ylim(0, len(pasos) * 1.5 + 2.2)
+    ejes.axis("off")
+    y = len(pasos) * 1.5 + 1.4
+    caja = FancyBboxPatch((2.0, y), 6.0, 0.75, boxstyle="round,pad=0.08",
+                          linewidth=1.1, edgecolor="#334155", facecolor="#dbeafe")
+    ejes.add_patch(caja)
+    ejes.text(5.0, y + 0.37, "Inicio: recibir JSON", ha="center", va="center", fontsize=9)
+    for i, paso in enumerate(pasos):
+        y -= 1.5
+        color = "#dcfce7" if i % 2 == 0 else "#f1f5f9"
+        caja = FancyBboxPatch((1.2, y), 7.6, 0.85, boxstyle="round,pad=0.08",
+                              linewidth=1.1, edgecolor="#334155", facecolor=color)
+        ejes.add_patch(caja)
+        ejes.text(5.0, y + 0.42, f"{i + 1}. {paso}", ha="center", va="center", fontsize=8.5)
+        ejes.add_patch(FancyArrowPatch((5.0, y + 1.7), (5.0, y + 0.9),
+                                       arrowstyle="->", mutation_scale=11, color="#475569"))
+    y -= 1.15
+    caja = FancyBboxPatch((1.2, y), 7.6, 0.8, boxstyle="round,pad=0.08",
+                          linewidth=1.1, edgecolor="#b45309", facecolor="#fef3c7")
+    ejes.add_patch(caja)
+    ejes.text(5.0, y + 0.4, decision, ha="center", va="center", fontsize=8.5)
+    ejes.add_patch(FancyArrowPatch((5.0, y + 1.5), (5.0, y + 0.85),
+                                   arrowstyle="->", mutation_scale=11, color="#475569"))
+    ejes.set_title(titulo, fontsize=10)
+    fig.tight_layout()
+    destino = _asegurar(salida)
+    fig.savefig(destino, dpi=150, bbox_inches="tight")
+    plt.close(fig)
+    return str(destino)
+
+
 def dibujar_traza(resultado: Dict[str, Any], salida: str) -> str:
     pasos = [t["paso"] for t in resultado.get("traza", [])]
     if not pasos:
