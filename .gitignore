@@ -3,7 +3,7 @@ __pycache__/
 *.egg-info/
 .venv/
 venv/
-.streamlit/
+.streamlit/secrets.toml
 .pytest_cache/
 *.log
 .DS_Store

@@ -63,9 +63,6 @@ CSS = """
 .card {background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:16px 18px;
   box-shadow:0 2px 10px rgba(15,23,42,.04); margin-bottom:12px;}
 .card-title {font-size:.78rem;text-transform:uppercase;letter-spacing:.1em;color:#64748b;font-weight:700;margin-bottom:6px;}
-.badge {display:inline-block;padding:3px 10px;border-radius:999px;font-size:.72rem;font-weight:700;}
-.badge-green {background:#dcfce7;color:#15803d;} .badge-amber {background:#fef3c7;color:#b45309;}
-.badge-red {background:#fee2e2;color:#b91c1c;} .badge-indigo {background:#e0e7ff;color:#4338ca;}
 .status {border-radius:12px;padding:12px 16px;font-size:.9rem;margin-bottom:10px;}
 .status-ok {background:#f0fdf4;border:1px solid #bbf7d0;color:#166534;}
 .status-bad {background:#fef2f2;border:1px solid #fecaca;color:#991b1b;}
@@ -116,14 +113,6 @@ def descargar_csv(filas: List[Dict[str, Any]]) -> bytes:
 
 def esc(valor: Any) -> str:
     return html.escape(str(valor))
-
-
-def badge(estado: str) -> str:
-    if estado == "Éxito":
-        return f'<span class="badge badge-green">{esc(estado)}</span>'
-    if estado == "OMITIDO":
-        return f'<span class="badge badge-amber">{esc(estado)}</span>'
-    return f'<span class="badge badge-red">{esc(estado)}</span>'
 
 
 st.set_page_config(page_title="Sistema experto de búsqueda", page_icon=None, layout="wide")
