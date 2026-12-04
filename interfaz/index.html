@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sistema experto de búsqueda y optimización</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%234f46e5%27/%3E%3Ccircle cx=%2710%27 cy=%2710%27 r=%273%27 fill=%27white%27/%3E%3Ccircle cx=%2722%27 cy=%2714%27 r=%273%27 fill=%27white%27/%3E%3Ccircle cx=%2713%27 cy=%2723%27 r=%273%27 fill=%27white%27/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/static/css/estilos.css">
+</head>
+<body>
+  <header class="cabecera">
+    <div class="marca">
+      <div class="logo" aria-hidden="true"><span></span><span></span><span></span></div>
+      <div>
+        <p class="sobretitulo">Fundamentos de Inteligencia Artificial · Proyecto integrador</p>
+        <h1>Sistema experto de búsqueda y optimización</h1>
+      </div>
+    </div>
+    <button id="btn-reiniciar" class="boton boton-fantasma" type="button" title="Borra todo y empieza con otro archivo">
+      ↺ Reiniciar proceso
+    </button>
+  </header>
+
+  <nav class="pasos" id="pasos" aria-label="Módulos del sistema">
+    <button class="paso activo" data-paso="1"><b>1</b><span>Carga</span></button>
+    <button class="paso" data-paso="2" disabled><b>2</b><span>Validación</span></button>
+    <button class="paso" data-paso="3" disabled><b>3</b><span>Preguntas</span></button>
+    <button class="paso" data-paso="4" disabled><b>4</b><span>Inferencia</span></button>
+    <button class="paso" data-paso="5" disabled><b>5</b><span>Ejecución y trazas</span></button>
+    <button class="paso" data-paso="6" disabled><b>6</b><span>Comparación</span></button>
+    <div class="paso-progreso" id="paso-progreso"></div>
+  </nav>
+
+  <main>
+    <!-- Módulo 1 -->
+    <section class="panel visible" id="panel-1">
+      <div class="panel-titulo">
+        <h2>Módulo 1 · Carga de datos</h2>
+        <p>Sube un archivo <code>.json</code> con un grafo, un árbol, un laberinto o un problema de optimización.</p>
+      </div>
+      <div class="rejilla-2">
+        <div>
+          <label class="zona-carga" id="zona-carga" for="entrada-archivo">
+            <input type="file" id="entrada-archivo" accept=".json,application/json" hidden>
+            <div class="zona-icono" aria-hidden="true">⇪</div>
+            <strong>Arrastra tu archivo aquí</strong>
+            <span>o haz clic para elegirlo</span>
+          </label>
+          <div class="ejemplos">
+            <p class="etiqueta">O prueba un ejemplo de <code>ejemplos_json/</code></p>
+            <div class="chips" id="lista-ejemplos"></div>
+          </div>
+        </div>
+        <div class="tarjeta" id="vista-archivo">
+          <p class="vacio">Aún no hay archivo cargado.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Módulo 2 -->
+    <section class="panel" id="panel-2">
+      <div class="panel-titulo">
+        <h2>Módulo 2 · Análisis y validación</h2>
+        <p>Formato detectado, errores, advertencias y hechos que usará la base de conocimientos.</p>
+      </div>
+      <div id="contenido-validacion"></div>
+    </section>
+
+    <!-- Módulo 3 -->
+    <section class="panel" id="panel-3">
+      <div class="panel-titulo">
+        <h2>Módulo 3 · Preguntas dinámicas</h2>
+        <p>Solo se pregunta lo que falta según los datos detectados y tu objetivo. Las preguntas aparecen por etapas.</p>
+      </div>
+      <div id="contenido-preguntas"></div>
+    </section>
+
+    <!-- Módulo 4 -->
+    <section class="panel" id="panel-4">
+      <div class="panel-titulo">
+        <h2>Módulo 4 · Inferencia simbólica</h2>
+        <p>Encadenamiento hacia adelante: los hechos activan reglas IF–THEN de compatibilidad, pertinencia y experimento.</p>
+      </div>
+      <div id="contenido-inferencia"></div>
+    </section>
+
+    <!-- Módulo 5 -->
+    <section class="panel" id="panel-5">
+      <div class="panel-titulo">
+        <h2>Módulo 5 · Ejecución y trazas</h2>
+        <p>Cada algoritmo tiene su propia sección: animación, tabla de iteraciones, orden de búsqueda, ruta, resumen y terminación.</p>
+      </div>
+      <div id="contenido-ejecucion"></div>
+    </section>
+
+    <!-- Módulo 6 -->
+    <section class="panel" id="panel-6">
+      <div class="panel-titulo">
+        <h2>Módulo 6 · Comparación</h2>
+        <p>Métricas comparables, condiciones del experimento y conclusión automática basada en la evidencia.</p>
+      </div>
+      <div id="contenido-comparacion"></div>
+    </section>
+  </main>
+
+  <div class="aviso-flotante" id="aviso" role="status" aria-live="polite"></div>
+  <script type="module" src="/static/js/app.js"></script>
+</body>
+</html>
