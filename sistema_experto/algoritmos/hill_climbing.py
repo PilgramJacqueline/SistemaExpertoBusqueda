@@ -131,7 +131,7 @@ class HillClimbing(AlgoritmoOptimizacion):
                 inicio = rng.choice(disponibles)
                 resultado.reinicios += 1
                 self._fila(resultado, corrida + 1, inicio, espacio.valor_estado(inicio), "—", "—", "Reinicio aleatorio",
-                           mejor[1] if mejor else None)
+                           mejor[1] if mejor else None, [], [inicio])
             inicios_usados.append(inicio)
             final, valor, recorrido, condicion = self._corrida(espacio, inicio, objetivo, modo, parametros,
                                                                resultado, corrida + 1, mejor)
@@ -174,8 +174,7 @@ class HillClimbing(AlgoritmoOptimizacion):
             mejor_conocido = valor
         resultado.estados_evaluados.append(inicio)
         resultado.evaluaciones += 1
-        self._fila(resultado, corrida, actual, valor, "—", "—", "Estado inicial", mejor_conocido)
-        self._animar(resultado, actual, [], recorrido, corrida)
+        self._fila(resultado, corrida, actual, valor, "—", "—", "Estado inicial", mejor_conocido, [], recorrido)
 
         for _ in range(parametros["max_iteraciones"]):
             if objetivo and actual == objetivo:
@@ -185,7 +184,8 @@ class HillClimbing(AlgoritmoOptimizacion):
             resultado.estados_evaluados.extend(v for v, _ in candidatos)
             evaluados = ", ".join(f"{v}={formatear_numero(val)}" for v, val in candidatos) or "ninguno"
             if not candidatos:
-                self._fila(resultado, corrida, actual, valor, evaluados, "—", "Detención: sin vecinos nuevos", mejor_conocido)
+                self._fila(resultado, corrida, actual, valor, evaluados, "—", "Detención: sin vecinos nuevos", mejor_conocido,
+                           [], recorrido)
                 return actual, valor, recorrido, "Sin vecinos nuevos por evaluar"
             siguiente, valor_siguiente = self.mejor_de(candidatos, modo)
             if self.es_mejor(valor_siguiente, valor, modo):
@@ -195,8 +195,8 @@ class HillClimbing(AlgoritmoOptimizacion):
             else:
                 motivo = ("Meseta: se agotaron los movimientos laterales"
                           if valor_siguiente == valor else "Óptimo local: ningún vecino mejora el valor actual")
-                self._fila(resultado, corrida, actual, valor, evaluados, "—", "Detención", mejor_conocido)
-                self._animar(resultado, actual, [v for v, _ in candidatos], recorrido, corrida)
+                self._fila(resultado, corrida, actual, valor, evaluados, "—", "Detención", mejor_conocido,
+                           [v for v, _ in candidatos], recorrido)
                 return actual, valor, recorrido, motivo
             actual, valor = siguiente, valor_siguiente
             recorrido.append(actual)
@@ -204,15 +204,20 @@ class HillClimbing(AlgoritmoOptimizacion):
                 mejor_conocido = valor
             resultado.convergencia.append(mejor_conocido)
             self._fila(resultado, corrida, recorrido[-2], espacio.valor_estado(recorrido[-2]) if espacio.fuente != "aristas"
-                       else None, evaluados, f"{recorrido[-2]} → {actual} ({formatear_numero(valor)})", tipo, mejor_conocido)
-            self._animar(resultado, actual, [v for v, _ in candidatos], recorrido, corrida)
+                       else None, evaluados, f"{recorrido[-2]} → {actual} ({formatear_numero(valor)})", tipo, mejor_conocido,
+                       [v for v, _ in candidatos], recorrido)
         if objetivo and actual == objetivo:
             return actual, valor, recorrido, "Objetivo alcanzado"
         return actual, valor, recorrido, "Límite de iteraciones alcanzado"
 
     @staticmethod
     def _fila(resultado: ResultadoOptimizacion, corrida: int, estado: str, valor: Optional[float], evaluados: str,
-              movimiento: str, tipo: str, mejor: Optional[float]) -> None:
+              movimiento: str, tipo: str, mejor: Optional[float], evaluados_lista: List[str],
+              recorrido: List[str]) -> None:
+        """Agrega una fila de la traza y el cuadro de animación correspondiente."""
+        resultado.animacion.append({
+            "actual": recorrido[-1], "frontera": list(evaluados_lista), "expandidos": list(recorrido), "corrida": corrida,
+        })
         resultado.traza.append({
             "Paso": len(resultado.traza),
             "Corrida": corrida,
@@ -222,11 +227,4 @@ class HillClimbing(AlgoritmoOptimizacion):
             "Movimiento elegido": movimiento,
             "Tipo": tipo,
             "Mejor valor conocido": formatear_numero(mejor),
-        })
-
-    @staticmethod
-    def _animar(resultado: ResultadoOptimizacion, actual: str, evaluados: List[str], recorrido: List[str],
-                corrida: int) -> None:
-        resultado.animacion.append({
-            "actual": actual, "frontera": evaluados, "expandidos": list(recorrido), "corrida": corrida,
         })

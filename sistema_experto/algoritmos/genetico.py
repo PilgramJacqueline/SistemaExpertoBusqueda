@@ -72,7 +72,6 @@ class Genetico(AlgoritmoOptimizacion):
             })
             resultado.animacion.append({"generacion": generacion, "poblacion": [etiqueta(i) for i in indices],
                                         "actual": etiqueta(indice_gen), "mejor": etiqueta(mejor_indice)})
-            resultado.recorrido.append(etiqueta(mejor_indice))
             if generacion == configuracion.generaciones:
                 break
             if len(set(indices)) == 1:
@@ -94,6 +93,7 @@ class Genetico(AlgoritmoOptimizacion):
 
         resultado.iteraciones = len(resultado.traza) - 1
         resultado.mejor_solucion = etiqueta(mejor_indice)
+        resultado.recorrido = [resultado.mejor_solucion]
         resultado.mejor_valor = mejor_valor
         resultado.optimo_global = max(valores) if modo == "maximizar" else min(valores)
         resultado.exito = True
