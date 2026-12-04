@@ -1,9 +1,31 @@
+
+# Python
 __pycache__/
 *.py[cod]
 *.egg-info/
+
+# Entornos virtuales
 .venv/
 venv/
+env/
+
+# Información privada
+.env
+.env.*
+!.env.example
 .streamlit/secrets.toml
+
+# Pruebas y registros
 .pytest_cache/
 *.log
+
+# Archivos del sistema
 .DS_Store
+Thumbs.db
+
+# Editores
+.vscode/
+.idea/
+
+# Documentación separada de la aplicación
+reporte/
