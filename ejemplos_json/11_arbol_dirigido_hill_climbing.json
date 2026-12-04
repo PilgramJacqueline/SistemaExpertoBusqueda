@@ -1,0 +1,16 @@
+{
+  "nombre": "Árbol dirigido: los números son evaluaciones locales del movimiento f(A,B)",
+  "dirigido": true,
+  "inicio": "A",
+  "grafo": {
+    "A": {"B": 2, "C": 4},
+    "B": {"D": 5, "E": 1},
+    "C": {"F": 3, "G": 4},
+    "D": {},
+    "E": {"H": 8},
+    "F": {},
+    "G": {"I": 4},
+    "H": {},
+    "I": {}
+  }
+}

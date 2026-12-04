@@ -1,0 +1,13 @@
+{
+  "nombre": "Grafo dirigido con ciclo A→B→C→A",
+  "dirigido": true,
+  "inicio": "A",
+  "objetivo": "E",
+  "grafo": {
+    "A": ["B"],
+    "B": ["C", "D"],
+    "C": ["A"],
+    "D": ["E"],
+    "E": []
+  }
+}
