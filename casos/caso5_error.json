@@ -1,9 +1,0 @@
-{
-  "nombre": "C5. Archivo defectuoso: dato faltante y costo negativo",
-  "tipo": "grafo",
-  "inicio": "A",
-  "grafo": {
-    "A": [{"destino": "B", "costo": -2}],
-    "B": []
-  }
-}

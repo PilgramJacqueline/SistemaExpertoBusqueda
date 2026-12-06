@@ -1,0 +1,16 @@
+{
+  "nombre": "Árbol no dirigido con evaluación f(x) por nodo",
+  "dirigido": false,
+  "inicio": "A",
+  "grafo": {
+    "A": ["B", "C"],
+    "B": ["A", "D", "E"],
+    "C": ["A", "F", "G"],
+    "D": ["B"],
+    "E": ["B", "H"],
+    "F": ["C"],
+    "G": ["C"],
+    "H": ["E"]
+  },
+  "evaluacion": {"A": 3, "B": 5, "C": 4, "D": 6, "E": 5, "F": 7, "G": 2, "H": 9}
+}

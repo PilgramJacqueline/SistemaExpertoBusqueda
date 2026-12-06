@@ -1,0 +1,12 @@
+{
+  "nombre": "Heurística engañosa: sobreestima en C",
+  "inicio": "A",
+  "objetivo": "H",
+  "grafo": {
+    "A": [["B", 1], ["C", 3]],
+    "B": [["H", 20]],
+    "C": [["H", 1]],
+    "H": []
+  },
+  "heuristica": {"A": 5, "B": 0, "C": 10, "H": 0}
+}
