@@ -39,7 +39,7 @@ RESPUESTAS = {
 
 
 def main() -> None:
-    salida = RAIZ / "evidencias"
+    salida = RAIZ / "documentacion" / "evidencias"
     salida.mkdir(exist_ok=True)
     for archivo, respuestas in RESPUESTAS.items():
         contenido = json.loads((RAIZ / "ejemplos_json" / archivo).read_text(encoding="utf-8"))

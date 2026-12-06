@@ -1,0 +1,2204 @@
+{
+  "experimento": {
+    "id": "EXP6",
+    "nombre": "Búsqueda local frente a poblacional: Hill Climbing frente al genético",
+    "pregunta": "¿Una población de soluciones encuentra un mejor valor que la búsqueda local?",
+    "hipotesis": "El genético alcanzará un valor igual o mejor (maximizar) que Hill Climbing con reinicios, usando más evaluaciones.",
+    "algoritmos": [
+      {
+        "clave": "genetico",
+        "nombre": "Algoritmo genético"
+      },
+      {
+        "clave": "hc_reinicios",
+        "nombre": "Hill Climbing con reinicios"
+      },
+      {
+        "clave": "hc",
+        "nombre": "Hill Climbing simple"
+      }
+    ],
+    "alternativas": [],
+    "metricas": [
+      "Mejor valor",
+      "Iteraciones/generaciones",
+      "Evaluaciones",
+      "Reinicios",
+      "Tiempo (ms)",
+      "Memoria (KB)"
+    ],
+    "condiciones": "Mismo paisaje y codificación (índice del dominio), modo maximizar, semilla 42.",
+    "criterio": "mejor_valor",
+    "familia": "optimizacion",
+    "justificacion": "Solo se comparan porque optimizan la misma función objetivo con la misma representación.",
+    "reglas": [
+      "C8",
+      "C9",
+      "P10"
+    ],
+    "descartados": {},
+    "datos_requeridos": [],
+    "texto_criterio": "mejor valor de la función objetivo"
+  },
+  "resultados": [
+    {
+      "algoritmo": "Algoritmo genético",
+      "familia": "optimizacion",
+      "exito": true,
+      "condicion_terminacion": "Límite de generaciones alcanzado (30)",
+      "columnas_traza": [
+        "Generación",
+        "Mejor fitness",
+        "Fitness promedio",
+        "Tamaño de población",
+        "Evaluaciones acumuladas",
+        "Mejor individuo"
+      ],
+      "traza": [
+        {
+          "Generación": 0,
+          "Mejor fitness": "12",
+          "Fitness promedio": "6.80",
+          "Tamaño de población": 10,
+          "Evaluaciones acumuladas": 10,
+          "Mejor individuo": "x=8 (1000)"
+        },
+        {
+          "Generación": 1,
+          "Mejor fitness": "12",
+          "Fitness promedio": "8.10",
+          "Tamaño de población": 10,
+          "Evaluaciones acumuladas": 20,
+          "Mejor individuo": "x=8 (1000)"
+        },
+        {
+          "Generación": 2,
+          "Mejor fitness": "12",
+          "Fitness promedio": "9.20",
+          "Tamaño de población": 10,
+          "Evaluaciones acumuladas": 30,
+          "Mejor individuo": "x=8 (1000)"
+        },
+        {
+          "Generación": 3,
+          "Mejor fitness": "12",
+          "Fitness promedio": "7.90",
+          "Tamaño de población": 10,
+          "Evaluaciones acumuladas": 40,
+          "Mejor individuo": "x=8 (1000)"
+        },
+        {
+          "Generación": 4,
+          "Mejor fitness": "12",
+          "Fitness promedio": "7",
+          "Tamaño de población": 10,
+          "Evaluaciones acumuladas": 50,
+          "Mejor individuo": "x=8 (1000)"
+        },
+        {
+          "Generación": 5,
+          "Mejor fitness": "12",
+          "Fitness promedio": "9.30",
+          "Tamaño de población": 10,
+          "Evaluaciones acumuladas": 60,
+          "Mejor individuo": "x=8 (1000)"
+        },
+        {
+          "Generación": 6,
+          "Mejor fitness": "12",
+          "Fitness promedio": "9",
+          "Tamaño de población": 10,
+          "Evaluaciones acumuladas": 70,
+          "Mejor individuo": "x=8 (1000)"
+        },
+        {
+          "Generación": 7,
+          "Mejor fitness": "12",
+          "Fitness promedio": "9.90",
+          "Tamaño de población": 10,
+          "Evaluaciones acumuladas": 80,
+          "Mejor individuo": "x=8 (1000)"
+        },
+        {
+          "Generación": 8,
+          "Mejor fitness": "12",
+          "Fitness promedio": "10.50",
+          "Tamaño de población": 10,
+          "Evaluaciones acumuladas": 90,
+          "Mejor individuo": "x=8 (1000)"
+        },
+        {
+          "Generación": 9,
+          "Mejor fitness": "12",
+          "Fitness promedio": "11.10",
+          "Tamaño de población": 10,
+          "Evaluaciones acumuladas": 100,
+          "Mejor individuo": "x=8 (1000)"
+        },
+        {
+          "Generación": 10,
+          "Mejor fitness": "12",
+          "Fitness promedio": "11.80",
+          "Tamaño de población": 10,
+          "Evaluaciones acumuladas": 110,
+          "Mejor individuo": "x=8 (1000)"
+        },
+        {
+          "Generación": 11,
+          "Mejor fitness": "12",
+          "Fitness promedio": "9",
+          "Tamaño de población": 10,
+          "Evaluaciones acumuladas": 120,
+          "Mejor individuo": "x=8 (1000)"
+        },
+        {
+          "Generación": 12,
+          "Mejor fitness": "12",
+          "Fitness promedio": "9.70",
+          "Tamaño de población": 10,
+          "Evaluaciones acumuladas": 130,
+          "Mejor individuo": "x=8 (1000)"
+        },
+        {
+          "Generación": 13,
+          "Mejor fitness": "12",
+          "Fitness promedio": "9.30",
+          "Tamaño de población": 10,
+          "Evaluaciones acumuladas": 140,
+          "Mejor individuo": "x=8 (1000)"
+        },
+        {
+          "Generación": 14,
+          "Mejor fitness": "12",
+          "Fitness promedio": "9.90",
+          "Tamaño de población": 10,
+          "Evaluaciones acumuladas": 150,
+          "Mejor individuo": "x=8 (1000)"
+        },
+        {
+          "Generación": 15,
+          "Mejor fitness": "12",
+          "Fitness promedio": "9.10",
+          "Tamaño de población": 10,
+          "Evaluaciones acumuladas": 160,
+          "Mejor individuo": "x=8 (1000)"
+        },
+        {
+          "Generación": 16,
+          "Mejor fitness": "12",
+          "Fitness promedio": "9.50",
+          "Tamaño de población": 10,
+          "Evaluaciones acumuladas": 170,
+          "Mejor individuo": "x=8 (1000)"
+        },
+        {
+          "Generación": 17,
+          "Mejor fitness": "12",
+          "Fitness promedio": "10.30",
+          "Tamaño de población": 10,
+          "Evaluaciones acumuladas": 180,
+          "Mejor individuo": "x=8 (1000)"
+        },
+        {
+          "Generación": 18,
+          "Mejor fitness": "12",
+          "Fitness promedio": "9.50",
+          "Tamaño de población": 10,
+          "Evaluaciones acumuladas": 190,
+          "Mejor individuo": "x=8 (1000)"
+        },
+        {
+          "Generación": 19,
+          "Mejor fitness": "12",
+          "Fitness promedio": "11.50",
+          "Tamaño de población": 10,
+          "Evaluaciones acumuladas": 200,
+          "Mejor individuo": "x=8 (1000)"
+        },
+        {
+          "Generación": 20,
+          "Mejor fitness": "12",
+          "Fitness promedio": "10.10",
+          "Tamaño de población": 10,
+          "Evaluaciones acumuladas": 210,
+          "Mejor individuo": "x=8 (1000)"
+        },
+        {
+          "Generación": 21,
+          "Mejor fitness": "12",
+          "Fitness promedio": "9.90",
+          "Tamaño de población": 10,
+          "Evaluaciones acumuladas": 220,
+          "Mejor individuo": "x=8 (1000)"
+        },
+        {
+          "Generación": 22,
+          "Mejor fitness": "12",
+          "Fitness promedio": "10.40",
+          "Tamaño de población": 10,
+          "Evaluaciones acumuladas": 230,
+          "Mejor individuo": "x=8 (1000)"
+        },
+        {
+          "Generación": 23,
+          "Mejor fitness": "12",
+          "Fitness promedio": "9.70",
+          "Tamaño de población": 10,
+          "Evaluaciones acumuladas": 240,
+          "Mejor individuo": "x=8 (1000)"
+        },
+        {
+          "Generación": 24,
+          "Mejor fitness": "12",
+          "Fitness promedio": "9",
+          "Tamaño de población": 10,
+          "Evaluaciones acumuladas": 250,
+          "Mejor individuo": "x=8 (1000)"
+        },
+        {
+          "Generación": 25,
+          "Mejor fitness": "12",
+          "Fitness promedio": "9.80",
+          "Tamaño de población": 10,
+          "Evaluaciones acumuladas": 260,
+          "Mejor individuo": "x=8 (1000)"
+        },
+        {
+          "Generación": 26,
+          "Mejor fitness": "12",
+          "Fitness promedio": "9.30",
+          "Tamaño de población": 10,
+          "Evaluaciones acumuladas": 270,
+          "Mejor individuo": "x=8 (1000)"
+        },
+        {
+          "Generación": 27,
+          "Mejor fitness": "12",
+          "Fitness promedio": "9",
+          "Tamaño de población": 10,
+          "Evaluaciones acumuladas": 280,
+          "Mejor individuo": "x=8 (1000)"
+        },
+        {
+          "Generación": 28,
+          "Mejor fitness": "12",
+          "Fitness promedio": "9.30",
+          "Tamaño de población": 10,
+          "Evaluaciones acumuladas": 290,
+          "Mejor individuo": "x=8 (1000)"
+        },
+        {
+          "Generación": 29,
+          "Mejor fitness": "12",
+          "Fitness promedio": "10.20",
+          "Tamaño de población": 10,
+          "Evaluaciones acumuladas": 300,
+          "Mejor individuo": "x=8 (1000)"
+        },
+        {
+          "Generación": 30,
+          "Mejor fitness": "12",
+          "Fitness promedio": "10.60",
+          "Tamaño de población": 10,
+          "Evaluaciones acumuladas": 310,
+          "Mejor individuo": "x=8 (1000)"
+        }
+      ],
+      "iteraciones": 30,
+      "tiempo_ms": 15.558499988401309,
+      "memoria_kb": 56.0595703125,
+      "parametros": {
+        "modo": "maximizar",
+        "poblacion": 10,
+        "generaciones": 30,
+        "prob_cruce": 0.8,
+        "prob_mutacion": 0.1,
+        "semilla": 42,
+        "bits_por_individuo": 4,
+        "codificacion": "índice del dominio en binario",
+        "seleccion": "torneo de 2",
+        "elitismo": 1,
+        "algoritmo": "genetico"
+      },
+      "notas": [
+        "Óptimo global del paisaje: 12; alcanzado."
+      ],
+      "animacion": [
+        {
+          "generacion": 0,
+          "poblacion": [
+            "x=2",
+            "x=0",
+            "x=8",
+            "x=0",
+            "x=10",
+            "x=3",
+            "x=9",
+            "x=2",
+            "x=10",
+            "x=10"
+          ],
+          "actual": "x=8",
+          "mejor": "x=8"
+        },
+        {
+          "generacion": 1,
+          "poblacion": [
+            "x=8",
+            "x=7",
+            "x=1",
+            "x=8",
+            "x=1",
+            "x=2",
+            "x=9",
+            "x=8",
+            "x=2",
+            "x=10"
+          ],
+          "actual": "x=8",
+          "mejor": "x=8"
+        },
+        {
+          "generacion": 2,
+          "poblacion": [
+            "x=8",
+            "x=2",
+            "x=3",
+            "x=2",
+            "x=8",
+            "x=10",
+            "x=10",
+            "x=10",
+            "x=8",
+            "x=8"
+          ],
+          "actual": "x=8",
+          "mejor": "x=8"
+        },
+        {
+          "generacion": 3,
+          "poblacion": [
+            "x=8",
+            "x=10",
+            "x=8",
+            "x=2",
+            "x=0",
+            "x=10",
+            "x=10",
+            "x=10",
+            "x=10",
+            "x=8"
+          ],
+          "actual": "x=8",
+          "mejor": "x=8"
+        },
+        {
+          "generacion": 4,
+          "poblacion": [
+            "x=8",
+            "x=8",
+            "x=0",
+            "x=6",
+            "x=8",
+            "x=10",
+            "x=8",
+            "x=0",
+            "x=0",
+            "x=10"
+          ],
+          "actual": "x=8",
+          "mejor": "x=8"
+        },
+        {
+          "generacion": 5,
+          "poblacion": [
+            "x=8",
+            "x=8",
+            "x=8",
+            "x=10",
+            "x=8",
+            "x=8",
+            "x=10",
+            "x=10",
+            "x=6",
+            "x=10"
+          ],
+          "actual": "x=8",
+          "mejor": "x=8"
+        },
+        {
+          "generacion": 6,
+          "poblacion": [
+            "x=8",
+            "x=8",
+            "x=10",
+            "x=10",
+            "x=10",
+            "x=10",
+            "x=8",
+            "x=10",
+            "x=10",
+            "x=8"
+          ],
+          "actual": "x=8",
+          "mejor": "x=8"
+        },
+        {
+          "generacion": 7,
+          "poblacion": [
+            "x=8",
+            "x=1",
+            "x=8",
+            "x=10",
+            "x=8",
+            "x=8",
+            "x=8",
+            "x=8",
+            "x=10",
+            "x=9"
+          ],
+          "actual": "x=8",
+          "mejor": "x=8"
+        },
+        {
+          "generacion": 8,
+          "poblacion": [
+            "x=8",
+            "x=10",
+            "x=8",
+            "x=8",
+            "x=8",
+            "x=8",
+            "x=10",
+            "x=8",
+            "x=10",
+            "x=8"
+          ],
+          "actual": "x=8",
+          "mejor": "x=8"
+        },
+        {
+          "generacion": 9,
+          "poblacion": [
+            "x=8",
+            "x=8",
+            "x=9",
+            "x=8",
+            "x=8",
+            "x=8",
+            "x=10",
+            "x=9",
+            "x=8",
+            "x=8"
+          ],
+          "actual": "x=8",
+          "mejor": "x=8"
+        },
+        {
+          "generacion": 10,
+          "poblacion": [
+            "x=8",
+            "x=8",
+            "x=9",
+            "x=8",
+            "x=8",
+            "x=8",
+            "x=8",
+            "x=8",
+            "x=8",
+            "x=8"
+          ],
+          "actual": "x=8",
+          "mejor": "x=8"
+        },
+        {
+          "generacion": 11,
+          "poblacion": [
+            "x=8",
+            "x=9",
+            "x=10",
+            "x=8",
+            "x=9",
+            "x=0",
+            "x=10",
+            "x=10",
+            "x=8",
+            "x=8"
+          ],
+          "actual": "x=8",
+          "mejor": "x=8"
+        },
+        {
+          "generacion": 12,
+          "poblacion": [
+            "x=8",
+            "x=9",
+            "x=8",
+            "x=10",
+            "x=10",
+            "x=9",
+            "x=9",
+            "x=10",
+            "x=8",
+            "x=9"
+          ],
+          "actual": "x=8",
+          "mejor": "x=8"
+        },
+        {
+          "generacion": 13,
+          "poblacion": [
+            "x=8",
+            "x=8",
+            "x=10",
+            "x=10",
+            "x=8",
+            "x=1",
+            "x=8",
+            "x=8",
+            "x=9",
+            "x=4"
+          ],
+          "actual": "x=8",
+          "mejor": "x=8"
+        },
+        {
+          "generacion": 14,
+          "poblacion": [
+            "x=8",
+            "x=9",
+            "x=9",
+            "x=10",
+            "x=9",
+            "x=8",
+            "x=9",
+            "x=4",
+            "x=8",
+            "x=9"
+          ],
+          "actual": "x=8",
+          "mejor": "x=8"
+        },
+        {
+          "generacion": 15,
+          "poblacion": [
+            "x=8",
+            "x=4",
+            "x=9",
+            "x=0",
+            "x=8",
+            "x=4",
+            "x=9",
+            "x=8",
+            "x=8",
+            "x=9"
+          ],
+          "actual": "x=8",
+          "mejor": "x=8"
+        },
+        {
+          "generacion": 16,
+          "poblacion": [
+            "x=8",
+            "x=8",
+            "x=4",
+            "x=10",
+            "x=10",
+            "x=9",
+            "x=8",
+            "x=10",
+            "x=8",
+            "x=9"
+          ],
+          "actual": "x=8",
+          "mejor": "x=8"
+        },
+        {
+          "generacion": 17,
+          "poblacion": [
+            "x=8",
+            "x=8",
+            "x=10",
+            "x=9",
+            "x=8",
+            "x=8",
+            "x=8",
+            "x=10",
+            "x=8",
+            "x=10"
+          ],
+          "actual": "x=8",
+          "mejor": "x=8"
+        },
+        {
+          "generacion": 18,
+          "poblacion": [
+            "x=8",
+            "x=8",
+            "x=2",
+            "x=10",
+            "x=8",
+            "x=10",
+            "x=10",
+            "x=8",
+            "x=8",
+            "x=2"
+          ],
+          "actual": "x=8",
+          "mejor": "x=8"
+        },
+        {
+          "generacion": 19,
+          "poblacion": [
+            "x=8",
+            "x=8",
+            "x=8",
+            "x=10",
+            "x=8",
+            "x=8",
+            "x=8",
+            "x=8",
+            "x=8",
+            "x=8"
+          ],
+          "actual": "x=8",
+          "mejor": "x=8"
+        },
+        {
+          "generacion": 20,
+          "poblacion": [
+            "x=8",
+            "x=9",
+            "x=8",
+            "x=8",
+            "x=0",
+            "x=8",
+            "x=8",
+            "x=8",
+            "x=8",
+            "x=4"
+          ],
+          "actual": "x=8",
+          "mejor": "x=8"
+        },
+        {
+          "generacion": 21,
+          "poblacion": [
+            "x=8",
+            "x=8",
+            "x=8",
+            "x=8",
+            "x=0",
+            "x=8",
+            "x=10",
+            "x=8",
+            "x=8",
+            "x=10"
+          ],
+          "actual": "x=8",
+          "mejor": "x=8"
+        },
+        {
+          "generacion": 22,
+          "poblacion": [
+            "x=8",
+            "x=0",
+            "x=8",
+            "x=10",
+            "x=8",
+            "x=8",
+            "x=8",
+            "x=8",
+            "x=8",
+            "x=8"
+          ],
+          "actual": "x=8",
+          "mejor": "x=8"
+        },
+        {
+          "generacion": 23,
+          "poblacion": [
+            "x=8",
+            "x=8",
+            "x=0",
+            "x=10",
+            "x=8",
+            "x=8",
+            "x=10",
+            "x=9",
+            "x=8",
+            "x=8"
+          ],
+          "actual": "x=8",
+          "mejor": "x=8"
+        },
+        {
+          "generacion": 24,
+          "poblacion": [
+            "x=8",
+            "x=9",
+            "x=1",
+            "x=8",
+            "x=10",
+            "x=9",
+            "x=10",
+            "x=8",
+            "x=9",
+            "x=10"
+          ],
+          "actual": "x=8",
+          "mejor": "x=8"
+        },
+        {
+          "generacion": 25,
+          "poblacion": [
+            "x=8",
+            "x=9",
+            "x=9",
+            "x=9",
+            "x=8",
+            "x=10",
+            "x=10",
+            "x=9",
+            "x=9",
+            "x=9"
+          ],
+          "actual": "x=8",
+          "mejor": "x=8"
+        },
+        {
+          "generacion": 26,
+          "poblacion": [
+            "x=8",
+            "x=10",
+            "x=8",
+            "x=0",
+            "x=8",
+            "x=9",
+            "x=10",
+            "x=9",
+            "x=8",
+            "x=9"
+          ],
+          "actual": "x=8",
+          "mejor": "x=8"
+        },
+        {
+          "generacion": 27,
+          "poblacion": [
+            "x=8",
+            "x=3",
+            "x=10",
+            "x=0",
+            "x=8",
+            "x=10",
+            "x=9",
+            "x=9",
+            "x=9",
+            "x=8"
+          ],
+          "actual": "x=8",
+          "mejor": "x=8"
+        },
+        {
+          "generacion": 28,
+          "poblacion": [
+            "x=8",
+            "x=9",
+            "x=9",
+            "x=8",
+            "x=0",
+            "x=10",
+            "x=6",
+            "x=8",
+            "x=8",
+            "x=8"
+          ],
+          "actual": "x=8",
+          "mejor": "x=8"
+        },
+        {
+          "generacion": 29,
+          "poblacion": [
+            "x=8",
+            "x=8",
+            "x=8",
+            "x=8",
+            "x=10",
+            "x=9",
+            "x=9",
+            "x=10",
+            "x=9",
+            "x=9"
+          ],
+          "actual": "x=8",
+          "mejor": "x=8"
+        },
+        {
+          "generacion": 30,
+          "poblacion": [
+            "x=8",
+            "x=8",
+            "x=8",
+            "x=10",
+            "x=8",
+            "x=10",
+            "x=9",
+            "x=8",
+            "x=9",
+            "x=8"
+          ],
+          "actual": "x=8",
+          "mejor": "x=8"
+        }
+      ],
+      "mejor_solucion": "x=8",
+      "mejor_valor": 12.0,
+      "recorrido": [
+        "x=8"
+      ],
+      "estados_evaluados": [
+        "x=2",
+        "x=0",
+        "x=8",
+        "x=0",
+        "x=10",
+        "x=3",
+        "x=9",
+        "x=2",
+        "x=10",
+        "x=10",
+        "x=8",
+        "x=7",
+        "x=1",
+        "x=8",
+        "x=1",
+        "x=2",
+        "x=9",
+        "x=8",
+        "x=2",
+        "x=10",
+        "x=8",
+        "x=2",
+        "x=3",
+        "x=2",
+        "x=8",
+        "x=10",
+        "x=10",
+        "x=10",
+        "x=8",
+        "x=8",
+        "x=8",
+        "x=10",
+        "x=8",
+        "x=2",
+        "x=0",
+        "x=10",
+        "x=10",
+        "x=10",
+        "x=10",
+        "x=8",
+        "x=8",
+        "x=8",
+        "x=0",
+        "x=6",
+        "x=8",
+        "x=10",
+        "x=8",
+        "x=0",
+        "x=0",
+        "x=10",
+        "x=8",
+        "x=8",
+        "x=8",
+        "x=10",
+        "x=8",
+        "x=8",
+        "x=10",
+        "x=10",
+        "x=6",
+        "x=10",
+        "x=8",
+        "x=8",
+        "x=10",
+        "x=10",
+        "x=10",
+        "x=10",
+        "x=8",
+        "x=10",
+        "x=10",
+        "x=8",
+        "x=8",
+        "x=1",
+        "x=8",
+        "x=10",
+        "x=8",
+        "x=8",
+        "x=8",
+        "x=8",
+        "x=10",
+        "x=9",
+        "x=8",
+        "x=10",
+        "x=8",
+        "x=8",
+        "x=8",
+        "x=8",
+        "x=10",
+        "x=8",
+        "x=10",
+        "x=8",
+        "x=8",
+        "x=8",
+        "x=9",
+        "x=8",
+        "x=8",
+        "x=8",
+        "x=10",
+        "x=9",
+        "x=8",
+        "x=8",
+        "x=8",
+        "x=8",
+        "x=9",
+        "x=8",
+        "x=8",
+        "x=8",
+        "x=8",
+        "x=8",
+        "x=8",
+        "x=8",
+        "x=8",
+        "x=9",
+        "x=10",
+        "x=8",
+        "x=9",
+        "x=0",
+        "x=10",
+        "x=10",
+        "x=8",
+        "x=8",
+        "x=8",
+        "x=9",
+        "x=8",
+        "x=10",
+        "x=10",
+        "x=9",
+        "x=9",
+        "x=10",
+        "x=8",
+        "x=9",
+        "x=8",
+        "x=8",
+        "x=10",
+        "x=10",
+        "x=8",
+        "x=1",
+        "x=8",
+        "x=8",
+        "x=9",
+        "x=4",
+        "x=8",
+        "x=9",
+        "x=9",
+        "x=10",
+        "x=9",
+        "x=8",
+        "x=9",
+        "x=4",
+        "x=8",
+        "x=9",
+        "x=8",
+        "x=4",
+        "x=9",
+        "x=0",
+        "x=8",
+        "x=4",
+        "x=9",
+        "x=8",
+        "x=8",
+        "x=9",
+        "x=8",
+        "x=8",
+        "x=4",
+        "x=10",
+        "x=10",
+        "x=9",
+        "x=8",
+        "x=10",
+        "x=8",
+        "x=9",
+        "x=8",
+        "x=8",
+        "x=10",
+        "x=9",
+        "x=8",
+        "x=8",
+        "x=8",
+        "x=10",
+        "x=8",
+        "x=10",
+        "x=8",
+        "x=8",
+        "x=2",
+        "x=10",
+        "x=8",
+        "x=10",
+        "x=10",
+        "x=8",
+        "x=8",
+        "x=2",
+        "x=8",
+        "x=8",
+        "x=8",
+        "x=10",
+        "x=8",
+        "x=8",
+        "x=8",
+        "x=8",
+        "x=8",
+        "x=8",
+        "x=8",
+        "x=9",
+        "x=8",
+        "x=8",
+        "x=0",
+        "x=8",
+        "x=8",
+        "x=8",
+        "x=8",
+        "x=4",
+        "x=8",
+        "x=8",
+        "x=8",
+        "x=8",
+        "x=0",
+        "x=8",
+        "x=10",
+        "x=8",
+        "x=8",
+        "x=10",
+        "x=8",
+        "x=0",
+        "x=8",
+        "x=10",
+        "x=8",
+        "x=8",
+        "x=8",
+        "x=8",
+        "x=8",
+        "x=8",
+        "x=8",
+        "x=8",
+        "x=0",
+        "x=10",
+        "x=8",
+        "x=8",
+        "x=10",
+        "x=9",
+        "x=8",
+        "x=8",
+        "x=8",
+        "x=9",
+        "x=1",
+        "x=8",
+        "x=10",
+        "x=9",
+        "x=10",
+        "x=8",
+        "x=9",
+        "x=10",
+        "x=8",
+        "x=9",
+        "x=9",
+        "x=9",
+        "x=8",
+        "x=10",
+        "x=10",
+        "x=9",
+        "x=9",
+        "x=9",
+        "x=8",
+        "x=10",
+        "x=8",
+        "x=0",
+        "x=8",
+        "x=9",
+        "x=10",
+        "x=9",
+        "x=8",
+        "x=9",
+        "x=8",
+        "x=3",
+        "x=10",
+        "x=0",
+        "x=8",
+        "x=10",
+        "x=9",
+        "x=9",
+        "x=9",
+        "x=8",
+        "x=8",
+        "x=9",
+        "x=9",
+        "x=8",
+        "x=0",
+        "x=10",
+        "x=6",
+        "x=8",
+        "x=8",
+        "x=8",
+        "x=8",
+        "x=8",
+        "x=8",
+        "x=8",
+        "x=10",
+        "x=9",
+        "x=9",
+        "x=10",
+        "x=9",
+        "x=9",
+        "x=8",
+        "x=8",
+        "x=8",
+        "x=10",
+        "x=8",
+        "x=10",
+        "x=9",
+        "x=8",
+        "x=9",
+        "x=8"
+      ],
+      "evaluaciones": 310,
+      "reinicios": 0,
+      "convergencia": [
+        12.0,
+        12.0,
+        12.0,
+        12.0,
+        12.0,
+        12.0,
+        12.0,
+        12.0,
+        12.0,
+        12.0,
+        12.0,
+        12.0,
+        12.0,
+        12.0,
+        12.0,
+        12.0,
+        12.0,
+        12.0,
+        12.0,
+        12.0,
+        12.0,
+        12.0,
+        12.0,
+        12.0,
+        12.0,
+        12.0,
+        12.0,
+        12.0,
+        12.0,
+        12.0,
+        12.0
+      ],
+      "optimo_global": 12.0,
+      "longitud": null
+    },
+    {
+      "algoritmo": "Hill Climbing con reinicios",
+      "familia": "optimizacion",
+      "exito": true,
+      "condicion_terminacion": "Óptimo local: ningún vecino mejora el valor actual; reinicios agotados (5)",
+      "columnas_traza": [
+        "Paso",
+        "Corrida",
+        "Estado",
+        "Valor estado",
+        "Vecinos evaluados",
+        "Movimiento elegido",
+        "Tipo",
+        "Mejor valor conocido"
+      ],
+      "traza": [
+        {
+          "Paso": 0,
+          "Corrida": 1,
+          "Estado": "x=0",
+          "Valor estado": "1",
+          "Vecinos evaluados": "—",
+          "Movimiento elegido": "—",
+          "Tipo": "Estado inicial",
+          "Mejor valor conocido": "1"
+        },
+        {
+          "Paso": 1,
+          "Corrida": 1,
+          "Estado": "x=0",
+          "Valor estado": "1",
+          "Vecinos evaluados": "x=1=3",
+          "Movimiento elegido": "x=0 → x=1 (3)",
+          "Tipo": "Mejora",
+          "Mejor valor conocido": "3"
+        },
+        {
+          "Paso": 2,
+          "Corrida": 1,
+          "Estado": "x=1",
+          "Valor estado": "3",
+          "Vecinos evaluados": "x=2=7",
+          "Movimiento elegido": "x=1 → x=2 (7)",
+          "Tipo": "Mejora",
+          "Mejor valor conocido": "7"
+        },
+        {
+          "Paso": 3,
+          "Corrida": 1,
+          "Estado": "x=2",
+          "Valor estado": "7",
+          "Vecinos evaluados": "x=3=9",
+          "Movimiento elegido": "x=2 → x=3 (9)",
+          "Tipo": "Mejora",
+          "Mejor valor conocido": "9"
+        },
+        {
+          "Paso": 4,
+          "Corrida": 1,
+          "Estado": "x=3",
+          "Valor estado": "9",
+          "Vecinos evaluados": "x=4=6",
+          "Movimiento elegido": "—",
+          "Tipo": "Detención",
+          "Mejor valor conocido": "9"
+        },
+        {
+          "Paso": 5,
+          "Corrida": 2,
+          "Estado": "x=2",
+          "Valor estado": "7",
+          "Vecinos evaluados": "—",
+          "Movimiento elegido": "—",
+          "Tipo": "Reinicio aleatorio",
+          "Mejor valor conocido": "9"
+        },
+        {
+          "Paso": 6,
+          "Corrida": 2,
+          "Estado": "x=2",
+          "Valor estado": "7",
+          "Vecinos evaluados": "—",
+          "Movimiento elegido": "—",
+          "Tipo": "Estado inicial",
+          "Mejor valor conocido": "9"
+        },
+        {
+          "Paso": 7,
+          "Corrida": 2,
+          "Estado": "x=2",
+          "Valor estado": "7",
+          "Vecinos evaluados": "x=1=3, x=3=9",
+          "Movimiento elegido": "x=2 → x=3 (9)",
+          "Tipo": "Mejora",
+          "Mejor valor conocido": "9"
+        },
+        {
+          "Paso": 8,
+          "Corrida": 2,
+          "Estado": "x=3",
+          "Valor estado": "9",
+          "Vecinos evaluados": "x=4=6",
+          "Movimiento elegido": "—",
+          "Tipo": "Detención",
+          "Mejor valor conocido": "9"
+        },
+        {
+          "Paso": 9,
+          "Corrida": 3,
+          "Estado": "x=1",
+          "Valor estado": "3",
+          "Vecinos evaluados": "—",
+          "Movimiento elegido": "—",
+          "Tipo": "Reinicio aleatorio",
+          "Mejor valor conocido": "9"
+        },
+        {
+          "Paso": 10,
+          "Corrida": 3,
+          "Estado": "x=1",
+          "Valor estado": "3",
+          "Vecinos evaluados": "—",
+          "Movimiento elegido": "—",
+          "Tipo": "Estado inicial",
+          "Mejor valor conocido": "9"
+        },
+        {
+          "Paso": 11,
+          "Corrida": 3,
+          "Estado": "x=1",
+          "Valor estado": "3",
+          "Vecinos evaluados": "x=0=1, x=2=7",
+          "Movimiento elegido": "x=1 → x=2 (7)",
+          "Tipo": "Mejora",
+          "Mejor valor conocido": "9"
+        },
+        {
+          "Paso": 12,
+          "Corrida": 3,
+          "Estado": "x=2",
+          "Valor estado": "7",
+          "Vecinos evaluados": "x=3=9",
+          "Movimiento elegido": "x=2 → x=3 (9)",
+          "Tipo": "Mejora",
+          "Mejor valor conocido": "9"
+        },
+        {
+          "Paso": 13,
+          "Corrida": 3,
+          "Estado": "x=3",
+          "Valor estado": "9",
+          "Vecinos evaluados": "x=4=6",
+          "Movimiento elegido": "—",
+          "Tipo": "Detención",
+          "Mejor valor conocido": "9"
+        },
+        {
+          "Paso": 14,
+          "Corrida": 4,
+          "Estado": "x=7",
+          "Valor estado": "8",
+          "Vecinos evaluados": "—",
+          "Movimiento elegido": "—",
+          "Tipo": "Reinicio aleatorio",
+          "Mejor valor conocido": "9"
+        },
+        {
+          "Paso": 15,
+          "Corrida": 4,
+          "Estado": "x=7",
+          "Valor estado": "8",
+          "Vecinos evaluados": "—",
+          "Movimiento elegido": "—",
+          "Tipo": "Estado inicial",
+          "Mejor valor conocido": "9"
+        },
+        {
+          "Paso": 16,
+          "Corrida": 4,
+          "Estado": "x=7",
+          "Valor estado": "8",
+          "Vecinos evaluados": "x=6=5, x=8=12",
+          "Movimiento elegido": "x=7 → x=8 (12)",
+          "Tipo": "Mejora",
+          "Mejor valor conocido": "12"
+        },
+        {
+          "Paso": 17,
+          "Corrida": 4,
+          "Estado": "x=8",
+          "Valor estado": "12",
+          "Vecinos evaluados": "x=9=10",
+          "Movimiento elegido": "—",
+          "Tipo": "Detención",
+          "Mejor valor conocido": "12"
+        },
+        {
+          "Paso": 18,
+          "Corrida": 5,
+          "Estado": "x=4",
+          "Valor estado": "6",
+          "Vecinos evaluados": "—",
+          "Movimiento elegido": "—",
+          "Tipo": "Reinicio aleatorio",
+          "Mejor valor conocido": "12"
+        },
+        {
+          "Paso": 19,
+          "Corrida": 5,
+          "Estado": "x=4",
+          "Valor estado": "6",
+          "Vecinos evaluados": "—",
+          "Movimiento elegido": "—",
+          "Tipo": "Estado inicial",
+          "Mejor valor conocido": "12"
+        },
+        {
+          "Paso": 20,
+          "Corrida": 5,
+          "Estado": "x=4",
+          "Valor estado": "6",
+          "Vecinos evaluados": "x=3=9, x=5=4",
+          "Movimiento elegido": "x=4 → x=3 (9)",
+          "Tipo": "Mejora",
+          "Mejor valor conocido": "12"
+        },
+        {
+          "Paso": 21,
+          "Corrida": 5,
+          "Estado": "x=3",
+          "Valor estado": "9",
+          "Vecinos evaluados": "x=2=7",
+          "Movimiento elegido": "—",
+          "Tipo": "Detención",
+          "Mejor valor conocido": "12"
+        },
+        {
+          "Paso": 22,
+          "Corrida": 6,
+          "Estado": "x=5",
+          "Valor estado": "4",
+          "Vecinos evaluados": "—",
+          "Movimiento elegido": "—",
+          "Tipo": "Reinicio aleatorio",
+          "Mejor valor conocido": "12"
+        },
+        {
+          "Paso": 23,
+          "Corrida": 6,
+          "Estado": "x=5",
+          "Valor estado": "4",
+          "Vecinos evaluados": "—",
+          "Movimiento elegido": "—",
+          "Tipo": "Estado inicial",
+          "Mejor valor conocido": "12"
+        },
+        {
+          "Paso": 24,
+          "Corrida": 6,
+          "Estado": "x=5",
+          "Valor estado": "4",
+          "Vecinos evaluados": "x=4=6, x=6=5",
+          "Movimiento elegido": "x=5 → x=4 (6)",
+          "Tipo": "Mejora",
+          "Mejor valor conocido": "12"
+        },
+        {
+          "Paso": 25,
+          "Corrida": 6,
+          "Estado": "x=4",
+          "Valor estado": "6",
+          "Vecinos evaluados": "x=3=9",
+          "Movimiento elegido": "x=4 → x=3 (9)",
+          "Tipo": "Mejora",
+          "Mejor valor conocido": "12"
+        },
+        {
+          "Paso": 26,
+          "Corrida": 6,
+          "Estado": "x=3",
+          "Valor estado": "9",
+          "Vecinos evaluados": "x=2=7",
+          "Movimiento elegido": "—",
+          "Tipo": "Detención",
+          "Mejor valor conocido": "12"
+        }
+      ],
+      "iteraciones": 10,
+      "tiempo_ms": 1.6343000024789944,
+      "memoria_kb": 21.26171875,
+      "parametros": {
+        "modo": "maximizar",
+        "evaluacion": "paisaje",
+        "max_laterales": 0,
+        "reinicios": 5,
+        "max_iteraciones": 100,
+        "semilla": 42,
+        "algoritmo": "hc_reinicios"
+      },
+      "notas": [
+        "Óptimo global del problema: 12; alcanzado."
+      ],
+      "animacion": [
+        {
+          "actual": "x=0",
+          "frontera": [],
+          "expandidos": [
+            "x=0"
+          ],
+          "corrida": 1
+        },
+        {
+          "actual": "x=1",
+          "frontera": [
+            "x=1"
+          ],
+          "expandidos": [
+            "x=0",
+            "x=1"
+          ],
+          "corrida": 1
+        },
+        {
+          "actual": "x=2",
+          "frontera": [
+            "x=2"
+          ],
+          "expandidos": [
+            "x=0",
+            "x=1",
+            "x=2"
+          ],
+          "corrida": 1
+        },
+        {
+          "actual": "x=3",
+          "frontera": [
+            "x=3"
+          ],
+          "expandidos": [
+            "x=0",
+            "x=1",
+            "x=2",
+            "x=3"
+          ],
+          "corrida": 1
+        },
+        {
+          "actual": "x=3",
+          "frontera": [
+            "x=4"
+          ],
+          "expandidos": [
+            "x=0",
+            "x=1",
+            "x=2",
+            "x=3"
+          ],
+          "corrida": 1
+        },
+        {
+          "actual": "x=2",
+          "frontera": [],
+          "expandidos": [
+            "x=2"
+          ],
+          "corrida": 2
+        },
+        {
+          "actual": "x=2",
+          "frontera": [],
+          "expandidos": [
+            "x=2"
+          ],
+          "corrida": 2
+        },
+        {
+          "actual": "x=3",
+          "frontera": [
+            "x=1",
+            "x=3"
+          ],
+          "expandidos": [
+            "x=2",
+            "x=3"
+          ],
+          "corrida": 2
+        },
+        {
+          "actual": "x=3",
+          "frontera": [
+            "x=4"
+          ],
+          "expandidos": [
+            "x=2",
+            "x=3"
+          ],
+          "corrida": 2
+        },
+        {
+          "actual": "x=1",
+          "frontera": [],
+          "expandidos": [
+            "x=1"
+          ],
+          "corrida": 3
+        },
+        {
+          "actual": "x=1",
+          "frontera": [],
+          "expandidos": [
+            "x=1"
+          ],
+          "corrida": 3
+        },
+        {
+          "actual": "x=2",
+          "frontera": [
+            "x=0",
+            "x=2"
+          ],
+          "expandidos": [
+            "x=1",
+            "x=2"
+          ],
+          "corrida": 3
+        },
+        {
+          "actual": "x=3",
+          "frontera": [
+            "x=3"
+          ],
+          "expandidos": [
+            "x=1",
+            "x=2",
+            "x=3"
+          ],
+          "corrida": 3
+        },
+        {
+          "actual": "x=3",
+          "frontera": [
+            "x=4"
+          ],
+          "expandidos": [
+            "x=1",
+            "x=2",
+            "x=3"
+          ],
+          "corrida": 3
+        },
+        {
+          "actual": "x=7",
+          "frontera": [],
+          "expandidos": [
+            "x=7"
+          ],
+          "corrida": 4
+        },
+        {
+          "actual": "x=7",
+          "frontera": [],
+          "expandidos": [
+            "x=7"
+          ],
+          "corrida": 4
+        },
+        {
+          "actual": "x=8",
+          "frontera": [
+            "x=6",
+            "x=8"
+          ],
+          "expandidos": [
+            "x=7",
+            "x=8"
+          ],
+          "corrida": 4
+        },
+        {
+          "actual": "x=8",
+          "frontera": [
+            "x=9"
+          ],
+          "expandidos": [
+            "x=7",
+            "x=8"
+          ],
+          "corrida": 4
+        },
+        {
+          "actual": "x=4",
+          "frontera": [],
+          "expandidos": [
+            "x=4"
+          ],
+          "corrida": 5
+        },
+        {
+          "actual": "x=4",
+          "frontera": [],
+          "expandidos": [
+            "x=4"
+          ],
+          "corrida": 5
+        },
+        {
+          "actual": "x=3",
+          "frontera": [
+            "x=3",
+            "x=5"
+          ],
+          "expandidos": [
+            "x=4",
+            "x=3"
+          ],
+          "corrida": 5
+        },
+        {
+          "actual": "x=3",
+          "frontera": [
+            "x=2"
+          ],
+          "expandidos": [
+            "x=4",
+            "x=3"
+          ],
+          "corrida": 5
+        },
+        {
+          "actual": "x=5",
+          "frontera": [],
+          "expandidos": [
+            "x=5"
+          ],
+          "corrida": 6
+        },
+        {
+          "actual": "x=5",
+          "frontera": [],
+          "expandidos": [
+            "x=5"
+          ],
+          "corrida": 6
+        },
+        {
+          "actual": "x=4",
+          "frontera": [
+            "x=4",
+            "x=6"
+          ],
+          "expandidos": [
+            "x=5",
+            "x=4"
+          ],
+          "corrida": 6
+        },
+        {
+          "actual": "x=3",
+          "frontera": [
+            "x=3"
+          ],
+          "expandidos": [
+            "x=5",
+            "x=4",
+            "x=3"
+          ],
+          "corrida": 6
+        },
+        {
+          "actual": "x=3",
+          "frontera": [
+            "x=2"
+          ],
+          "expandidos": [
+            "x=5",
+            "x=4",
+            "x=3"
+          ],
+          "corrida": 6
+        }
+      ],
+      "mejor_solucion": "x=8",
+      "mejor_valor": 12.0,
+      "recorrido": [
+        "x=7",
+        "x=8"
+      ],
+      "estados_evaluados": [
+        "x=0",
+        "x=1",
+        "x=2",
+        "x=3",
+        "x=4",
+        "x=2",
+        "x=1",
+        "x=3",
+        "x=4",
+        "x=1",
+        "x=0",
+        "x=2",
+        "x=3",
+        "x=4",
+        "x=7",
+        "x=6",
+        "x=8",
+        "x=9",
+        "x=4",
+        "x=3",
+        "x=5",
+        "x=2",
+        "x=5",
+        "x=4",
+        "x=6",
+        "x=3",
+        "x=2"
+      ],
+      "evaluaciones": 27,
+      "reinicios": 5,
+      "convergencia": [
+        3.0,
+        7.0,
+        9.0,
+        9.0,
+        9.0,
+        9.0,
+        12.0,
+        12.0,
+        12.0,
+        12.0
+      ],
+      "optimo_global": 12.0,
+      "longitud": null
+    },
+    {
+      "algoritmo": "Hill Climbing simple",
+      "familia": "optimizacion",
+      "exito": true,
+      "condicion_terminacion": "Óptimo local: ningún vecino mejora el valor actual",
+      "columnas_traza": [
+        "Paso",
+        "Corrida",
+        "Estado",
+        "Valor estado",
+        "Vecinos evaluados",
+        "Movimiento elegido",
+        "Tipo",
+        "Mejor valor conocido"
+      ],
+      "traza": [
+        {
+          "Paso": 0,
+          "Corrida": 1,
+          "Estado": "x=0",
+          "Valor estado": "1",
+          "Vecinos evaluados": "—",
+          "Movimiento elegido": "—",
+          "Tipo": "Estado inicial",
+          "Mejor valor conocido": "1"
+        },
+        {
+          "Paso": 1,
+          "Corrida": 1,
+          "Estado": "x=0",
+          "Valor estado": "1",
+          "Vecinos evaluados": "x=1=3",
+          "Movimiento elegido": "x=0 → x=1 (3)",
+          "Tipo": "Mejora",
+          "Mejor valor conocido": "3"
+        },
+        {
+          "Paso": 2,
+          "Corrida": 1,
+          "Estado": "x=1",
+          "Valor estado": "3",
+          "Vecinos evaluados": "x=2=7",
+          "Movimiento elegido": "x=1 → x=2 (7)",
+          "Tipo": "Mejora",
+          "Mejor valor conocido": "7"
+        },
+        {
+          "Paso": 3,
+          "Corrida": 1,
+          "Estado": "x=2",
+          "Valor estado": "7",
+          "Vecinos evaluados": "x=3=9",
+          "Movimiento elegido": "x=2 → x=3 (9)",
+          "Tipo": "Mejora",
+          "Mejor valor conocido": "9"
+        },
+        {
+          "Paso": 4,
+          "Corrida": 1,
+          "Estado": "x=3",
+          "Valor estado": "9",
+          "Vecinos evaluados": "x=4=6",
+          "Movimiento elegido": "—",
+          "Tipo": "Detención",
+          "Mejor valor conocido": "9"
+        }
+      ],
+      "iteraciones": 3,
+      "tiempo_ms": 0.440500007243827,
+      "memoria_kb": 8.421875,
+      "parametros": {
+        "modo": "maximizar",
+        "evaluacion": "paisaje",
+        "max_laterales": 0,
+        "reinicios": 0,
+        "max_iteraciones": 100,
+        "semilla": 42,
+        "algoritmo": "hc"
+      },
+      "notas": [
+        "Óptimo global del problema: 12; no alcanzado (la solución es un óptimo local)."
+      ],
+      "animacion": [
+        {
+          "actual": "x=0",
+          "frontera": [],
+          "expandidos": [
+            "x=0"
+          ],
+          "corrida": 1
+        },
+        {
+          "actual": "x=1",
+          "frontera": [
+            "x=1"
+          ],
+          "expandidos": [
+            "x=0",
+            "x=1"
+          ],
+          "corrida": 1
+        },
+        {
+          "actual": "x=2",
+          "frontera": [
+            "x=2"
+          ],
+          "expandidos": [
+            "x=0",
+            "x=1",
+            "x=2"
+          ],
+          "corrida": 1
+        },
+        {
+          "actual": "x=3",
+          "frontera": [
+            "x=3"
+          ],
+          "expandidos": [
+            "x=0",
+            "x=1",
+            "x=2",
+            "x=3"
+          ],
+          "corrida": 1
+        },
+        {
+          "actual": "x=3",
+          "frontera": [
+            "x=4"
+          ],
+          "expandidos": [
+            "x=0",
+            "x=1",
+            "x=2",
+            "x=3"
+          ],
+          "corrida": 1
+        }
+      ],
+      "mejor_solucion": "x=3",
+      "mejor_valor": 9.0,
+      "recorrido": [
+        "x=0",
+        "x=1",
+        "x=2",
+        "x=3"
+      ],
+      "estados_evaluados": [
+        "x=0",
+        "x=1",
+        "x=2",
+        "x=3",
+        "x=4"
+      ],
+      "evaluaciones": 5,
+      "reinicios": 0,
+      "convergencia": [
+        3.0,
+        7.0,
+        9.0
+      ],
+      "optimo_global": 12.0,
+      "longitud": null
+    }
+  ],
+  "comparacion": {
+    "familia": "optimizacion",
+    "criterio": "mejor_valor",
+    "filas": [
+      {
+        "Algoritmo": "Algoritmo genético",
+        "Mejor solución": "x=8",
+        "Mejor valor": "12",
+        "Iteraciones/generaciones": 30,
+        "Evaluaciones": 310,
+        "Reinicios": 0,
+        "Tiempo (ms)": 15.558,
+        "Memoria (KB)": 56.1,
+        "Óptimo global": "Sí",
+        "Terminación": "Límite de generaciones alcanzado (30)"
+      },
+      {
+        "Algoritmo": "Hill Climbing con reinicios",
+        "Mejor solución": "x=8",
+        "Mejor valor": "12",
+        "Iteraciones/generaciones": 10,
+        "Evaluaciones": 27,
+        "Reinicios": 5,
+        "Tiempo (ms)": 1.634,
+        "Memoria (KB)": 21.3,
+        "Óptimo global": "Sí",
+        "Terminación": "Óptimo local: ningún vecino mejora el valor actual; reinicios agotados (5)"
+      },
+      {
+        "Algoritmo": "Hill Climbing simple",
+        "Mejor solución": "x=3",
+        "Mejor valor": "9",
+        "Iteraciones/generaciones": 3,
+        "Evaluaciones": 5,
+        "Reinicios": 0,
+        "Tiempo (ms)": 0.441,
+        "Memoria (KB)": 8.4,
+        "Óptimo global": "No",
+        "Terminación": "Óptimo local: ningún vecino mejora el valor actual"
+      }
+    ],
+    "condiciones": [
+      "Objetivo común: todos se evalúan por mejor valor de la función objetivo.",
+      "Entradas equivalentes: Mismo paisaje y codificación (índice del dominio), modo maximizar, semilla 42.",
+      "Configuración documentada: Algoritmo genético {'modo': 'maximizar', 'poblacion': 10, 'generaciones': 30, 'prob_cruce': 0.8, 'prob_mutacion': 0.1, 'semilla': 42, 'bits_por_individuo': 4, 'codificacion': 'índice del dominio en binario', 'seleccion': 'torneo de 2', 'elitismo': 1}; Hill Climbing con reinicios {'modo': 'maximizar', 'evaluacion': 'paisaje', 'max_laterales': 0, 'reinicios': 5, 'max_iteraciones': 100, 'semilla': 42}; Hill Climbing simple {'modo': 'maximizar', 'evaluacion': 'paisaje', 'max_laterales': 0, 'reinicios': 0, 'max_iteraciones': 100, 'semilla': 42}",
+      "Métricas consistentes: tiempo en ms (perf_counter), memoria pico en KB (tracemalloc), costo como suma de aristas.",
+      "Reproducibilidad: semilla 42."
+    ],
+    "limitaciones": [
+      "Resultado de una sola instancia: no se generaliza a otros grafos ni tamaños.",
+      "Con problemas pequeños, las diferencias de milisegundos y kilobytes dependen del equipo y del intérprete.",
+      "Los algoritmos estocásticos se ejecutaron con una sola semilla; otra semilla puede cambiar el resultado.",
+      "Algunas ejecuciones terminaron en un óptimo local, no en el óptimo global."
+    ],
+    "favorecidos": [
+      "Algoritmo genético",
+      "Hill Climbing con reinicios"
+    ],
+    "conclusion": {
+      "Criterio prioritario": "mejor valor de la función objetivo (maximizar).",
+      "Resultados medidos": "Algoritmo genético: valor 12 en x=8, 310 evaluaciones, 15.558 ms; Hill Climbing con reinicios: valor 12 en x=8, 27 evaluaciones, 1.634 ms; Hill Climbing simple: valor 9 en x=3, 5 evaluaciones, 0.441 ms.",
+      "Algoritmo favorecido": "Empate entre Algoritmo genético, Hill Climbing con reinicios (valor objetivo = 12); no hay un ganador único.",
+      "Justificación": "Algoritmo genético mantiene una población de soluciones y las recombina, de modo que explora varias regiones del dominio a la vez. Hill Climbing con reinicios repite la búsqueda desde estados aleatorios y conserva la mejor solución, lo que reduce el riesgo de quedar en un óptimo local.",
+      "Limitaciones del hallazgo": "Resultado de una sola instancia: no se generaliza a otros grafos ni tamaños. Con problemas pequeños, las diferencias de milisegundos y kilobytes dependen del equipo y del intérprete. Los algoritmos estocásticos se ejecutaron con una sola semilla; otra semilla puede cambiar el resultado. Algunas ejecuciones terminaron en un óptimo local, no en el óptimo global."
+    },
+    "hipotesis": "El genético alcanzará un valor igual o mejor (maximizar) que Hill Climbing con reinicios, usando más evaluaciones.",
+    "hipotesis_cumplida": true,
+    "verificacion_hipotesis": "Hill Climbing con reinicios: 12; Algoritmo genético: 12.",
+    "comparable": true,
+    "graficas": {
+      "Mejor valor": {
+        "Algoritmo genético": 12.0,
+        "Hill Climbing con reinicios": 12.0,
+        "Hill Climbing simple": 9.0
+      },
+      "Evaluaciones": {
+        "Algoritmo genético": 310,
+        "Hill Climbing con reinicios": 27,
+        "Hill Climbing simple": 5
+      },
+      "Convergencia": {
+        "Algoritmo genético": [
+          12.0,
+          12.0,
+          12.0,
+          12.0,
+          12.0,
+          12.0,
+          12.0,
+          12.0,
+          12.0,
+          12.0,
+          12.0,
+          12.0,
+          12.0,
+          12.0,
+          12.0,
+          12.0,
+          12.0,
+          12.0,
+          12.0,
+          12.0,
+          12.0,
+          12.0,
+          12.0,
+          12.0,
+          12.0,
+          12.0,
+          12.0,
+          12.0,
+          12.0,
+          12.0,
+          12.0
+        ],
+        "Hill Climbing con reinicios": [
+          3.0,
+          7.0,
+          9.0,
+          9.0,
+          9.0,
+          9.0,
+          12.0,
+          12.0,
+          12.0,
+          12.0
+        ],
+        "Hill Climbing simple": [
+          3.0,
+          7.0,
+          9.0
+        ]
+      },
+      "Tiempo (ms)": {
+        "Algoritmo genético": 15.558,
+        "Hill Climbing con reinicios": 1.634,
+        "Hill Climbing simple": 0.441
+      },
+      "Memoria (KB)": {
+        "Algoritmo genético": 56.1,
+        "Hill Climbing con reinicios": 21.3,
+        "Hill Climbing simple": 8.4
+      }
+    }
+  },
+  "escena": {
+    "tipo": "paisaje",
+    "puntos": [
+      {
+        "id": "x=0",
+        "valor": 1.0
+      },
+      {
+        "id": "x=1",
+        "valor": 3.0
+      },
+      {
+        "id": "x=2",
+        "valor": 7.0
+      },
+      {
+        "id": "x=3",
+        "valor": 9.0
+      },
+      {
+        "id": "x=4",
+        "valor": 6.0
+      },
+      {
+        "id": "x=5",
+        "valor": 4.0
+      },
+      {
+        "id": "x=6",
+        "valor": 5.0
+      },
+      {
+        "id": "x=7",
+        "valor": 8.0
+      },
+      {
+        "id": "x=8",
+        "valor": 12.0
+      },
+      {
+        "id": "x=9",
+        "valor": 10.0
+      },
+      {
+        "id": "x=10",
+        "valor": 7.0
+      }
+    ]
+  }
+}

@@ -1,0 +1,7 @@
+﻿Paso,Nodo extraído,Vecinos apilados,"Frontera (pila, tope primero)",Visitados,Padre
+0,—,—,[S],[],—
+1,S,"[A, B]","[A, B]",[S],—
+2,A,"[C, G]","[C, G, B]","[S, A]",S
+3,C,[D],"[D, G, B]","[S, A, C]",A
+4,D,[G],"[G, G, B]","[S, A, C, D]",C
+5,G (objetivo),—,"[G, B]","[S, A, C, D, G]",D

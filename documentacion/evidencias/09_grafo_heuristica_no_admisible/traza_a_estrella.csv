@@ -1,0 +1,6 @@
+﻿Paso,Nodo expandido,g(n),h(n),f(n),Frontera (nodo:f),Actualización de padres
+0,—,—,—,—,[A:5],g(A) = 0
+1,A,0,5,5,"[B:1, C:13]","B: padre=A, g=1, f=1; C: padre=A, g=3, f=13"
+2,B,1,0,1,"[C:13, H:21]","H: padre=B, g=21, f=21"
+3,C,3,10,13,[H:4],"H: padre=C, g=4, f=4"
+4,H (objetivo),4,0,4,[],—

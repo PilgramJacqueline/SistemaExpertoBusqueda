@@ -26,7 +26,7 @@ Para detener el servidor: `Ctrl + C` en la terminal.
 python -m unittest discover -s tests -v
 ```
 
-**Reproducir las evidencias sin abrir la interfaz** (se guardan en `evidencias/`):
+**Reproducir las evidencias sin abrir la interfaz** (se guardan en `documentacion/evidencias/`):
 
 ```powershell
 python scripts/ejecutar_experimentos.py
@@ -67,6 +67,18 @@ sistema_experto/
 ejemplos_json/              Casos de prueba de la sección 10 (ver su README)
 tests/test_sistema.py       Pruebas automáticas
 scripts/ejecutar_experimentos.py
+documentacion/              Reporte técnico, evidencias, figuras y generadores (ver su README)
+```
+
+## Documentación
+
+La carpeta `documentacion/` contiene `Reporte.docx`, `Reporte.pdf`, las evidencias y las figuras del proyecto.
+Para regenerarla:
+
+```powershell
+python scripts/ejecutar_experimentos.py
+python documentacion/preparar_evidencias.py
+python documentacion/generar_reporte.py
 ```
 
 ## Diseño (SOLID)

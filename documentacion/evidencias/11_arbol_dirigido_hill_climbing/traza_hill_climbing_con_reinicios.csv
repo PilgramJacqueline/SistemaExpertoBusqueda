@@ -1,0 +1,22 @@
+﻿Paso,Corrida,Estado,Valor estado,Vecinos evaluados,Movimiento elegido,Tipo,Mejor valor conocido
+0,1,A,—,—,—,Estado inicial,—
+1,1,A,—,"B=2, C=4",A → C (4),Mejora,4
+2,1,C,4,"F=3, G=4",—,Detención,4
+3,2,C,—,—,—,Reinicio aleatorio,4
+4,2,C,—,—,—,Estado inicial,4
+5,2,C,—,"F=3, G=4",C → G (4),Mejora,4
+6,2,G,4,I=4,—,Detención,4
+7,3,B,—,—,—,Reinicio aleatorio,4
+8,3,B,—,—,—,Estado inicial,4
+9,3,B,—,"D=5, E=1",B → D (5),Mejora,5
+10,3,D,5,ninguno,—,Detención: sin vecinos nuevos,5
+11,4,I,—,—,—,Reinicio aleatorio,5
+12,4,I,—,—,—,Estado inicial,5
+13,4,I,—,ninguno,—,Detención: sin vecinos nuevos,5
+14,5,F,—,—,—,Reinicio aleatorio,5
+15,5,F,—,—,—,Estado inicial,5
+16,5,F,—,ninguno,—,Detención: sin vecinos nuevos,5
+17,6,E,—,—,—,Reinicio aleatorio,5
+18,6,E,—,—,—,Estado inicial,5
+19,6,E,—,H=8,E → H (8),Mejora,8
+20,6,H,8,ninguno,—,Detención: sin vecinos nuevos,8

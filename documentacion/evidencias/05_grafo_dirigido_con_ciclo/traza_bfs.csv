@@ -1,0 +1,7 @@
+﻿Paso,Nodo extraído,Vecinos agregados,Frontera (cola),Visitados,Padre
+0,—,—,[A],[A],—
+1,A,[B],[B],"[A, B]",—
+2,B,"[C, D]","[C, D]","[A, B, C, D]",A
+3,C,[],[D],"[A, B, C, D]",B
+4,D,[E],[E],"[A, B, C, D, E]",B
+5,E (objetivo),—,[],"[A, B, C, D, E]",D

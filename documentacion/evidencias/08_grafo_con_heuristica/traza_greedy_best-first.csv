@@ -1,0 +1,6 @@
+﻿Paso,Nodo expandido,h(n),Frontera priorizada (nodo:h),Vecinos agregados,Padre
+0,—,—,[S:7],—,—
+1,S,7,"[B:4, A:6]","[A(h=6), B(h=4)]",—
+2,B,4,"[E:1, D:3, A:6]","[D(h=3), E(h=1)]",S
+3,E,1,"[H:0, D:3, A:6]",[H(h=0)],B
+4,H (objetivo),0,"[D:3, A:6]",—,E

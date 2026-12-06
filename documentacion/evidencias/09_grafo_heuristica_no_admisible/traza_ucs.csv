@@ -1,0 +1,6 @@
+﻿Paso,Nodo extraído,g(n),Frontera (nodo:g),Actualización de costos y padres,Padre
+0,—,—,[A:0],g(A) = 0,—
+1,A,0,"[B:1, C:3]","B: g=1, padre=A; C: g=3, padre=A",—
+2,B,1,"[C:3, H:21]","H: g=21, padre=B",A
+3,C,3,[H:4],"H: g=4, padre=C (antes 21)",A
+4,H (objetivo),4,[],—,C

@@ -1,0 +1,1030 @@
+{
+  "experimento": {
+    "id": "EXP5",
+    "nombre": "Hill Climbing: simple, con laterales y con reinicios",
+    "pregunta": "¿Los movimientos laterales y los reinicios mejoran el valor alcanzado?",
+    "hipotesis": "Las variantes con laterales y reinicios alcanzarán un valor igual o mejor (maximizar) que la versión simple, con más evaluaciones.",
+    "algoritmos": [
+      {
+        "clave": "hc",
+        "nombre": "Hill Climbing simple"
+      },
+      {
+        "clave": "hc_laterales",
+        "nombre": "Hill Climbing con laterales"
+      },
+      {
+        "clave": "hc_reinicios",
+        "nombre": "Hill Climbing con reinicios"
+      }
+    ],
+    "alternativas": [],
+    "metricas": [
+      "Mejor valor",
+      "Iteraciones/generaciones",
+      "Evaluaciones",
+      "Reinicios",
+      "Tiempo (ms)",
+      "Memoria (KB)"
+    ],
+    "condiciones": "Misma función de evaluación, estado inicial A, modo maximizar, semilla 42.",
+    "criterio": "mejor_valor",
+    "familia": "optimizacion",
+    "justificacion": "Las tres variantes comparten evaluación y estado inicial; solo cambia la estrategia para escapar de óptimos locales.",
+    "reglas": [
+      "C8",
+      "P9"
+    ],
+    "descartados": {},
+    "datos_requeridos": [],
+    "texto_criterio": "mejor valor de la función objetivo"
+  },
+  "resultados": [
+    {
+      "algoritmo": "Hill Climbing simple",
+      "familia": "optimizacion",
+      "exito": true,
+      "condicion_terminacion": "Meseta: se agotaron los movimientos laterales",
+      "columnas_traza": [
+        "Paso",
+        "Corrida",
+        "Estado",
+        "Valor estado",
+        "Vecinos evaluados",
+        "Movimiento elegido",
+        "Tipo",
+        "Mejor valor conocido"
+      ],
+      "traza": [
+        {
+          "Paso": 0,
+          "Corrida": 1,
+          "Estado": "A",
+          "Valor estado": "—",
+          "Vecinos evaluados": "—",
+          "Movimiento elegido": "—",
+          "Tipo": "Estado inicial",
+          "Mejor valor conocido": "—"
+        },
+        {
+          "Paso": 1,
+          "Corrida": 1,
+          "Estado": "A",
+          "Valor estado": "—",
+          "Vecinos evaluados": "B=2, C=4",
+          "Movimiento elegido": "A → C (4)",
+          "Tipo": "Mejora",
+          "Mejor valor conocido": "4"
+        },
+        {
+          "Paso": 2,
+          "Corrida": 1,
+          "Estado": "C",
+          "Valor estado": "4",
+          "Vecinos evaluados": "F=3, G=4",
+          "Movimiento elegido": "—",
+          "Tipo": "Detención",
+          "Mejor valor conocido": "4"
+        }
+      ],
+      "iteraciones": 1,
+      "tiempo_ms": 0.2806999982567504,
+      "memoria_kb": 5.76953125,
+      "parametros": {
+        "modo": "maximizar",
+        "evaluacion": "aristas",
+        "max_laterales": 0,
+        "reinicios": 0,
+        "max_iteraciones": 100,
+        "semilla": 42,
+        "algoritmo": "hc"
+      },
+      "notas": [
+        "Los números de las transiciones se usan como evaluación local del movimiento, no como costo acumulado g(n).",
+        "Óptimo global del problema: 8; no alcanzado (la solución es un óptimo local)."
+      ],
+      "animacion": [
+        {
+          "actual": "A",
+          "frontera": [],
+          "expandidos": [
+            "A"
+          ],
+          "corrida": 1
+        },
+        {
+          "actual": "C",
+          "frontera": [
+            "B",
+            "C"
+          ],
+          "expandidos": [
+            "A",
+            "C"
+          ],
+          "corrida": 1
+        },
+        {
+          "actual": "C",
+          "frontera": [
+            "F",
+            "G"
+          ],
+          "expandidos": [
+            "A",
+            "C"
+          ],
+          "corrida": 1
+        }
+      ],
+      "mejor_solucion": "C",
+      "mejor_valor": 4.0,
+      "recorrido": [
+        "A",
+        "C"
+      ],
+      "estados_evaluados": [
+        "A",
+        "B",
+        "C",
+        "F",
+        "G"
+      ],
+      "evaluaciones": 5,
+      "reinicios": 0,
+      "convergencia": [
+        4.0
+      ],
+      "optimo_global": 8.0,
+      "longitud": null
+    },
+    {
+      "algoritmo": "Hill Climbing con laterales",
+      "familia": "optimizacion",
+      "exito": true,
+      "condicion_terminacion": "Sin vecinos nuevos por evaluar",
+      "columnas_traza": [
+        "Paso",
+        "Corrida",
+        "Estado",
+        "Valor estado",
+        "Vecinos evaluados",
+        "Movimiento elegido",
+        "Tipo",
+        "Mejor valor conocido"
+      ],
+      "traza": [
+        {
+          "Paso": 0,
+          "Corrida": 1,
+          "Estado": "A",
+          "Valor estado": "—",
+          "Vecinos evaluados": "—",
+          "Movimiento elegido": "—",
+          "Tipo": "Estado inicial",
+          "Mejor valor conocido": "—"
+        },
+        {
+          "Paso": 1,
+          "Corrida": 1,
+          "Estado": "A",
+          "Valor estado": "—",
+          "Vecinos evaluados": "B=2, C=4",
+          "Movimiento elegido": "A → C (4)",
+          "Tipo": "Mejora",
+          "Mejor valor conocido": "4"
+        },
+        {
+          "Paso": 2,
+          "Corrida": 1,
+          "Estado": "C",
+          "Valor estado": "—",
+          "Vecinos evaluados": "F=3, G=4",
+          "Movimiento elegido": "C → G (4)",
+          "Tipo": "Movimiento lateral",
+          "Mejor valor conocido": "4"
+        },
+        {
+          "Paso": 3,
+          "Corrida": 1,
+          "Estado": "G",
+          "Valor estado": "—",
+          "Vecinos evaluados": "I=4",
+          "Movimiento elegido": "G → I (4)",
+          "Tipo": "Movimiento lateral",
+          "Mejor valor conocido": "4"
+        },
+        {
+          "Paso": 4,
+          "Corrida": 1,
+          "Estado": "I",
+          "Valor estado": "4",
+          "Vecinos evaluados": "ninguno",
+          "Movimiento elegido": "—",
+          "Tipo": "Detención: sin vecinos nuevos",
+          "Mejor valor conocido": "4"
+        }
+      ],
+      "iteraciones": 3,
+      "tiempo_ms": 0.3041000018129125,
+      "memoria_kb": 6.859375,
+      "parametros": {
+        "modo": "maximizar",
+        "evaluacion": "aristas",
+        "max_laterales": 3,
+        "reinicios": 0,
+        "max_iteraciones": 100,
+        "semilla": 42,
+        "algoritmo": "hc_laterales"
+      },
+      "notas": [
+        "Los números de las transiciones se usan como evaluación local del movimiento, no como costo acumulado g(n).",
+        "Óptimo global del problema: 8; no alcanzado (la solución es un óptimo local)."
+      ],
+      "animacion": [
+        {
+          "actual": "A",
+          "frontera": [],
+          "expandidos": [
+            "A"
+          ],
+          "corrida": 1
+        },
+        {
+          "actual": "C",
+          "frontera": [
+            "B",
+            "C"
+          ],
+          "expandidos": [
+            "A",
+            "C"
+          ],
+          "corrida": 1
+        },
+        {
+          "actual": "G",
+          "frontera": [
+            "F",
+            "G"
+          ],
+          "expandidos": [
+            "A",
+            "C",
+            "G"
+          ],
+          "corrida": 1
+        },
+        {
+          "actual": "I",
+          "frontera": [
+            "I"
+          ],
+          "expandidos": [
+            "A",
+            "C",
+            "G",
+            "I"
+          ],
+          "corrida": 1
+        },
+        {
+          "actual": "I",
+          "frontera": [],
+          "expandidos": [
+            "A",
+            "C",
+            "G",
+            "I"
+          ],
+          "corrida": 1
+        }
+      ],
+      "mejor_solucion": "I",
+      "mejor_valor": 4.0,
+      "recorrido": [
+        "A",
+        "C",
+        "G",
+        "I"
+      ],
+      "estados_evaluados": [
+        "A",
+        "B",
+        "C",
+        "F",
+        "G",
+        "I"
+      ],
+      "evaluaciones": 6,
+      "reinicios": 0,
+      "convergencia": [
+        4.0,
+        4.0,
+        4.0
+      ],
+      "optimo_global": 8.0,
+      "longitud": null
+    },
+    {
+      "algoritmo": "Hill Climbing con reinicios",
+      "familia": "optimizacion",
+      "exito": true,
+      "condicion_terminacion": "Sin vecinos nuevos por evaluar; reinicios agotados (5)",
+      "columnas_traza": [
+        "Paso",
+        "Corrida",
+        "Estado",
+        "Valor estado",
+        "Vecinos evaluados",
+        "Movimiento elegido",
+        "Tipo",
+        "Mejor valor conocido"
+      ],
+      "traza": [
+        {
+          "Paso": 0,
+          "Corrida": 1,
+          "Estado": "A",
+          "Valor estado": "—",
+          "Vecinos evaluados": "—",
+          "Movimiento elegido": "—",
+          "Tipo": "Estado inicial",
+          "Mejor valor conocido": "—"
+        },
+        {
+          "Paso": 1,
+          "Corrida": 1,
+          "Estado": "A",
+          "Valor estado": "—",
+          "Vecinos evaluados": "B=2, C=4",
+          "Movimiento elegido": "A → C (4)",
+          "Tipo": "Mejora",
+          "Mejor valor conocido": "4"
+        },
+        {
+          "Paso": 2,
+          "Corrida": 1,
+          "Estado": "C",
+          "Valor estado": "4",
+          "Vecinos evaluados": "F=3, G=4",
+          "Movimiento elegido": "—",
+          "Tipo": "Detención",
+          "Mejor valor conocido": "4"
+        },
+        {
+          "Paso": 3,
+          "Corrida": 2,
+          "Estado": "C",
+          "Valor estado": "—",
+          "Vecinos evaluados": "—",
+          "Movimiento elegido": "—",
+          "Tipo": "Reinicio aleatorio",
+          "Mejor valor conocido": "4"
+        },
+        {
+          "Paso": 4,
+          "Corrida": 2,
+          "Estado": "C",
+          "Valor estado": "—",
+          "Vecinos evaluados": "—",
+          "Movimiento elegido": "—",
+          "Tipo": "Estado inicial",
+          "Mejor valor conocido": "4"
+        },
+        {
+          "Paso": 5,
+          "Corrida": 2,
+          "Estado": "C",
+          "Valor estado": "—",
+          "Vecinos evaluados": "F=3, G=4",
+          "Movimiento elegido": "C → G (4)",
+          "Tipo": "Mejora",
+          "Mejor valor conocido": "4"
+        },
+        {
+          "Paso": 6,
+          "Corrida": 2,
+          "Estado": "G",
+          "Valor estado": "4",
+          "Vecinos evaluados": "I=4",
+          "Movimiento elegido": "—",
+          "Tipo": "Detención",
+          "Mejor valor conocido": "4"
+        },
+        {
+          "Paso": 7,
+          "Corrida": 3,
+          "Estado": "B",
+          "Valor estado": "—",
+          "Vecinos evaluados": "—",
+          "Movimiento elegido": "—",
+          "Tipo": "Reinicio aleatorio",
+          "Mejor valor conocido": "4"
+        },
+        {
+          "Paso": 8,
+          "Corrida": 3,
+          "Estado": "B",
+          "Valor estado": "—",
+          "Vecinos evaluados": "—",
+          "Movimiento elegido": "—",
+          "Tipo": "Estado inicial",
+          "Mejor valor conocido": "4"
+        },
+        {
+          "Paso": 9,
+          "Corrida": 3,
+          "Estado": "B",
+          "Valor estado": "—",
+          "Vecinos evaluados": "D=5, E=1",
+          "Movimiento elegido": "B → D (5)",
+          "Tipo": "Mejora",
+          "Mejor valor conocido": "5"
+        },
+        {
+          "Paso": 10,
+          "Corrida": 3,
+          "Estado": "D",
+          "Valor estado": "5",
+          "Vecinos evaluados": "ninguno",
+          "Movimiento elegido": "—",
+          "Tipo": "Detención: sin vecinos nuevos",
+          "Mejor valor conocido": "5"
+        },
+        {
+          "Paso": 11,
+          "Corrida": 4,
+          "Estado": "I",
+          "Valor estado": "—",
+          "Vecinos evaluados": "—",
+          "Movimiento elegido": "—",
+          "Tipo": "Reinicio aleatorio",
+          "Mejor valor conocido": "5"
+        },
+        {
+          "Paso": 12,
+          "Corrida": 4,
+          "Estado": "I",
+          "Valor estado": "—",
+          "Vecinos evaluados": "—",
+          "Movimiento elegido": "—",
+          "Tipo": "Estado inicial",
+          "Mejor valor conocido": "5"
+        },
+        {
+          "Paso": 13,
+          "Corrida": 4,
+          "Estado": "I",
+          "Valor estado": "—",
+          "Vecinos evaluados": "ninguno",
+          "Movimiento elegido": "—",
+          "Tipo": "Detención: sin vecinos nuevos",
+          "Mejor valor conocido": "5"
+        },
+        {
+          "Paso": 14,
+          "Corrida": 5,
+          "Estado": "F",
+          "Valor estado": "—",
+          "Vecinos evaluados": "—",
+          "Movimiento elegido": "—",
+          "Tipo": "Reinicio aleatorio",
+          "Mejor valor conocido": "5"
+        },
+        {
+          "Paso": 15,
+          "Corrida": 5,
+          "Estado": "F",
+          "Valor estado": "—",
+          "Vecinos evaluados": "—",
+          "Movimiento elegido": "—",
+          "Tipo": "Estado inicial",
+          "Mejor valor conocido": "5"
+        },
+        {
+          "Paso": 16,
+          "Corrida": 5,
+          "Estado": "F",
+          "Valor estado": "—",
+          "Vecinos evaluados": "ninguno",
+          "Movimiento elegido": "—",
+          "Tipo": "Detención: sin vecinos nuevos",
+          "Mejor valor conocido": "5"
+        },
+        {
+          "Paso": 17,
+          "Corrida": 6,
+          "Estado": "E",
+          "Valor estado": "—",
+          "Vecinos evaluados": "—",
+          "Movimiento elegido": "—",
+          "Tipo": "Reinicio aleatorio",
+          "Mejor valor conocido": "5"
+        },
+        {
+          "Paso": 18,
+          "Corrida": 6,
+          "Estado": "E",
+          "Valor estado": "—",
+          "Vecinos evaluados": "—",
+          "Movimiento elegido": "—",
+          "Tipo": "Estado inicial",
+          "Mejor valor conocido": "5"
+        },
+        {
+          "Paso": 19,
+          "Corrida": 6,
+          "Estado": "E",
+          "Valor estado": "—",
+          "Vecinos evaluados": "H=8",
+          "Movimiento elegido": "E → H (8)",
+          "Tipo": "Mejora",
+          "Mejor valor conocido": "8"
+        },
+        {
+          "Paso": 20,
+          "Corrida": 6,
+          "Estado": "H",
+          "Valor estado": "8",
+          "Vecinos evaluados": "ninguno",
+          "Movimiento elegido": "—",
+          "Tipo": "Detención: sin vecinos nuevos",
+          "Mejor valor conocido": "8"
+        }
+      ],
+      "iteraciones": 4,
+      "tiempo_ms": 0.7277999975485727,
+      "memoria_kb": 13.01171875,
+      "parametros": {
+        "modo": "maximizar",
+        "evaluacion": "aristas",
+        "max_laterales": 0,
+        "reinicios": 5,
+        "max_iteraciones": 100,
+        "semilla": 42,
+        "algoritmo": "hc_reinicios"
+      },
+      "notas": [
+        "Los números de las transiciones se usan como evaluación local del movimiento, no como costo acumulado g(n).",
+        "Óptimo global del problema: 8; alcanzado."
+      ],
+      "animacion": [
+        {
+          "actual": "A",
+          "frontera": [],
+          "expandidos": [
+            "A"
+          ],
+          "corrida": 1
+        },
+        {
+          "actual": "C",
+          "frontera": [
+            "B",
+            "C"
+          ],
+          "expandidos": [
+            "A",
+            "C"
+          ],
+          "corrida": 1
+        },
+        {
+          "actual": "C",
+          "frontera": [
+            "F",
+            "G"
+          ],
+          "expandidos": [
+            "A",
+            "C"
+          ],
+          "corrida": 1
+        },
+        {
+          "actual": "C",
+          "frontera": [],
+          "expandidos": [
+            "C"
+          ],
+          "corrida": 2
+        },
+        {
+          "actual": "C",
+          "frontera": [],
+          "expandidos": [
+            "C"
+          ],
+          "corrida": 2
+        },
+        {
+          "actual": "G",
+          "frontera": [
+            "F",
+            "G"
+          ],
+          "expandidos": [
+            "C",
+            "G"
+          ],
+          "corrida": 2
+        },
+        {
+          "actual": "G",
+          "frontera": [
+            "I"
+          ],
+          "expandidos": [
+            "C",
+            "G"
+          ],
+          "corrida": 2
+        },
+        {
+          "actual": "B",
+          "frontera": [],
+          "expandidos": [
+            "B"
+          ],
+          "corrida": 3
+        },
+        {
+          "actual": "B",
+          "frontera": [],
+          "expandidos": [
+            "B"
+          ],
+          "corrida": 3
+        },
+        {
+          "actual": "D",
+          "frontera": [
+            "D",
+            "E"
+          ],
+          "expandidos": [
+            "B",
+            "D"
+          ],
+          "corrida": 3
+        },
+        {
+          "actual": "D",
+          "frontera": [],
+          "expandidos": [
+            "B",
+            "D"
+          ],
+          "corrida": 3
+        },
+        {
+          "actual": "I",
+          "frontera": [],
+          "expandidos": [
+            "I"
+          ],
+          "corrida": 4
+        },
+        {
+          "actual": "I",
+          "frontera": [],
+          "expandidos": [
+            "I"
+          ],
+          "corrida": 4
+        },
+        {
+          "actual": "I",
+          "frontera": [],
+          "expandidos": [
+            "I"
+          ],
+          "corrida": 4
+        },
+        {
+          "actual": "F",
+          "frontera": [],
+          "expandidos": [
+            "F"
+          ],
+          "corrida": 5
+        },
+        {
+          "actual": "F",
+          "frontera": [],
+          "expandidos": [
+            "F"
+          ],
+          "corrida": 5
+        },
+        {
+          "actual": "F",
+          "frontera": [],
+          "expandidos": [
+            "F"
+          ],
+          "corrida": 5
+        },
+        {
+          "actual": "E",
+          "frontera": [],
+          "expandidos": [
+            "E"
+          ],
+          "corrida": 6
+        },
+        {
+          "actual": "E",
+          "frontera": [],
+          "expandidos": [
+            "E"
+          ],
+          "corrida": 6
+        },
+        {
+          "actual": "H",
+          "frontera": [
+            "H"
+          ],
+          "expandidos": [
+            "E",
+            "H"
+          ],
+          "corrida": 6
+        },
+        {
+          "actual": "H",
+          "frontera": [],
+          "expandidos": [
+            "E",
+            "H"
+          ],
+          "corrida": 6
+        }
+      ],
+      "mejor_solucion": "H",
+      "mejor_valor": 8.0,
+      "recorrido": [
+        "E",
+        "H"
+      ],
+      "estados_evaluados": [
+        "A",
+        "B",
+        "C",
+        "F",
+        "G",
+        "C",
+        "F",
+        "G",
+        "I",
+        "B",
+        "D",
+        "E",
+        "I",
+        "F",
+        "E",
+        "H"
+      ],
+      "evaluaciones": 16,
+      "reinicios": 5,
+      "convergencia": [
+        4.0,
+        4.0,
+        5.0,
+        8.0
+      ],
+      "optimo_global": 8.0,
+      "longitud": null
+    }
+  ],
+  "comparacion": {
+    "familia": "optimizacion",
+    "criterio": "mejor_valor",
+    "filas": [
+      {
+        "Algoritmo": "Hill Climbing simple",
+        "Mejor solución": "C",
+        "Mejor valor": "4",
+        "Iteraciones/generaciones": 1,
+        "Evaluaciones": 5,
+        "Reinicios": 0,
+        "Tiempo (ms)": 0.281,
+        "Memoria (KB)": 5.8,
+        "Óptimo global": "No",
+        "Terminación": "Meseta: se agotaron los movimientos laterales"
+      },
+      {
+        "Algoritmo": "Hill Climbing con laterales",
+        "Mejor solución": "I",
+        "Mejor valor": "4",
+        "Iteraciones/generaciones": 3,
+        "Evaluaciones": 6,
+        "Reinicios": 0,
+        "Tiempo (ms)": 0.304,
+        "Memoria (KB)": 6.9,
+        "Óptimo global": "No",
+        "Terminación": "Sin vecinos nuevos por evaluar"
+      },
+      {
+        "Algoritmo": "Hill Climbing con reinicios",
+        "Mejor solución": "H",
+        "Mejor valor": "8",
+        "Iteraciones/generaciones": 4,
+        "Evaluaciones": 16,
+        "Reinicios": 5,
+        "Tiempo (ms)": 0.728,
+        "Memoria (KB)": 13.0,
+        "Óptimo global": "Sí",
+        "Terminación": "Sin vecinos nuevos por evaluar; reinicios agotados (5)"
+      }
+    ],
+    "condiciones": [
+      "Objetivo común: todos se evalúan por mejor valor de la función objetivo.",
+      "Entradas equivalentes: Misma función de evaluación, estado inicial A, modo maximizar, semilla 42.",
+      "Configuración documentada: Hill Climbing simple {'modo': 'maximizar', 'evaluacion': 'aristas', 'max_laterales': 0, 'reinicios': 0, 'max_iteraciones': 100, 'semilla': 42}; Hill Climbing con laterales {'modo': 'maximizar', 'evaluacion': 'aristas', 'max_laterales': 3, 'reinicios': 0, 'max_iteraciones': 100, 'semilla': 42}; Hill Climbing con reinicios {'modo': 'maximizar', 'evaluacion': 'aristas', 'max_laterales': 0, 'reinicios': 5, 'max_iteraciones': 100, 'semilla': 42}",
+      "Métricas consistentes: tiempo en ms (perf_counter), memoria pico en KB (tracemalloc), costo como suma de aristas.",
+      "Reproducibilidad: semilla 42."
+    ],
+    "limitaciones": [
+      "Resultado de una sola instancia: no se generaliza a otros grafos ni tamaños.",
+      "Con problemas pequeños, las diferencias de milisegundos y kilobytes dependen del equipo y del intérprete.",
+      "Los algoritmos estocásticos se ejecutaron con una sola semilla; otra semilla puede cambiar el resultado.",
+      "Algunas ejecuciones terminaron en un óptimo local, no en el óptimo global."
+    ],
+    "favorecidos": [
+      "Hill Climbing con reinicios"
+    ],
+    "conclusion": {
+      "Criterio prioritario": "mejor valor de la función objetivo (maximizar).",
+      "Resultados medidos": "Hill Climbing simple: valor 4 en C, 5 evaluaciones, 0.281 ms; Hill Climbing con laterales: valor 4 en I, 6 evaluaciones, 0.304 ms; Hill Climbing con reinicios: valor 8 en H, 16 evaluaciones, 0.728 ms.",
+      "Algoritmo favorecido": "Hill Climbing con reinicios (valor objetivo = 8).",
+      "Justificación": "Hill Climbing con reinicios repite la búsqueda desde estados aleatorios y conserva la mejor solución, lo que reduce el riesgo de quedar en un óptimo local.",
+      "Limitaciones del hallazgo": "Resultado de una sola instancia: no se generaliza a otros grafos ni tamaños. Con problemas pequeños, las diferencias de milisegundos y kilobytes dependen del equipo y del intérprete. Los algoritmos estocásticos se ejecutaron con una sola semilla; otra semilla puede cambiar el resultado. Algunas ejecuciones terminaron en un óptimo local, no en el óptimo global."
+    },
+    "hipotesis": "Las variantes con laterales y reinicios alcanzarán un valor igual o mejor (maximizar) que la versión simple, con más evaluaciones.",
+    "hipotesis_cumplida": true,
+    "verificacion_hipotesis": "Hill Climbing simple: 4; Hill Climbing con reinicios: 8.",
+    "comparable": true,
+    "graficas": {
+      "Mejor valor": {
+        "Hill Climbing simple": 4.0,
+        "Hill Climbing con laterales": 4.0,
+        "Hill Climbing con reinicios": 8.0
+      },
+      "Evaluaciones": {
+        "Hill Climbing simple": 5,
+        "Hill Climbing con laterales": 6,
+        "Hill Climbing con reinicios": 16
+      },
+      "Convergencia": {
+        "Hill Climbing simple": [
+          4.0
+        ],
+        "Hill Climbing con laterales": [
+          4.0,
+          4.0,
+          4.0
+        ],
+        "Hill Climbing con reinicios": [
+          4.0,
+          4.0,
+          5.0,
+          8.0
+        ]
+      },
+      "Tiempo (ms)": {
+        "Hill Climbing simple": 0.281,
+        "Hill Climbing con laterales": 0.304,
+        "Hill Climbing con reinicios": 0.728
+      },
+      "Memoria (KB)": {
+        "Hill Climbing simple": 5.8,
+        "Hill Climbing con laterales": 6.9,
+        "Hill Climbing con reinicios": 13.0
+      }
+    }
+  },
+  "escena": {
+    "tipo": "grafo",
+    "nodos": [
+      {
+        "id": "A",
+        "x": 0.5,
+        "y": 0.125,
+        "h": null,
+        "f": null
+      },
+      {
+        "id": "B",
+        "x": 0.3333333333333333,
+        "y": 0.375,
+        "h": null,
+        "f": null
+      },
+      {
+        "id": "C",
+        "x": 0.6666666666666666,
+        "y": 0.375,
+        "h": null,
+        "f": null
+      },
+      {
+        "id": "D",
+        "x": 0.2,
+        "y": 0.625,
+        "h": null,
+        "f": null
+      },
+      {
+        "id": "E",
+        "x": 0.4,
+        "y": 0.625,
+        "h": null,
+        "f": null
+      },
+      {
+        "id": "F",
+        "x": 0.6,
+        "y": 0.625,
+        "h": null,
+        "f": null
+      },
+      {
+        "id": "G",
+        "x": 0.8,
+        "y": 0.625,
+        "h": null,
+        "f": null
+      },
+      {
+        "id": "H",
+        "x": 0.3333333333333333,
+        "y": 0.875,
+        "h": null,
+        "f": null
+      },
+      {
+        "id": "I",
+        "x": 0.6666666666666666,
+        "y": 0.875,
+        "h": null,
+        "f": null
+      }
+    ],
+    "aristas": [
+      {
+        "origen": "A",
+        "destino": "B",
+        "costo": 2.0,
+        "dirigida": true
+      },
+      {
+        "origen": "A",
+        "destino": "C",
+        "costo": 4.0,
+        "dirigida": true
+      },
+      {
+        "origen": "B",
+        "destino": "D",
+        "costo": 5.0,
+        "dirigida": true
+      },
+      {
+        "origen": "B",
+        "destino": "E",
+        "costo": 1.0,
+        "dirigida": true
+      },
+      {
+        "origen": "C",
+        "destino": "F",
+        "costo": 3.0,
+        "dirigida": true
+      },
+      {
+        "origen": "C",
+        "destino": "G",
+        "costo": 4.0,
+        "dirigida": true
+      },
+      {
+        "origen": "E",
+        "destino": "H",
+        "costo": 8.0,
+        "dirigida": true
+      },
+      {
+        "origen": "G",
+        "destino": "I",
+        "costo": 4.0,
+        "dirigida": true
+      }
+    ],
+    "mostrar_costos": true,
+    "inicio": "A",
+    "objetivo": null
+  }
+}

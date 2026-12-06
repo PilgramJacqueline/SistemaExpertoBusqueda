@@ -1,0 +1,641 @@
+{
+  "experimento": {
+    "id": "EXP3",
+    "nombre": "Costo y expansión con heurística: A* frente a UCS y Greedy",
+    "pregunta": "¿La heurística reduce las expansiones sin perder el costo mínimo?",
+    "hipotesis": "Como h(n) no es admisible, A* podría obtener un costo mayor que UCS; UCS conservará el costo mínimo.",
+    "algoritmos": [
+      {
+        "clave": "a_estrella",
+        "nombre": "A*"
+      },
+      {
+        "clave": "ucs",
+        "nombre": "UCS"
+      },
+      {
+        "clave": "greedy",
+        "nombre": "Greedy Best-First"
+      }
+    ],
+    "alternativas": [
+      {
+        "clave": "bfs",
+        "nombre": "BFS"
+      }
+    ],
+    "metricas": [
+      "Éxito",
+      "Longitud del camino",
+      "Costo total",
+      "Nodos expandidos",
+      "Tiempo (ms)",
+      "Memoria (KB)"
+    ],
+    "condiciones": "Mismo grafo, inicio A, objetivo H y orden de vecinos del JSON. Heurística declarada en el JSON.",
+    "criterio": "menor_costo",
+    "familia": "busqueda",
+    "justificacion": "UCS equivale a A* con h = 0 y Greedy a usar solo h: el contraste separa el efecto de g(n), h(n) y g(n)+h(n).",
+    "reglas": [
+      "C3",
+      "C5",
+      "C6",
+      "P5"
+    ],
+    "descartados": {},
+    "datos_requeridos": [],
+    "texto_criterio": "menor costo total"
+  },
+  "resultados": [
+    {
+      "algoritmo": "A*",
+      "familia": "busqueda",
+      "exito": true,
+      "condicion_terminacion": "Objetivo alcanzado",
+      "columnas_traza": [
+        "Paso",
+        "Nodo expandido",
+        "g(n)",
+        "h(n)",
+        "f(n)",
+        "Frontera (nodo:f)",
+        "Actualización de padres"
+      ],
+      "traza": [
+        {
+          "Paso": 0,
+          "Nodo expandido": "—",
+          "g(n)": "—",
+          "h(n)": "—",
+          "f(n)": "—",
+          "Frontera (nodo:f)": "[A:5]",
+          "Actualización de padres": "g(A) = 0"
+        },
+        {
+          "Paso": 1,
+          "Nodo expandido": "A",
+          "g(n)": "0",
+          "h(n)": "5",
+          "f(n)": "5",
+          "Frontera (nodo:f)": "[B:1, C:13]",
+          "Actualización de padres": "B: padre=A, g=1, f=1; C: padre=A, g=3, f=13"
+        },
+        {
+          "Paso": 2,
+          "Nodo expandido": "B",
+          "g(n)": "1",
+          "h(n)": "0",
+          "f(n)": "1",
+          "Frontera (nodo:f)": "[C:13, H:21]",
+          "Actualización de padres": "H: padre=B, g=21, f=21"
+        },
+        {
+          "Paso": 3,
+          "Nodo expandido": "C",
+          "g(n)": "3",
+          "h(n)": "10",
+          "f(n)": "13",
+          "Frontera (nodo:f)": "[H:4]",
+          "Actualización de padres": "H: padre=C, g=4, f=4"
+        },
+        {
+          "Paso": 4,
+          "Nodo expandido": "H (objetivo)",
+          "g(n)": "4",
+          "h(n)": "0",
+          "f(n)": "4",
+          "Frontera (nodo:f)": "[]",
+          "Actualización de padres": "—"
+        }
+      ],
+      "iteraciones": 4,
+      "tiempo_ms": 0.5363000091165304,
+      "memoria_kb": 3.80078125,
+      "parametros": {
+        "algoritmo": "a_estrella"
+      },
+      "notas": [],
+      "animacion": [
+        {
+          "actual": null,
+          "frontera": [
+            "A"
+          ],
+          "expandidos": [],
+          "padres": {}
+        },
+        {
+          "actual": "A",
+          "frontera": [
+            "B",
+            "C"
+          ],
+          "expandidos": [
+            "A"
+          ],
+          "padres": {
+            "B": "A",
+            "C": "A"
+          }
+        },
+        {
+          "actual": "B",
+          "frontera": [
+            "C",
+            "H"
+          ],
+          "expandidos": [
+            "A",
+            "B"
+          ],
+          "padres": {
+            "B": "A",
+            "C": "A",
+            "H": "B"
+          }
+        },
+        {
+          "actual": "C",
+          "frontera": [
+            "H"
+          ],
+          "expandidos": [
+            "A",
+            "B",
+            "C"
+          ],
+          "padres": {
+            "B": "A",
+            "C": "A",
+            "H": "C"
+          }
+        },
+        {
+          "actual": "H",
+          "frontera": [],
+          "expandidos": [
+            "A",
+            "B",
+            "C",
+            "H"
+          ],
+          "padres": {
+            "B": "A",
+            "C": "A",
+            "H": "C"
+          }
+        }
+      ],
+      "ruta": [
+        "A",
+        "C",
+        "H"
+      ],
+      "orden_busqueda": [
+        "A",
+        "B",
+        "C",
+        "H"
+      ],
+      "criterio_orden": "nodos expandidos",
+      "costo_total": 4.0,
+      "nodos_expandidos": 4,
+      "garantia": "Sin garantía: la heurística no es admisible",
+      "longitud": 2
+    },
+    {
+      "algoritmo": "UCS",
+      "familia": "busqueda",
+      "exito": true,
+      "condicion_terminacion": "Objetivo alcanzado",
+      "columnas_traza": [
+        "Paso",
+        "Nodo extraído",
+        "g(n)",
+        "Frontera (nodo:g)",
+        "Actualización de costos y padres",
+        "Padre"
+      ],
+      "traza": [
+        {
+          "Paso": 0,
+          "Nodo extraído": "—",
+          "g(n)": "—",
+          "Frontera (nodo:g)": "[A:0]",
+          "Actualización de costos y padres": "g(A) = 0",
+          "Padre": "—"
+        },
+        {
+          "Paso": 1,
+          "Nodo extraído": "A",
+          "g(n)": "0",
+          "Frontera (nodo:g)": "[B:1, C:3]",
+          "Actualización de costos y padres": "B: g=1, padre=A; C: g=3, padre=A",
+          "Padre": "—"
+        },
+        {
+          "Paso": 2,
+          "Nodo extraído": "B",
+          "g(n)": "1",
+          "Frontera (nodo:g)": "[C:3, H:21]",
+          "Actualización de costos y padres": "H: g=21, padre=B",
+          "Padre": "A"
+        },
+        {
+          "Paso": 3,
+          "Nodo extraído": "C",
+          "g(n)": "3",
+          "Frontera (nodo:g)": "[H:4]",
+          "Actualización de costos y padres": "H: g=4, padre=C (antes 21)",
+          "Padre": "A"
+        },
+        {
+          "Paso": 4,
+          "Nodo extraído": "H (objetivo)",
+          "g(n)": "4",
+          "Frontera (nodo:g)": "[]",
+          "Actualización de costos y padres": "—",
+          "Padre": "C"
+        }
+      ],
+      "iteraciones": 4,
+      "tiempo_ms": 0.4158999945502728,
+      "memoria_kb": 3.8994140625,
+      "parametros": {
+        "algoritmo": "ucs"
+      },
+      "notas": [],
+      "animacion": [
+        {
+          "actual": null,
+          "frontera": [
+            "A"
+          ],
+          "expandidos": [],
+          "padres": {}
+        },
+        {
+          "actual": "A",
+          "frontera": [
+            "B",
+            "C"
+          ],
+          "expandidos": [
+            "A"
+          ],
+          "padres": {
+            "B": "A",
+            "C": "A"
+          }
+        },
+        {
+          "actual": "B",
+          "frontera": [
+            "C",
+            "H"
+          ],
+          "expandidos": [
+            "A",
+            "B"
+          ],
+          "padres": {
+            "B": "A",
+            "C": "A",
+            "H": "B"
+          }
+        },
+        {
+          "actual": "C",
+          "frontera": [
+            "H"
+          ],
+          "expandidos": [
+            "A",
+            "B",
+            "C"
+          ],
+          "padres": {
+            "B": "A",
+            "C": "A",
+            "H": "C"
+          }
+        },
+        {
+          "actual": "H",
+          "frontera": [],
+          "expandidos": [
+            "A",
+            "B",
+            "C",
+            "H"
+          ],
+          "padres": {
+            "B": "A",
+            "C": "A",
+            "H": "C"
+          }
+        }
+      ],
+      "ruta": [
+        "A",
+        "C",
+        "H"
+      ],
+      "orden_busqueda": [
+        "A",
+        "B",
+        "C",
+        "H"
+      ],
+      "criterio_orden": "nodos expandidos",
+      "costo_total": 4.0,
+      "nodos_expandidos": 4,
+      "garantia": "Costo mínimo (costos no negativos)",
+      "longitud": 2
+    },
+    {
+      "algoritmo": "Greedy Best-First",
+      "familia": "busqueda",
+      "exito": true,
+      "condicion_terminacion": "Objetivo alcanzado",
+      "columnas_traza": [
+        "Paso",
+        "Nodo expandido",
+        "h(n)",
+        "Frontera priorizada (nodo:h)",
+        "Vecinos agregados",
+        "Padre"
+      ],
+      "traza": [
+        {
+          "Paso": 0,
+          "Nodo expandido": "—",
+          "h(n)": "—",
+          "Frontera priorizada (nodo:h)": "[A:5]",
+          "Vecinos agregados": "—",
+          "Padre": "—"
+        },
+        {
+          "Paso": 1,
+          "Nodo expandido": "A",
+          "h(n)": "5",
+          "Frontera priorizada (nodo:h)": "[B:0, C:10]",
+          "Vecinos agregados": "[B(h=0), C(h=10)]",
+          "Padre": "—"
+        },
+        {
+          "Paso": 2,
+          "Nodo expandido": "B",
+          "h(n)": "0",
+          "Frontera priorizada (nodo:h)": "[H:0, C:10]",
+          "Vecinos agregados": "[H(h=0)]",
+          "Padre": "A"
+        },
+        {
+          "Paso": 3,
+          "Nodo expandido": "H (objetivo)",
+          "h(n)": "0",
+          "Frontera priorizada (nodo:h)": "[C:10]",
+          "Vecinos agregados": "—",
+          "Padre": "B"
+        }
+      ],
+      "iteraciones": 3,
+      "tiempo_ms": 0.30980000155977905,
+      "memoria_kb": 3.5048828125,
+      "parametros": {
+        "algoritmo": "greedy"
+      },
+      "notas": [],
+      "animacion": [
+        {
+          "actual": null,
+          "frontera": [
+            "A"
+          ],
+          "expandidos": [],
+          "padres": {}
+        },
+        {
+          "actual": "A",
+          "frontera": [
+            "B",
+            "C"
+          ],
+          "expandidos": [
+            "A"
+          ],
+          "padres": {
+            "B": "A",
+            "C": "A"
+          }
+        },
+        {
+          "actual": "B",
+          "frontera": [
+            "H",
+            "C"
+          ],
+          "expandidos": [
+            "A",
+            "B"
+          ],
+          "padres": {
+            "B": "A",
+            "C": "A",
+            "H": "B"
+          }
+        },
+        {
+          "actual": "H",
+          "frontera": [
+            "C"
+          ],
+          "expandidos": [
+            "A",
+            "B",
+            "H"
+          ],
+          "padres": {
+            "B": "A",
+            "C": "A",
+            "H": "B"
+          }
+        }
+      ],
+      "ruta": [
+        "A",
+        "B",
+        "H"
+      ],
+      "orden_busqueda": [
+        "A",
+        "B",
+        "H"
+      ],
+      "criterio_orden": "nodos expandidos",
+      "costo_total": 21.0,
+      "nodos_expandidos": 3,
+      "garantia": "Sin garantía de optimalidad",
+      "longitud": 2
+    }
+  ],
+  "comparacion": {
+    "familia": "busqueda",
+    "criterio": "menor_costo",
+    "filas": [
+      {
+        "Algoritmo": "A*",
+        "Éxito": "Sí",
+        "Ruta": "A → C → H",
+        "Pasos": 2,
+        "Costo total": "4",
+        "Nodos expandidos": 4,
+        "Tiempo (ms)": 0.536,
+        "Memoria (KB)": 3.8,
+        "Garantía": "Sin garantía: la heurística no es admisible",
+        "Terminación": "Objetivo alcanzado"
+      },
+      {
+        "Algoritmo": "UCS",
+        "Éxito": "Sí",
+        "Ruta": "A → C → H",
+        "Pasos": 2,
+        "Costo total": "4",
+        "Nodos expandidos": 4,
+        "Tiempo (ms)": 0.416,
+        "Memoria (KB)": 3.9,
+        "Garantía": "Costo mínimo (costos no negativos)",
+        "Terminación": "Objetivo alcanzado"
+      },
+      {
+        "Algoritmo": "Greedy Best-First",
+        "Éxito": "Sí",
+        "Ruta": "A → B → H",
+        "Pasos": 2,
+        "Costo total": "21",
+        "Nodos expandidos": 3,
+        "Tiempo (ms)": 0.31,
+        "Memoria (KB)": 3.5,
+        "Garantía": "Sin garantía de optimalidad",
+        "Terminación": "Objetivo alcanzado"
+      }
+    ],
+    "condiciones": [
+      "Objetivo común: todos se evalúan por menor costo total.",
+      "Entradas equivalentes: Mismo grafo, inicio A, objetivo H y orden de vecinos del JSON. Heurística declarada en el JSON.",
+      "Configuración documentada: A* (sin parámetros); UCS (sin parámetros); Greedy Best-First (sin parámetros)",
+      "Métricas consistentes: tiempo en ms (perf_counter), memoria pico en KB (tracemalloc), costo como suma de aristas.",
+      "Reproducibilidad: algoritmos deterministas; el orden de vecinos es el del JSON."
+    ],
+    "limitaciones": [
+      "Resultado de una sola instancia: no se generaliza a otros grafos ni tamaños.",
+      "Con problemas pequeños, las diferencias de milisegundos y kilobytes dependen del equipo y del intérprete.",
+      "La heurística no es admisible: A* no garantiza el costo mínimo en este caso."
+    ],
+    "favorecidos": [
+      "A*",
+      "UCS"
+    ],
+    "conclusion": {
+      "Criterio prioritario": "menor costo total.",
+      "Resultados medidos": "A*: 2 pasos, costo 4, 4 expandidos, 0.536 ms; UCS: 2 pasos, costo 4, 4 expandidos, 0.416 ms; Greedy Best-First: 2 pasos, costo 21, 3 expandidos, 0.31 ms.",
+      "Algoritmo favorecido": "Empate entre A*, UCS (costo total = 4); no hay un ganador único.",
+      "Justificación": "A* ordena por f(n) = g(n) + h(n): combina el costo real recorrido con la estimación restante. UCS expande siempre el nodo con menor costo acumulado g(n), lo que garantiza el costo mínimo con costos no negativos. En cambio, Greedy Best-First expandió menos nodos (3). El costo es óptimo demostrado porque UCS garantiza la optimalidad bajo estas condiciones (costos no negativos).",
+      "Limitaciones del hallazgo": "Resultado de una sola instancia: no se generaliza a otros grafos ni tamaños. Con problemas pequeños, las diferencias de milisegundos y kilobytes dependen del equipo y del intérprete. La heurística no es admisible: A* no garantiza el costo mínimo en este caso."
+    },
+    "hipotesis": "Como h(n) no es admisible, A* podría obtener un costo mayor que UCS; UCS conservará el costo mínimo.",
+    "hipotesis_cumplida": true,
+    "verificacion_hipotesis": "A*: costo 4, 4 expandidos; UCS: costo 4, 4 expandidos.",
+    "comparable": true,
+    "graficas": {
+      "Nodos expandidos": {
+        "A*": 4,
+        "UCS": 4,
+        "Greedy Best-First": 3
+      },
+      "Costo total": {
+        "A*": 4.0,
+        "UCS": 4.0,
+        "Greedy Best-First": 21.0
+      },
+      "Pasos": {
+        "A*": 2,
+        "UCS": 2,
+        "Greedy Best-First": 2
+      },
+      "Tiempo (ms)": {
+        "A*": 0.536,
+        "UCS": 0.416,
+        "Greedy Best-First": 0.31
+      },
+      "Memoria (KB)": {
+        "A*": 3.8,
+        "UCS": 3.9,
+        "Greedy Best-First": 3.5
+      }
+    }
+  },
+  "escena": {
+    "tipo": "grafo",
+    "nodos": [
+      {
+        "id": "A",
+        "x": 0.5,
+        "y": 0.16666666666666666,
+        "h": 5.0,
+        "f": null
+      },
+      {
+        "id": "B",
+        "x": 0.3333333333333333,
+        "y": 0.5,
+        "h": 0.0,
+        "f": null
+      },
+      {
+        "id": "C",
+        "x": 0.6666666666666666,
+        "y": 0.5,
+        "h": 10.0,
+        "f": null
+      },
+      {
+        "id": "H",
+        "x": 0.5,
+        "y": 0.8333333333333334,
+        "h": 0.0,
+        "f": null
+      }
+    ],
+    "aristas": [
+      {
+        "origen": "A",
+        "destino": "B",
+        "costo": 1.0,
+        "dirigida": true
+      },
+      {
+        "origen": "A",
+        "destino": "C",
+        "costo": 3.0,
+        "dirigida": true
+      },
+      {
+        "origen": "B",
+        "destino": "H",
+        "costo": 20.0,
+        "dirigida": true
+      },
+      {
+        "origen": "C",
+        "destino": "H",
+        "costo": 1.0,
+        "dirigida": true
+      }
+    ],
+    "mostrar_costos": true,
+    "inicio": "A",
+    "objetivo": "H"
+  }
+}

@@ -1,0 +1,5 @@
+﻿Paso,Nodo expandido,h(n),Frontera priorizada (nodo:h),Vecinos agregados,Padre
+0,—,—,[A:5],—,—
+1,A,5,"[B:0, C:10]","[B(h=0), C(h=10)]",—
+2,B,0,"[H:0, C:10]",[H(h=0)],A
+3,H (objetivo),0,[C:10],—,B

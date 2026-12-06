@@ -1,0 +1,6 @@
+﻿Paso,Corrida,Estado,Valor estado,Vecinos evaluados,Movimiento elegido,Tipo,Mejor valor conocido
+0,1,A,—,—,—,Estado inicial,—
+1,1,A,—,"B=2, C=4",A → C (4),Mejora,4
+2,1,C,—,"F=3, G=4",C → G (4),Movimiento lateral,4
+3,1,G,—,I=4,G → I (4),Movimiento lateral,4
+4,1,I,4,ninguno,—,Detención: sin vecinos nuevos,4

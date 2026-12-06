@@ -1,0 +1,1085 @@
+{
+  "experimento": {
+    "id": "EXP3",
+    "nombre": "Costo y expansión con heurística: A* frente a UCS y Greedy",
+    "pregunta": "¿La heurística reduce las expansiones sin perder el costo mínimo?",
+    "hipotesis": "A* obtendrá el mismo costo que UCS expandiendo igual o menos nodos; Greedy puede devolver una ruta más cara.",
+    "algoritmos": [
+      {
+        "clave": "a_estrella",
+        "nombre": "A*"
+      },
+      {
+        "clave": "ucs",
+        "nombre": "UCS"
+      },
+      {
+        "clave": "greedy",
+        "nombre": "Greedy Best-First"
+      }
+    ],
+    "alternativas": [
+      {
+        "clave": "bfs",
+        "nombre": "BFS"
+      }
+    ],
+    "metricas": [
+      "Éxito",
+      "Longitud del camino",
+      "Costo total",
+      "Nodos expandidos",
+      "Tiempo (ms)",
+      "Memoria (KB)"
+    ],
+    "condiciones": "Mismo laberinto, inicio (0,0), objetivo (3,3) y orden de vecinos del JSON. Heurística Manhattan.",
+    "criterio": "menor_costo",
+    "familia": "busqueda",
+    "justificacion": "UCS equivale a A* con h = 0 y Greedy a usar solo h: el contraste separa el efecto de g(n), h(n) y g(n)+h(n).",
+    "reglas": [
+      "C3",
+      "C5",
+      "C6",
+      "P4"
+    ],
+    "descartados": {},
+    "datos_requeridos": [],
+    "texto_criterio": "menor costo total"
+  },
+  "resultados": [
+    {
+      "algoritmo": "A*",
+      "familia": "busqueda",
+      "exito": true,
+      "condicion_terminacion": "Objetivo alcanzado",
+      "columnas_traza": [
+        "Paso",
+        "Nodo expandido",
+        "g(n)",
+        "h(n)",
+        "f(n)",
+        "Frontera (nodo:f)",
+        "Actualización de padres"
+      ],
+      "traza": [
+        {
+          "Paso": 0,
+          "Nodo expandido": "—",
+          "g(n)": "—",
+          "h(n)": "—",
+          "f(n)": "—",
+          "Frontera (nodo:f)": "[(0,0):6]",
+          "Actualización de padres": "g((0,0)) = 0"
+        },
+        {
+          "Paso": 1,
+          "Nodo expandido": "(0,0)",
+          "g(n)": "0",
+          "h(n)": "6",
+          "f(n)": "6",
+          "Frontera (nodo:f)": "[(0,1):6]",
+          "Actualización de padres": "(0,1): padre=(0,0), g=1, f=6"
+        },
+        {
+          "Paso": 2,
+          "Nodo expandido": "(0,1)",
+          "g(n)": "1",
+          "h(n)": "5",
+          "f(n)": "6",
+          "Frontera (nodo:f)": "[(1,1):6]",
+          "Actualización de padres": "(1,1): padre=(0,1), g=2, f=6"
+        },
+        {
+          "Paso": 3,
+          "Nodo expandido": "(1,1)",
+          "g(n)": "2",
+          "h(n)": "4",
+          "f(n)": "6",
+          "Frontera (nodo:f)": "[(2,1):6]",
+          "Actualización de padres": "(2,1): padre=(1,1), g=3, f=6"
+        },
+        {
+          "Paso": 4,
+          "Nodo expandido": "(2,1)",
+          "g(n)": "3",
+          "h(n)": "3",
+          "f(n)": "6",
+          "Frontera (nodo:f)": "[(2,2):6, (2,0):8]",
+          "Actualización de padres": "(2,0): padre=(2,1), g=4, f=8; (2,2): padre=(2,1), g=4, f=6"
+        },
+        {
+          "Paso": 5,
+          "Nodo expandido": "(2,2)",
+          "g(n)": "4",
+          "h(n)": "2",
+          "f(n)": "6",
+          "Frontera (nodo:f)": "[(2,3):6, (2,0):8]",
+          "Actualización de padres": "(2,3): padre=(2,2), g=5, f=6"
+        },
+        {
+          "Paso": 6,
+          "Nodo expandido": "(2,3)",
+          "g(n)": "5",
+          "h(n)": "1",
+          "f(n)": "6",
+          "Frontera (nodo:f)": "[(3,3):6, (1,3):8, (2,0):8]",
+          "Actualización de padres": "(1,3): padre=(2,3), g=6, f=8; (3,3): padre=(2,3), g=6, f=6"
+        },
+        {
+          "Paso": 7,
+          "Nodo expandido": "(3,3) (objetivo)",
+          "g(n)": "6",
+          "h(n)": "0",
+          "f(n)": "6",
+          "Frontera (nodo:f)": "[(1,3):8, (2,0):8]",
+          "Actualización de padres": "—"
+        }
+      ],
+      "iteraciones": 7,
+      "tiempo_ms": 0.8868000004440546,
+      "memoria_kb": 7.1220703125,
+      "parametros": {
+        "algoritmo": "a_estrella"
+      },
+      "notas": [],
+      "animacion": [
+        {
+          "actual": null,
+          "frontera": [
+            "(0,0)"
+          ],
+          "expandidos": [],
+          "padres": {}
+        },
+        {
+          "actual": "(0,0)",
+          "frontera": [
+            "(0,1)"
+          ],
+          "expandidos": [
+            "(0,0)"
+          ],
+          "padres": {
+            "(0,1)": "(0,0)"
+          }
+        },
+        {
+          "actual": "(0,1)",
+          "frontera": [
+            "(1,1)"
+          ],
+          "expandidos": [
+            "(0,0)",
+            "(0,1)"
+          ],
+          "padres": {
+            "(0,1)": "(0,0)",
+            "(1,1)": "(0,1)"
+          }
+        },
+        {
+          "actual": "(1,1)",
+          "frontera": [
+            "(2,1)"
+          ],
+          "expandidos": [
+            "(0,0)",
+            "(0,1)",
+            "(1,1)"
+          ],
+          "padres": {
+            "(0,1)": "(0,0)",
+            "(1,1)": "(0,1)",
+            "(2,1)": "(1,1)"
+          }
+        },
+        {
+          "actual": "(2,1)",
+          "frontera": [
+            "(2,2)",
+            "(2,0)"
+          ],
+          "expandidos": [
+            "(0,0)",
+            "(0,1)",
+            "(1,1)",
+            "(2,1)"
+          ],
+          "padres": {
+            "(0,1)": "(0,0)",
+            "(1,1)": "(0,1)",
+            "(2,1)": "(1,1)",
+            "(2,0)": "(2,1)",
+            "(2,2)": "(2,1)"
+          }
+        },
+        {
+          "actual": "(2,2)",
+          "frontera": [
+            "(2,3)",
+            "(2,0)"
+          ],
+          "expandidos": [
+            "(0,0)",
+            "(0,1)",
+            "(1,1)",
+            "(2,1)",
+            "(2,2)"
+          ],
+          "padres": {
+            "(0,1)": "(0,0)",
+            "(1,1)": "(0,1)",
+            "(2,1)": "(1,1)",
+            "(2,0)": "(2,1)",
+            "(2,2)": "(2,1)",
+            "(2,3)": "(2,2)"
+          }
+        },
+        {
+          "actual": "(2,3)",
+          "frontera": [
+            "(3,3)",
+            "(1,3)",
+            "(2,0)"
+          ],
+          "expandidos": [
+            "(0,0)",
+            "(0,1)",
+            "(1,1)",
+            "(2,1)",
+            "(2,2)",
+            "(2,3)"
+          ],
+          "padres": {
+            "(0,1)": "(0,0)",
+            "(1,1)": "(0,1)",
+            "(2,1)": "(1,1)",
+            "(2,0)": "(2,1)",
+            "(2,2)": "(2,1)",
+            "(2,3)": "(2,2)",
+            "(1,3)": "(2,3)",
+            "(3,3)": "(2,3)"
+          }
+        },
+        {
+          "actual": "(3,3)",
+          "frontera": [
+            "(1,3)",
+            "(2,0)"
+          ],
+          "expandidos": [
+            "(0,0)",
+            "(0,1)",
+            "(1,1)",
+            "(2,1)",
+            "(2,2)",
+            "(2,3)",
+            "(3,3)"
+          ],
+          "padres": {
+            "(0,1)": "(0,0)",
+            "(1,1)": "(0,1)",
+            "(2,1)": "(1,1)",
+            "(2,0)": "(2,1)",
+            "(2,2)": "(2,1)",
+            "(2,3)": "(2,2)",
+            "(1,3)": "(2,3)",
+            "(3,3)": "(2,3)"
+          }
+        }
+      ],
+      "ruta": [
+        "(0,0)",
+        "(0,1)",
+        "(1,1)",
+        "(2,1)",
+        "(2,2)",
+        "(2,3)",
+        "(3,3)"
+      ],
+      "orden_busqueda": [
+        "(0,0)",
+        "(0,1)",
+        "(1,1)",
+        "(2,1)",
+        "(2,2)",
+        "(2,3)",
+        "(3,3)"
+      ],
+      "criterio_orden": "nodos expandidos",
+      "costo_total": 6.0,
+      "nodos_expandidos": 7,
+      "garantia": "Costo mínimo (heurística admisible y costos no negativos)",
+      "longitud": 6
+    },
+    {
+      "algoritmo": "UCS",
+      "familia": "busqueda",
+      "exito": true,
+      "condicion_terminacion": "Objetivo alcanzado",
+      "columnas_traza": [
+        "Paso",
+        "Nodo extraído",
+        "g(n)",
+        "Frontera (nodo:g)",
+        "Actualización de costos y padres",
+        "Padre"
+      ],
+      "traza": [
+        {
+          "Paso": 0,
+          "Nodo extraído": "—",
+          "g(n)": "—",
+          "Frontera (nodo:g)": "[(0,0):0]",
+          "Actualización de costos y padres": "g((0,0)) = 0",
+          "Padre": "—"
+        },
+        {
+          "Paso": 1,
+          "Nodo extraído": "(0,0)",
+          "g(n)": "0",
+          "Frontera (nodo:g)": "[(0,1):1]",
+          "Actualización de costos y padres": "(0,1): g=1, padre=(0,0)",
+          "Padre": "—"
+        },
+        {
+          "Paso": 2,
+          "Nodo extraído": "(0,1)",
+          "g(n)": "1",
+          "Frontera (nodo:g)": "[(1,1):2]",
+          "Actualización de costos y padres": "(1,1): g=2, padre=(0,1)",
+          "Padre": "(0,0)"
+        },
+        {
+          "Paso": 3,
+          "Nodo extraído": "(1,1)",
+          "g(n)": "2",
+          "Frontera (nodo:g)": "[(2,1):3]",
+          "Actualización de costos y padres": "(2,1): g=3, padre=(1,1)",
+          "Padre": "(0,1)"
+        },
+        {
+          "Paso": 4,
+          "Nodo extraído": "(2,1)",
+          "g(n)": "3",
+          "Frontera (nodo:g)": "[(2,0):4, (2,2):4]",
+          "Actualización de costos y padres": "(2,0): g=4, padre=(2,1); (2,2): g=4, padre=(2,1)",
+          "Padre": "(1,1)"
+        },
+        {
+          "Paso": 5,
+          "Nodo extraído": "(2,0)",
+          "g(n)": "4",
+          "Frontera (nodo:g)": "[(2,2):4, (3,0):5]",
+          "Actualización de costos y padres": "(3,0): g=5, padre=(2,0)",
+          "Padre": "(2,1)"
+        },
+        {
+          "Paso": 6,
+          "Nodo extraído": "(2,2)",
+          "g(n)": "4",
+          "Frontera (nodo:g)": "[(3,0):5, (2,3):5]",
+          "Actualización de costos y padres": "(2,3): g=5, padre=(2,2)",
+          "Padre": "(2,1)"
+        },
+        {
+          "Paso": 7,
+          "Nodo extraído": "(3,0)",
+          "g(n)": "5",
+          "Frontera (nodo:g)": "[(2,3):5]",
+          "Actualización de costos y padres": "—",
+          "Padre": "(2,0)"
+        },
+        {
+          "Paso": 8,
+          "Nodo extraído": "(2,3)",
+          "g(n)": "5",
+          "Frontera (nodo:g)": "[(1,3):6, (3,3):6]",
+          "Actualización de costos y padres": "(1,3): g=6, padre=(2,3); (3,3): g=6, padre=(2,3)",
+          "Padre": "(2,2)"
+        },
+        {
+          "Paso": 9,
+          "Nodo extraído": "(1,3)",
+          "g(n)": "6",
+          "Frontera (nodo:g)": "[(3,3):6, (0,3):7]",
+          "Actualización de costos y padres": "(0,3): g=7, padre=(1,3)",
+          "Padre": "(2,3)"
+        },
+        {
+          "Paso": 10,
+          "Nodo extraído": "(3,3) (objetivo)",
+          "g(n)": "6",
+          "Frontera (nodo:g)": "[(0,3):7]",
+          "Actualización de costos y padres": "—",
+          "Padre": "(2,3)"
+        }
+      ],
+      "iteraciones": 10,
+      "tiempo_ms": 0.835899991216138,
+      "memoria_kb": 10.3310546875,
+      "parametros": {
+        "algoritmo": "ucs"
+      },
+      "notas": [],
+      "animacion": [
+        {
+          "actual": null,
+          "frontera": [
+            "(0,0)"
+          ],
+          "expandidos": [],
+          "padres": {}
+        },
+        {
+          "actual": "(0,0)",
+          "frontera": [
+            "(0,1)"
+          ],
+          "expandidos": [
+            "(0,0)"
+          ],
+          "padres": {
+            "(0,1)": "(0,0)"
+          }
+        },
+        {
+          "actual": "(0,1)",
+          "frontera": [
+            "(1,1)"
+          ],
+          "expandidos": [
+            "(0,0)",
+            "(0,1)"
+          ],
+          "padres": {
+            "(0,1)": "(0,0)",
+            "(1,1)": "(0,1)"
+          }
+        },
+        {
+          "actual": "(1,1)",
+          "frontera": [
+            "(2,1)"
+          ],
+          "expandidos": [
+            "(0,0)",
+            "(0,1)",
+            "(1,1)"
+          ],
+          "padres": {
+            "(0,1)": "(0,0)",
+            "(1,1)": "(0,1)",
+            "(2,1)": "(1,1)"
+          }
+        },
+        {
+          "actual": "(2,1)",
+          "frontera": [
+            "(2,0)",
+            "(2,2)"
+          ],
+          "expandidos": [
+            "(0,0)",
+            "(0,1)",
+            "(1,1)",
+            "(2,1)"
+          ],
+          "padres": {
+            "(0,1)": "(0,0)",
+            "(1,1)": "(0,1)",
+            "(2,1)": "(1,1)",
+            "(2,0)": "(2,1)",
+            "(2,2)": "(2,1)"
+          }
+        },
+        {
+          "actual": "(2,0)",
+          "frontera": [
+            "(2,2)",
+            "(3,0)"
+          ],
+          "expandidos": [
+            "(0,0)",
+            "(0,1)",
+            "(1,1)",
+            "(2,1)",
+            "(2,0)"
+          ],
+          "padres": {
+            "(0,1)": "(0,0)",
+            "(1,1)": "(0,1)",
+            "(2,1)": "(1,1)",
+            "(2,0)": "(2,1)",
+            "(2,2)": "(2,1)",
+            "(3,0)": "(2,0)"
+          }
+        },
+        {
+          "actual": "(2,2)",
+          "frontera": [
+            "(3,0)",
+            "(2,3)"
+          ],
+          "expandidos": [
+            "(0,0)",
+            "(0,1)",
+            "(1,1)",
+            "(2,1)",
+            "(2,0)",
+            "(2,2)"
+          ],
+          "padres": {
+            "(0,1)": "(0,0)",
+            "(1,1)": "(0,1)",
+            "(2,1)": "(1,1)",
+            "(2,0)": "(2,1)",
+            "(2,2)": "(2,1)",
+            "(3,0)": "(2,0)",
+            "(2,3)": "(2,2)"
+          }
+        },
+        {
+          "actual": "(3,0)",
+          "frontera": [
+            "(2,3)"
+          ],
+          "expandidos": [
+            "(0,0)",
+            "(0,1)",
+            "(1,1)",
+            "(2,1)",
+            "(2,0)",
+            "(2,2)",
+            "(3,0)"
+          ],
+          "padres": {
+            "(0,1)": "(0,0)",
+            "(1,1)": "(0,1)",
+            "(2,1)": "(1,1)",
+            "(2,0)": "(2,1)",
+            "(2,2)": "(2,1)",
+            "(3,0)": "(2,0)",
+            "(2,3)": "(2,2)"
+          }
+        },
+        {
+          "actual": "(2,3)",
+          "frontera": [
+            "(1,3)",
+            "(3,3)"
+          ],
+          "expandidos": [
+            "(0,0)",
+            "(0,1)",
+            "(1,1)",
+            "(2,1)",
+            "(2,0)",
+            "(2,2)",
+            "(3,0)",
+            "(2,3)"
+          ],
+          "padres": {
+            "(0,1)": "(0,0)",
+            "(1,1)": "(0,1)",
+            "(2,1)": "(1,1)",
+            "(2,0)": "(2,1)",
+            "(2,2)": "(2,1)",
+            "(3,0)": "(2,0)",
+            "(2,3)": "(2,2)",
+            "(1,3)": "(2,3)",
+            "(3,3)": "(2,3)"
+          }
+        },
+        {
+          "actual": "(1,3)",
+          "frontera": [
+            "(3,3)",
+            "(0,3)"
+          ],
+          "expandidos": [
+            "(0,0)",
+            "(0,1)",
+            "(1,1)",
+            "(2,1)",
+            "(2,0)",
+            "(2,2)",
+            "(3,0)",
+            "(2,3)",
+            "(1,3)"
+          ],
+          "padres": {
+            "(0,1)": "(0,0)",
+            "(1,1)": "(0,1)",
+            "(2,1)": "(1,1)",
+            "(2,0)": "(2,1)",
+            "(2,2)": "(2,1)",
+            "(3,0)": "(2,0)",
+            "(2,3)": "(2,2)",
+            "(1,3)": "(2,3)",
+            "(3,3)": "(2,3)",
+            "(0,3)": "(1,3)"
+          }
+        },
+        {
+          "actual": "(3,3)",
+          "frontera": [
+            "(0,3)"
+          ],
+          "expandidos": [
+            "(0,0)",
+            "(0,1)",
+            "(1,1)",
+            "(2,1)",
+            "(2,0)",
+            "(2,2)",
+            "(3,0)",
+            "(2,3)",
+            "(1,3)",
+            "(3,3)"
+          ],
+          "padres": {
+            "(0,1)": "(0,0)",
+            "(1,1)": "(0,1)",
+            "(2,1)": "(1,1)",
+            "(2,0)": "(2,1)",
+            "(2,2)": "(2,1)",
+            "(3,0)": "(2,0)",
+            "(2,3)": "(2,2)",
+            "(1,3)": "(2,3)",
+            "(3,3)": "(2,3)",
+            "(0,3)": "(1,3)"
+          }
+        }
+      ],
+      "ruta": [
+        "(0,0)",
+        "(0,1)",
+        "(1,1)",
+        "(2,1)",
+        "(2,2)",
+        "(2,3)",
+        "(3,3)"
+      ],
+      "orden_busqueda": [
+        "(0,0)",
+        "(0,1)",
+        "(1,1)",
+        "(2,1)",
+        "(2,0)",
+        "(2,2)",
+        "(3,0)",
+        "(2,3)",
+        "(1,3)",
+        "(3,3)"
+      ],
+      "criterio_orden": "nodos expandidos",
+      "costo_total": 6.0,
+      "nodos_expandidos": 10,
+      "garantia": "Costo mínimo (costos no negativos)",
+      "longitud": 6
+    },
+    {
+      "algoritmo": "Greedy Best-First",
+      "familia": "busqueda",
+      "exito": true,
+      "condicion_terminacion": "Objetivo alcanzado",
+      "columnas_traza": [
+        "Paso",
+        "Nodo expandido",
+        "h(n)",
+        "Frontera priorizada (nodo:h)",
+        "Vecinos agregados",
+        "Padre"
+      ],
+      "traza": [
+        {
+          "Paso": 0,
+          "Nodo expandido": "—",
+          "h(n)": "—",
+          "Frontera priorizada (nodo:h)": "[(0,0):6]",
+          "Vecinos agregados": "—",
+          "Padre": "—"
+        },
+        {
+          "Paso": 1,
+          "Nodo expandido": "(0,0)",
+          "h(n)": "6",
+          "Frontera priorizada (nodo:h)": "[(0,1):5]",
+          "Vecinos agregados": "[(0,1)(h=5)]",
+          "Padre": "—"
+        },
+        {
+          "Paso": 2,
+          "Nodo expandido": "(0,1)",
+          "h(n)": "5",
+          "Frontera priorizada (nodo:h)": "[(1,1):4]",
+          "Vecinos agregados": "[(1,1)(h=4)]",
+          "Padre": "(0,0)"
+        },
+        {
+          "Paso": 3,
+          "Nodo expandido": "(1,1)",
+          "h(n)": "4",
+          "Frontera priorizada (nodo:h)": "[(2,1):3]",
+          "Vecinos agregados": "[(2,1)(h=3)]",
+          "Padre": "(0,1)"
+        },
+        {
+          "Paso": 4,
+          "Nodo expandido": "(2,1)",
+          "h(n)": "3",
+          "Frontera priorizada (nodo:h)": "[(2,2):2, (2,0):4]",
+          "Vecinos agregados": "[(2,0)(h=4), (2,2)(h=2)]",
+          "Padre": "(1,1)"
+        },
+        {
+          "Paso": 5,
+          "Nodo expandido": "(2,2)",
+          "h(n)": "2",
+          "Frontera priorizada (nodo:h)": "[(2,3):1, (2,0):4]",
+          "Vecinos agregados": "[(2,3)(h=1)]",
+          "Padre": "(2,1)"
+        },
+        {
+          "Paso": 6,
+          "Nodo expandido": "(2,3)",
+          "h(n)": "1",
+          "Frontera priorizada (nodo:h)": "[(3,3):0, (1,3):2, (2,0):4]",
+          "Vecinos agregados": "[(1,3)(h=2), (3,3)(h=0)]",
+          "Padre": "(2,2)"
+        },
+        {
+          "Paso": 7,
+          "Nodo expandido": "(3,3) (objetivo)",
+          "h(n)": "0",
+          "Frontera priorizada (nodo:h)": "[(1,3):2, (2,0):4]",
+          "Vecinos agregados": "—",
+          "Padre": "(2,3)"
+        }
+      ],
+      "iteraciones": 7,
+      "tiempo_ms": 0.6080000021029264,
+      "memoria_kb": 7.28515625,
+      "parametros": {
+        "algoritmo": "greedy"
+      },
+      "notas": [],
+      "animacion": [
+        {
+          "actual": null,
+          "frontera": [
+            "(0,0)"
+          ],
+          "expandidos": [],
+          "padres": {}
+        },
+        {
+          "actual": "(0,0)",
+          "frontera": [
+            "(0,1)"
+          ],
+          "expandidos": [
+            "(0,0)"
+          ],
+          "padres": {
+            "(0,1)": "(0,0)"
+          }
+        },
+        {
+          "actual": "(0,1)",
+          "frontera": [
+            "(1,1)"
+          ],
+          "expandidos": [
+            "(0,0)",
+            "(0,1)"
+          ],
+          "padres": {
+            "(0,1)": "(0,0)",
+            "(1,1)": "(0,1)"
+          }
+        },
+        {
+          "actual": "(1,1)",
+          "frontera": [
+            "(2,1)"
+          ],
+          "expandidos": [
+            "(0,0)",
+            "(0,1)",
+            "(1,1)"
+          ],
+          "padres": {
+            "(0,1)": "(0,0)",
+            "(1,1)": "(0,1)",
+            "(2,1)": "(1,1)"
+          }
+        },
+        {
+          "actual": "(2,1)",
+          "frontera": [
+            "(2,2)",
+            "(2,0)"
+          ],
+          "expandidos": [
+            "(0,0)",
+            "(0,1)",
+            "(1,1)",
+            "(2,1)"
+          ],
+          "padres": {
+            "(0,1)": "(0,0)",
+            "(1,1)": "(0,1)",
+            "(2,1)": "(1,1)",
+            "(2,0)": "(2,1)",
+            "(2,2)": "(2,1)"
+          }
+        },
+        {
+          "actual": "(2,2)",
+          "frontera": [
+            "(2,3)",
+            "(2,0)"
+          ],
+          "expandidos": [
+            "(0,0)",
+            "(0,1)",
+            "(1,1)",
+            "(2,1)",
+            "(2,2)"
+          ],
+          "padres": {
+            "(0,1)": "(0,0)",
+            "(1,1)": "(0,1)",
+            "(2,1)": "(1,1)",
+            "(2,0)": "(2,1)",
+            "(2,2)": "(2,1)",
+            "(2,3)": "(2,2)"
+          }
+        },
+        {
+          "actual": "(2,3)",
+          "frontera": [
+            "(3,3)",
+            "(1,3)",
+            "(2,0)"
+          ],
+          "expandidos": [
+            "(0,0)",
+            "(0,1)",
+            "(1,1)",
+            "(2,1)",
+            "(2,2)",
+            "(2,3)"
+          ],
+          "padres": {
+            "(0,1)": "(0,0)",
+            "(1,1)": "(0,1)",
+            "(2,1)": "(1,1)",
+            "(2,0)": "(2,1)",
+            "(2,2)": "(2,1)",
+            "(2,3)": "(2,2)",
+            "(1,3)": "(2,3)",
+            "(3,3)": "(2,3)"
+          }
+        },
+        {
+          "actual": "(3,3)",
+          "frontera": [
+            "(1,3)",
+            "(2,0)"
+          ],
+          "expandidos": [
+            "(0,0)",
+            "(0,1)",
+            "(1,1)",
+            "(2,1)",
+            "(2,2)",
+            "(2,3)",
+            "(3,3)"
+          ],
+          "padres": {
+            "(0,1)": "(0,0)",
+            "(1,1)": "(0,1)",
+            "(2,1)": "(1,1)",
+            "(2,0)": "(2,1)",
+            "(2,2)": "(2,1)",
+            "(2,3)": "(2,2)",
+            "(1,3)": "(2,3)",
+            "(3,3)": "(2,3)"
+          }
+        }
+      ],
+      "ruta": [
+        "(0,0)",
+        "(0,1)",
+        "(1,1)",
+        "(2,1)",
+        "(2,2)",
+        "(2,3)",
+        "(3,3)"
+      ],
+      "orden_busqueda": [
+        "(0,0)",
+        "(0,1)",
+        "(1,1)",
+        "(2,1)",
+        "(2,2)",
+        "(2,3)",
+        "(3,3)"
+      ],
+      "criterio_orden": "nodos expandidos",
+      "costo_total": 6.0,
+      "nodos_expandidos": 7,
+      "garantia": "Sin garantía de optimalidad",
+      "longitud": 6
+    }
+  ],
+  "comparacion": {
+    "familia": "busqueda",
+    "criterio": "menor_costo",
+    "filas": [
+      {
+        "Algoritmo": "A*",
+        "Éxito": "Sí",
+        "Ruta": "(0,0) → (0,1) → (1,1) → (2,1) → (2,2) → (2,3) → (3,3)",
+        "Pasos": 6,
+        "Costo total": "6",
+        "Nodos expandidos": 7,
+        "Tiempo (ms)": 0.887,
+        "Memoria (KB)": 7.1,
+        "Garantía": "Costo mínimo (heurística admisible y costos no negativos)",
+        "Terminación": "Objetivo alcanzado"
+      },
+      {
+        "Algoritmo": "UCS",
+        "Éxito": "Sí",
+        "Ruta": "(0,0) → (0,1) → (1,1) → (2,1) → (2,2) → (2,3) → (3,3)",
+        "Pasos": 6,
+        "Costo total": "6",
+        "Nodos expandidos": 10,
+        "Tiempo (ms)": 0.836,
+        "Memoria (KB)": 10.3,
+        "Garantía": "Costo mínimo (costos no negativos)",
+        "Terminación": "Objetivo alcanzado"
+      },
+      {
+        "Algoritmo": "Greedy Best-First",
+        "Éxito": "Sí",
+        "Ruta": "(0,0) → (0,1) → (1,1) → (2,1) → (2,2) → (2,3) → (3,3)",
+        "Pasos": 6,
+        "Costo total": "6",
+        "Nodos expandidos": 7,
+        "Tiempo (ms)": 0.608,
+        "Memoria (KB)": 7.3,
+        "Garantía": "Sin garantía de optimalidad",
+        "Terminación": "Objetivo alcanzado"
+      }
+    ],
+    "condiciones": [
+      "Objetivo común: todos se evalúan por menor costo total.",
+      "Entradas equivalentes: Mismo laberinto, inicio (0,0), objetivo (3,3) y orden de vecinos del JSON. Heurística Manhattan.",
+      "Configuración documentada: A* (sin parámetros); UCS (sin parámetros); Greedy Best-First (sin parámetros)",
+      "Métricas consistentes: tiempo en ms (perf_counter), memoria pico en KB (tracemalloc), costo como suma de aristas.",
+      "Reproducibilidad: algoritmos deterministas; el orden de vecinos es el del JSON."
+    ],
+    "limitaciones": [
+      "Resultado de una sola instancia: no se generaliza a otros grafos ni tamaños.",
+      "Con problemas pequeños, las diferencias de milisegundos y kilobytes dependen del equipo y del intérprete."
+    ],
+    "favorecidos": [
+      "A*",
+      "UCS",
+      "Greedy Best-First"
+    ],
+    "conclusion": {
+      "Criterio prioritario": "menor costo total.",
+      "Resultados medidos": "A*: 6 pasos, costo 6, 7 expandidos, 0.887 ms; UCS: 6 pasos, costo 6, 10 expandidos, 0.836 ms; Greedy Best-First: 6 pasos, costo 6, 7 expandidos, 0.608 ms.",
+      "Algoritmo favorecido": "Empate entre A*, UCS, Greedy Best-First (costo total = 6); no hay un ganador único.",
+      "Justificación": "A* ordena por f(n) = g(n) + h(n): combina el costo real recorrido con la estimación restante. UCS expande siempre el nodo con menor costo acumulado g(n), lo que garantiza el costo mínimo con costos no negativos. Greedy Best-First elige el nodo con menor h(n) e ignora g(n): expande pocos nodos si la heurística orienta bien, pero puede elegir rutas caras. El costo es óptimo demostrado porque A* garantiza la optimalidad bajo estas condiciones (costos no negativos, heurística admisible).",
+      "Limitaciones del hallazgo": "Resultado de una sola instancia: no se generaliza a otros grafos ni tamaños. Con problemas pequeños, las diferencias de milisegundos y kilobytes dependen del equipo y del intérprete."
+    },
+    "hipotesis": "A* obtendrá el mismo costo que UCS expandiendo igual o menos nodos; Greedy puede devolver una ruta más cara.",
+    "hipotesis_cumplida": true,
+    "verificacion_hipotesis": "A*: costo 6, 7 expandidos; UCS: costo 6, 10 expandidos.",
+    "comparable": true,
+    "graficas": {
+      "Nodos expandidos": {
+        "A*": 7,
+        "UCS": 10,
+        "Greedy Best-First": 7
+      },
+      "Costo total": {
+        "A*": 6.0,
+        "UCS": 6.0,
+        "Greedy Best-First": 6.0
+      },
+      "Pasos": {
+        "A*": 6,
+        "UCS": 6,
+        "Greedy Best-First": 6
+      },
+      "Tiempo (ms)": {
+        "A*": 0.887,
+        "UCS": 0.836,
+        "Greedy Best-First": 0.608
+      },
+      "Memoria (KB)": {
+        "A*": 7.1,
+        "UCS": 10.3,
+        "Greedy Best-First": 7.3
+      }
+    }
+  },
+  "escena": {
+    "tipo": "laberinto",
+    "matriz": [
+      [
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        1,
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        1,
+        0
+      ]
+    ],
+    "inicio": [
+      0,
+      0
+    ],
+    "objetivo": [
+      3,
+      3
+    ],
+    "heuristica": {
+      "(0,0)": 6.0,
+      "(0,1)": 5.0,
+      "(0,3)": 3.0,
+      "(1,1)": 4.0,
+      "(1,3)": 2.0,
+      "(2,0)": 4.0,
+      "(2,1)": 3.0,
+      "(2,2)": 2.0,
+      "(2,3)": 1.0,
+      "(3,0)": 3.0,
+      "(3,3)": 0.0
+    }
+  }
+}

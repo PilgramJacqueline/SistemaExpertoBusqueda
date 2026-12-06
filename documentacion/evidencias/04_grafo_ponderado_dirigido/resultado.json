@@ -1,0 +1,837 @@
+{
+  "experimento": {
+    "id": "EXP2",
+    "nombre": "Efecto de ignorar los pesos: UCS frente a BFS y DFS",
+    "pregunta": "¿Cuánto cuesta ignorar los pesos de las aristas?",
+    "hipotesis": "UCS obtendrá un costo total menor o igual que BFS y DFS.",
+    "algoritmos": [
+      {
+        "clave": "ucs",
+        "nombre": "UCS"
+      },
+      {
+        "clave": "bfs",
+        "nombre": "BFS"
+      },
+      {
+        "clave": "dfs",
+        "nombre": "DFS"
+      }
+    ],
+    "alternativas": [],
+    "metricas": [
+      "Éxito",
+      "Longitud del camino",
+      "Costo total",
+      "Nodos expandidos",
+      "Tiempo (ms)",
+      "Memoria (KB)"
+    ],
+    "condiciones": "Mismo grafo, inicio S, objetivo G y orden de vecinos del JSON.",
+    "criterio": "menor_costo",
+    "familia": "busqueda",
+    "justificacion": "Los tres reciben los mismos datos; solo UCS ordena la frontera por g(n).",
+    "reglas": [
+      "C1",
+      "C3",
+      "P3"
+    ],
+    "descartados": {},
+    "datos_requeridos": [
+      "Cargar h(n) para todos los nodos con h(objetivo) = 0 si se desea búsqueda informada."
+    ],
+    "texto_criterio": "menor costo total"
+  },
+  "resultados": [
+    {
+      "algoritmo": "UCS",
+      "familia": "busqueda",
+      "exito": true,
+      "condicion_terminacion": "Objetivo alcanzado",
+      "columnas_traza": [
+        "Paso",
+        "Nodo extraído",
+        "g(n)",
+        "Frontera (nodo:g)",
+        "Actualización de costos y padres",
+        "Padre"
+      ],
+      "traza": [
+        {
+          "Paso": 0,
+          "Nodo extraído": "—",
+          "g(n)": "—",
+          "Frontera (nodo:g)": "[S:0]",
+          "Actualización de costos y padres": "g(S) = 0",
+          "Padre": "—"
+        },
+        {
+          "Paso": 1,
+          "Nodo extraído": "S",
+          "g(n)": "0",
+          "Frontera (nodo:g)": "[A:1, B:5]",
+          "Actualización de costos y padres": "A: g=1, padre=S; B: g=5, padre=S",
+          "Padre": "—"
+        },
+        {
+          "Paso": 2,
+          "Nodo extraído": "A",
+          "g(n)": "1",
+          "Frontera (nodo:g)": "[C:2, B:5, G:11]",
+          "Actualización de costos y padres": "C: g=2, padre=A; G: g=11, padre=A",
+          "Padre": "S"
+        },
+        {
+          "Paso": 3,
+          "Nodo extraído": "C",
+          "g(n)": "2",
+          "Frontera (nodo:g)": "[D:3, B:5, G:11]",
+          "Actualización de costos y padres": "D: g=3, padre=C",
+          "Padre": "A"
+        },
+        {
+          "Paso": 4,
+          "Nodo extraído": "D",
+          "g(n)": "3",
+          "Frontera (nodo:g)": "[B:5, G:6]",
+          "Actualización de costos y padres": "G: g=6, padre=D (antes 11)",
+          "Padre": "C"
+        },
+        {
+          "Paso": 5,
+          "Nodo extraído": "B",
+          "g(n)": "5",
+          "Frontera (nodo:g)": "[G:6]",
+          "Actualización de costos y padres": "—",
+          "Padre": "S"
+        },
+        {
+          "Paso": 6,
+          "Nodo extraído": "G (objetivo)",
+          "g(n)": "6",
+          "Frontera (nodo:g)": "[]",
+          "Actualización de costos y padres": "—",
+          "Padre": "D"
+        }
+      ],
+      "iteraciones": 6,
+      "tiempo_ms": 0.6756000075256452,
+      "memoria_kb": 6.1201171875,
+      "parametros": {
+        "algoritmo": "ucs"
+      },
+      "notas": [],
+      "animacion": [
+        {
+          "actual": null,
+          "frontera": [
+            "S"
+          ],
+          "expandidos": [],
+          "padres": {}
+        },
+        {
+          "actual": "S",
+          "frontera": [
+            "A",
+            "B"
+          ],
+          "expandidos": [
+            "S"
+          ],
+          "padres": {
+            "A": "S",
+            "B": "S"
+          }
+        },
+        {
+          "actual": "A",
+          "frontera": [
+            "C",
+            "B",
+            "G"
+          ],
+          "expandidos": [
+            "S",
+            "A"
+          ],
+          "padres": {
+            "A": "S",
+            "B": "S",
+            "C": "A",
+            "G": "A"
+          }
+        },
+        {
+          "actual": "C",
+          "frontera": [
+            "D",
+            "B",
+            "G"
+          ],
+          "expandidos": [
+            "S",
+            "A",
+            "C"
+          ],
+          "padres": {
+            "A": "S",
+            "B": "S",
+            "C": "A",
+            "G": "A",
+            "D": "C"
+          }
+        },
+        {
+          "actual": "D",
+          "frontera": [
+            "B",
+            "G"
+          ],
+          "expandidos": [
+            "S",
+            "A",
+            "C",
+            "D"
+          ],
+          "padres": {
+            "A": "S",
+            "B": "S",
+            "C": "A",
+            "G": "D",
+            "D": "C"
+          }
+        },
+        {
+          "actual": "B",
+          "frontera": [
+            "G"
+          ],
+          "expandidos": [
+            "S",
+            "A",
+            "C",
+            "D",
+            "B"
+          ],
+          "padres": {
+            "A": "S",
+            "B": "S",
+            "C": "A",
+            "G": "D",
+            "D": "C"
+          }
+        },
+        {
+          "actual": "G",
+          "frontera": [],
+          "expandidos": [
+            "S",
+            "A",
+            "C",
+            "D",
+            "B",
+            "G"
+          ],
+          "padres": {
+            "A": "S",
+            "B": "S",
+            "C": "A",
+            "G": "D",
+            "D": "C"
+          }
+        }
+      ],
+      "ruta": [
+        "S",
+        "A",
+        "C",
+        "D",
+        "G"
+      ],
+      "orden_busqueda": [
+        "S",
+        "A",
+        "C",
+        "D",
+        "B",
+        "G"
+      ],
+      "criterio_orden": "nodos expandidos",
+      "costo_total": 6.0,
+      "nodos_expandidos": 6,
+      "garantia": "Costo mínimo (costos no negativos)",
+      "longitud": 4
+    },
+    {
+      "algoritmo": "BFS",
+      "familia": "busqueda",
+      "exito": true,
+      "condicion_terminacion": "Objetivo alcanzado",
+      "columnas_traza": [
+        "Paso",
+        "Nodo extraído",
+        "Vecinos agregados",
+        "Frontera (cola)",
+        "Visitados",
+        "Padre"
+      ],
+      "traza": [
+        {
+          "Paso": 0,
+          "Nodo extraído": "—",
+          "Vecinos agregados": "—",
+          "Frontera (cola)": "[S]",
+          "Visitados": "[S]",
+          "Padre": "—"
+        },
+        {
+          "Paso": 1,
+          "Nodo extraído": "S",
+          "Vecinos agregados": "[A, B]",
+          "Frontera (cola)": "[A, B]",
+          "Visitados": "[S, A, B]",
+          "Padre": "—"
+        },
+        {
+          "Paso": 2,
+          "Nodo extraído": "A",
+          "Vecinos agregados": "[C, G]",
+          "Frontera (cola)": "[B, C, G]",
+          "Visitados": "[S, A, B, C, G]",
+          "Padre": "S"
+        },
+        {
+          "Paso": 3,
+          "Nodo extraído": "B",
+          "Vecinos agregados": "[]",
+          "Frontera (cola)": "[C, G]",
+          "Visitados": "[S, A, B, C, G]",
+          "Padre": "S"
+        },
+        {
+          "Paso": 4,
+          "Nodo extraído": "C",
+          "Vecinos agregados": "[D]",
+          "Frontera (cola)": "[G, D]",
+          "Visitados": "[S, A, B, C, G, D]",
+          "Padre": "A"
+        },
+        {
+          "Paso": 5,
+          "Nodo extraído": "G (objetivo)",
+          "Vecinos agregados": "—",
+          "Frontera (cola)": "[D]",
+          "Visitados": "[S, A, B, C, G, D]",
+          "Padre": "A"
+        }
+      ],
+      "iteraciones": 5,
+      "tiempo_ms": 0.4074999887961894,
+      "memoria_kb": 6.0048828125,
+      "parametros": {
+        "algoritmo": "bfs"
+      },
+      "notas": [],
+      "animacion": [
+        {
+          "actual": null,
+          "frontera": [
+            "S"
+          ],
+          "expandidos": [],
+          "padres": {}
+        },
+        {
+          "actual": "S",
+          "frontera": [
+            "A",
+            "B"
+          ],
+          "expandidos": [
+            "S"
+          ],
+          "padres": {
+            "A": "S",
+            "B": "S"
+          }
+        },
+        {
+          "actual": "A",
+          "frontera": [
+            "B",
+            "C",
+            "G"
+          ],
+          "expandidos": [
+            "S",
+            "A"
+          ],
+          "padres": {
+            "A": "S",
+            "B": "S",
+            "C": "A",
+            "G": "A"
+          }
+        },
+        {
+          "actual": "B",
+          "frontera": [
+            "C",
+            "G"
+          ],
+          "expandidos": [
+            "S",
+            "A",
+            "B"
+          ],
+          "padres": {
+            "A": "S",
+            "B": "S",
+            "C": "A",
+            "G": "A"
+          }
+        },
+        {
+          "actual": "C",
+          "frontera": [
+            "G",
+            "D"
+          ],
+          "expandidos": [
+            "S",
+            "A",
+            "B",
+            "C"
+          ],
+          "padres": {
+            "A": "S",
+            "B": "S",
+            "C": "A",
+            "G": "A",
+            "D": "C"
+          }
+        },
+        {
+          "actual": "G",
+          "frontera": [
+            "D"
+          ],
+          "expandidos": [
+            "S",
+            "A",
+            "B",
+            "C",
+            "G"
+          ],
+          "padres": {
+            "A": "S",
+            "B": "S",
+            "C": "A",
+            "G": "A",
+            "D": "C"
+          }
+        }
+      ],
+      "ruta": [
+        "S",
+        "A",
+        "G"
+      ],
+      "orden_busqueda": [
+        "S",
+        "A",
+        "B",
+        "C",
+        "G"
+      ],
+      "criterio_orden": "nodos expandidos",
+      "costo_total": 11.0,
+      "nodos_expandidos": 5,
+      "garantia": "Mínimo número de pasos (aristas)",
+      "longitud": 2
+    },
+    {
+      "algoritmo": "DFS",
+      "familia": "busqueda",
+      "exito": true,
+      "condicion_terminacion": "Objetivo alcanzado",
+      "columnas_traza": [
+        "Paso",
+        "Nodo extraído",
+        "Vecinos apilados",
+        "Frontera (pila, tope primero)",
+        "Visitados",
+        "Padre"
+      ],
+      "traza": [
+        {
+          "Paso": 0,
+          "Nodo extraído": "—",
+          "Vecinos apilados": "—",
+          "Frontera (pila, tope primero)": "[S]",
+          "Visitados": "[]",
+          "Padre": "—"
+        },
+        {
+          "Paso": 1,
+          "Nodo extraído": "S",
+          "Vecinos apilados": "[A, B]",
+          "Frontera (pila, tope primero)": "[A, B]",
+          "Visitados": "[S]",
+          "Padre": "—"
+        },
+        {
+          "Paso": 2,
+          "Nodo extraído": "A",
+          "Vecinos apilados": "[C, G]",
+          "Frontera (pila, tope primero)": "[C, G, B]",
+          "Visitados": "[S, A]",
+          "Padre": "S"
+        },
+        {
+          "Paso": 3,
+          "Nodo extraído": "C",
+          "Vecinos apilados": "[D]",
+          "Frontera (pila, tope primero)": "[D, G, B]",
+          "Visitados": "[S, A, C]",
+          "Padre": "A"
+        },
+        {
+          "Paso": 4,
+          "Nodo extraído": "D",
+          "Vecinos apilados": "[G]",
+          "Frontera (pila, tope primero)": "[G, G, B]",
+          "Visitados": "[S, A, C, D]",
+          "Padre": "C"
+        },
+        {
+          "Paso": 5,
+          "Nodo extraído": "G (objetivo)",
+          "Vecinos apilados": "—",
+          "Frontera (pila, tope primero)": "[G, B]",
+          "Visitados": "[S, A, C, D, G]",
+          "Padre": "D"
+        }
+      ],
+      "iteraciones": 5,
+      "tiempo_ms": 0.44319999869912863,
+      "memoria_kb": 5.1142578125,
+      "parametros": {
+        "algoritmo": "dfs"
+      },
+      "notas": [],
+      "animacion": [
+        {
+          "actual": null,
+          "frontera": [
+            "S"
+          ],
+          "expandidos": [],
+          "padres": {}
+        },
+        {
+          "actual": "S",
+          "frontera": [
+            "A",
+            "B"
+          ],
+          "expandidos": [
+            "S"
+          ],
+          "padres": {
+            "B": "S",
+            "A": "S"
+          }
+        },
+        {
+          "actual": "A",
+          "frontera": [
+            "C",
+            "G",
+            "B"
+          ],
+          "expandidos": [
+            "S",
+            "A"
+          ],
+          "padres": {
+            "B": "S",
+            "A": "S",
+            "G": "A",
+            "C": "A"
+          }
+        },
+        {
+          "actual": "C",
+          "frontera": [
+            "D",
+            "G",
+            "B"
+          ],
+          "expandidos": [
+            "S",
+            "A",
+            "C"
+          ],
+          "padres": {
+            "B": "S",
+            "A": "S",
+            "G": "A",
+            "C": "A",
+            "D": "C"
+          }
+        },
+        {
+          "actual": "D",
+          "frontera": [
+            "G",
+            "B"
+          ],
+          "expandidos": [
+            "S",
+            "A",
+            "C",
+            "D"
+          ],
+          "padres": {
+            "B": "S",
+            "A": "S",
+            "G": "D",
+            "C": "A",
+            "D": "C"
+          }
+        },
+        {
+          "actual": "G",
+          "frontera": [
+            "G",
+            "B"
+          ],
+          "expandidos": [
+            "S",
+            "A",
+            "C",
+            "D",
+            "G"
+          ],
+          "padres": {
+            "B": "S",
+            "A": "S",
+            "G": "D",
+            "C": "A",
+            "D": "C"
+          }
+        }
+      ],
+      "ruta": [
+        "S",
+        "A",
+        "C",
+        "D",
+        "G"
+      ],
+      "orden_busqueda": [
+        "S",
+        "A",
+        "C",
+        "D",
+        "G"
+      ],
+      "criterio_orden": "nodos expandidos",
+      "costo_total": 6.0,
+      "nodos_expandidos": 5,
+      "garantia": "Sin garantía de optimalidad",
+      "longitud": 4
+    }
+  ],
+  "comparacion": {
+    "familia": "busqueda",
+    "criterio": "menor_costo",
+    "filas": [
+      {
+        "Algoritmo": "UCS",
+        "Éxito": "Sí",
+        "Ruta": "S → A → C → D → G",
+        "Pasos": 4,
+        "Costo total": "6",
+        "Nodos expandidos": 6,
+        "Tiempo (ms)": 0.676,
+        "Memoria (KB)": 6.1,
+        "Garantía": "Costo mínimo (costos no negativos)",
+        "Terminación": "Objetivo alcanzado"
+      },
+      {
+        "Algoritmo": "BFS",
+        "Éxito": "Sí",
+        "Ruta": "S → A → G",
+        "Pasos": 2,
+        "Costo total": "11",
+        "Nodos expandidos": 5,
+        "Tiempo (ms)": 0.407,
+        "Memoria (KB)": 6.0,
+        "Garantía": "Mínimo número de pasos (aristas)",
+        "Terminación": "Objetivo alcanzado"
+      },
+      {
+        "Algoritmo": "DFS",
+        "Éxito": "Sí",
+        "Ruta": "S → A → C → D → G",
+        "Pasos": 4,
+        "Costo total": "6",
+        "Nodos expandidos": 5,
+        "Tiempo (ms)": 0.443,
+        "Memoria (KB)": 5.1,
+        "Garantía": "Sin garantía de optimalidad",
+        "Terminación": "Objetivo alcanzado"
+      }
+    ],
+    "condiciones": [
+      "Objetivo común: todos se evalúan por menor costo total.",
+      "Entradas equivalentes: Mismo grafo, inicio S, objetivo G y orden de vecinos del JSON.",
+      "Configuración documentada: UCS (sin parámetros); BFS (sin parámetros); DFS (sin parámetros)",
+      "Métricas consistentes: tiempo en ms (perf_counter), memoria pico en KB (tracemalloc), costo como suma de aristas.",
+      "Reproducibilidad: algoritmos deterministas; el orden de vecinos es el del JSON."
+    ],
+    "limitaciones": [
+      "Resultado de una sola instancia: no se generaliza a otros grafos ni tamaños.",
+      "Con problemas pequeños, las diferencias de milisegundos y kilobytes dependen del equipo y del intérprete."
+    ],
+    "favorecidos": [
+      "UCS",
+      "DFS"
+    ],
+    "conclusion": {
+      "Criterio prioritario": "menor costo total.",
+      "Resultados medidos": "UCS: 4 pasos, costo 6, 6 expandidos, 0.676 ms; BFS: 2 pasos, costo 11, 5 expandidos, 0.407 ms; DFS: 4 pasos, costo 6, 5 expandidos, 0.443 ms.",
+      "Algoritmo favorecido": "Empate entre UCS, DFS (costo total = 6); no hay un ganador único.",
+      "Justificación": "UCS expande siempre el nodo con menor costo acumulado g(n), lo que garantiza el costo mínimo con costos no negativos. DFS profundiza siempre por el primer vecino con una pila; no considera pasos ni costos, por eso su ruta depende del orden de los vecinos. La ruta con menos pasos no es la de menor costo. El costo es óptimo demostrado porque UCS garantiza la optimalidad bajo estas condiciones (costos no negativos).",
+      "Limitaciones del hallazgo": "Resultado de una sola instancia: no se generaliza a otros grafos ni tamaños. Con problemas pequeños, las diferencias de milisegundos y kilobytes dependen del equipo y del intérprete."
+    },
+    "hipotesis": "UCS obtendrá un costo total menor o igual que BFS y DFS.",
+    "hipotesis_cumplida": true,
+    "verificacion_hipotesis": "UCS: costo 6; BFS: 11; DFS: 6.",
+    "comparable": true,
+    "graficas": {
+      "Nodos expandidos": {
+        "UCS": 6,
+        "BFS": 5,
+        "DFS": 5
+      },
+      "Costo total": {
+        "UCS": 6.0,
+        "BFS": 11.0,
+        "DFS": 6.0
+      },
+      "Pasos": {
+        "UCS": 4,
+        "BFS": 2,
+        "DFS": 4
+      },
+      "Tiempo (ms)": {
+        "UCS": 0.676,
+        "BFS": 0.407,
+        "DFS": 0.443
+      },
+      "Memoria (KB)": {
+        "UCS": 6.1,
+        "BFS": 6.0,
+        "DFS": 5.1
+      }
+    }
+  },
+  "escena": {
+    "tipo": "grafo",
+    "nodos": [
+      {
+        "id": "S",
+        "x": 0.5,
+        "y": 0.125,
+        "h": null,
+        "f": null
+      },
+      {
+        "id": "A",
+        "x": 0.3333333333333333,
+        "y": 0.375,
+        "h": null,
+        "f": null
+      },
+      {
+        "id": "B",
+        "x": 0.6666666666666666,
+        "y": 0.375,
+        "h": null,
+        "f": null
+      },
+      {
+        "id": "C",
+        "x": 0.3333333333333333,
+        "y": 0.625,
+        "h": null,
+        "f": null
+      },
+      {
+        "id": "D",
+        "x": 0.5,
+        "y": 0.875,
+        "h": null,
+        "f": null
+      },
+      {
+        "id": "G",
+        "x": 0.6666666666666666,
+        "y": 0.625,
+        "h": null,
+        "f": null
+      }
+    ],
+    "aristas": [
+      {
+        "origen": "S",
+        "destino": "A",
+        "costo": 1.0,
+        "dirigida": true
+      },
+      {
+        "origen": "S",
+        "destino": "B",
+        "costo": 5.0,
+        "dirigida": true
+      },
+      {
+        "origen": "A",
+        "destino": "C",
+        "costo": 1.0,
+        "dirigida": true
+      },
+      {
+        "origen": "A",
+        "destino": "G",
+        "costo": 10.0,
+        "dirigida": true
+      },
+      {
+        "origen": "B",
+        "destino": "G",
+        "costo": 2.0,
+        "dirigida": true
+      },
+      {
+        "origen": "C",
+        "destino": "D",
+        "costo": 1.0,
+        "dirigida": true
+      },
+      {
+        "origen": "D",
+        "destino": "G",
+        "costo": 3.0,
+        "dirigida": true
+      }
+    ],
+    "mostrar_costos": true,
+    "inicio": "S",
+    "objetivo": "G"
+  }
+}
