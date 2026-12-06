@@ -323,17 +323,17 @@ def generar_pdf(bloques, indice_figuras, indice_tablas, evidencia) -> Path:
     ))
     estilos.add(ParagraphStyle(
         "Titulo3", parent=estilos["Heading3"], fontName=negrita, fontSize=10.5,
-        leading=13, spaceBefore=7, spaceAfter=4, textColor=colors.black,
+        leading=12, spaceBefore=4, spaceAfter=2, textColor=colors.black,
     ))
     cuerpo = ParagraphStyle(
         "Cuerpo", parent=estilos["Normal"], fontName=base, fontSize=11,
-        leading=14, alignment=4, spaceAfter=4,
+        leading=13, alignment=4, spaceAfter=2,
     )
     cuerpo_sangria = ParagraphStyle("CuerpoSangria", parent=cuerpo, firstLineIndent=0.6 * cm)
     nota = ParagraphStyle("NotaPDF", parent=cuerpo, fontSize=8.5, leading=11, textColor=colors.HexColor("#475569"))
     pie = ParagraphStyle("PiePDF", parent=cuerpo, fontSize=8, leading=10, alignment=1)
     titulo_tabla = ParagraphStyle("TitTabla", parent=cuerpo, fontName=negrita, fontSize=9, alignment=0, spaceAfter=3)
-    celda = ParagraphStyle("CeldaPDF", parent=cuerpo, fontSize=7.5, leading=9, alignment=0)
+    celda = ParagraphStyle("CeldaPDF", parent=cuerpo, fontSize=7, leading=8, alignment=0)
     cabecera = ParagraphStyle("CabeceraPDF", parent=celda, fontName=negrita)
 
     indice = TableOfContents()
@@ -413,8 +413,8 @@ def generar_pdf(bloques, indice_figuras, indice_tablas, evidencia) -> Path:
                 ancho = min(ancho_util, bloque.get("ancho_cm", 14) * cm)
                 lector = ImageReader(str(archivo))
                 alto = ancho * lector.getSize()[1] / lector.getSize()[0]
-                if alto > 5.5 * cm:
-                    alto = 5.5 * cm
+                if alto > 4.5 * cm:
+                    alto = 4.5 * cm
                     ancho = alto * lector.getSize()[0] / lector.getSize()[1]
                 historia.append(KeepTogether([
                     Image(str(archivo), width=ancho, height=alto),

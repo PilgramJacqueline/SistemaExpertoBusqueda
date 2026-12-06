@@ -32,6 +32,12 @@ python -m unittest discover -s tests -v
 python scripts/ejecutar_experimentos.py
 ```
 
+**Demostración con un caso nuevo** (imprime la decisión de cada módulo; guion en `documentacion/demo/transcripcion.md`):
+
+```powershell
+python scripts/demo.py
+```
+
 ## Flujo de la interfaz
 
 1. **Carga:** arrastra o elige un `.json` (o un ejemplo de `ejemplos_json/`).

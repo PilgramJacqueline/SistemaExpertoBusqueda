@@ -96,8 +96,8 @@
         }
       ],
       "iteraciones": 4,
-      "tiempo_ms": 0.2829000004567206,
-      "memoria_kb": 4.8056640625,
+      "tiempo_ms": 0.3041000018129125,
+      "memoria_kb": 4.8759765625,
       "parametros": {
         "algoritmo": "bfs"
       },
@@ -173,6 +173,17 @@
           }
         }
       ],
+      "verificacion": {
+        "verificado": true,
+        "comprobaciones": {
+          "Traza registrada": true,
+          "Condición de terminación": true,
+          "Tiempo y memoria medidos": true,
+          "Ruta válida de inicio a meta": true,
+          "Costo acumulado reproducible": true,
+          "Pasos coherentes con la ruta": true
+        }
+      },
       "ruta": [
         "A",
         "B",
@@ -238,8 +249,8 @@
         }
       ],
       "iteraciones": 3,
-      "tiempo_ms": 0.20929999300278723,
-      "memoria_kb": 3.3701171875,
+      "tiempo_ms": 0.22890001127962023,
+      "memoria_kb": 3.4404296875,
       "parametros": {
         "algoritmo": "dfs"
       },
@@ -300,6 +311,17 @@
           }
         }
       ],
+      "verificacion": {
+        "verificado": true,
+        "comprobaciones": {
+          "Traza registrada": true,
+          "Condición de terminación": true,
+          "Tiempo y memoria medidos": true,
+          "Ruta válida de inicio a meta": true,
+          "Costo acumulado reproducible": true,
+          "Pasos coherentes con la ruta": true
+        }
+      },
       "ruta": [
         "A",
         "B",
@@ -328,8 +350,8 @@
         "Pasos": 2,
         "Costo total": "3",
         "Nodos expandidos": 4,
-        "Tiempo (ms)": 0.283,
-        "Memoria (KB)": 4.8,
+        "Tiempo (ms)": 0.304,
+        "Memoria (KB)": 4.9,
         "Garantía": "Mínimo número de pasos (aristas)",
         "Terminación": "Objetivo alcanzado"
       },
@@ -340,7 +362,7 @@
         "Pasos": 2,
         "Costo total": "3",
         "Nodos expandidos": 3,
-        "Tiempo (ms)": 0.209,
+        "Tiempo (ms)": 0.229,
         "Memoria (KB)": 3.4,
         "Garantía": "Sin garantía de optimalidad",
         "Terminación": "Objetivo alcanzado"
@@ -364,7 +386,7 @@
     ],
     "conclusion": {
       "Criterio prioritario": "menor número de pasos.",
-      "Resultados medidos": "BFS: 2 pasos, costo 3, 4 expandidos, 0.283 ms; DFS: 2 pasos, costo 3, 3 expandidos, 0.209 ms.",
+      "Resultados medidos": "BFS: 2 pasos, costo 3, 4 expandidos, 0.304 ms; DFS: 2 pasos, costo 3, 3 expandidos, 0.229 ms.",
       "Algoritmo favorecido": "Empate entre BFS, DFS (pasos = 2); no hay un ganador único.",
       "Justificación": "BFS explora por niveles con una cola, así que la primera vez que extrae el objetivo lo hace con el mínimo de aristas. DFS profundiza siempre por el primer vecino con una pila; no considera pasos ni costos, por eso su ruta depende del orden de los vecinos.",
       "Limitaciones del hallazgo": "Resultado de una sola instancia: no se generaliza a otros grafos ni tamaños. Con problemas pequeños, las diferencias de milisegundos y kilobytes dependen del equipo y del intérprete. Menos pasos no implica menor costo: los pesos de las aristas son distintos."
@@ -387,11 +409,11 @@
         "DFS": 2
       },
       "Tiempo (ms)": {
-        "BFS": 0.283,
-        "DFS": 0.209
+        "BFS": 0.304,
+        "DFS": 0.229
       },
       "Memoria (KB)": {
-        "BFS": 4.8,
+        "BFS": 4.9,
         "DFS": 3.4
       }
     }

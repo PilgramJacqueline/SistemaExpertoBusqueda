@@ -211,5 +211,28 @@ class PruebasAlgoritmos(unittest.TestCase):
         self.assertIn("Padre", ejecutar("05_grafo_dirigido_con_ciclo.json", {"meta": "explorar"}, "EXP1")["BFS"]["columnas_traza"])
 
 
+class PruebasAuditoria(unittest.TestCase):
+    """Justificación de reglas y verificación explícita por algoritmo."""
+
+    def test_todas_las_reglas_tienen_fundamento_y_referencia(self):
+        from sistema_experto import inferencia
+        reglas = inferencia.base_de_conocimientos()
+        self.assertEqual(len(reglas), 23)
+        for regla in reglas:
+            with self.subTest(regla=regla.id):
+                self.assertTrue(regla.fundamento.strip())
+                self.assertTrue(regla.referencia.strip())
+        plan = servicio.procesar(leer("08_grafo_con_heuristica.json"), {"meta": "menor_costo"})["plan"]
+        self.assertTrue(all(r["fundamento"] and r["referencia"] for r in plan["reglas"]))
+
+    def test_verificacion_por_algoritmo(self):
+        salida = servicio.ejecutar(leer("08_grafo_con_heuristica.json"), {"meta": "menor_costo"}, "EXP3")
+        for r in salida["resultados"]:
+            with self.subTest(algoritmo=r["algoritmo"]):
+                self.assertIn("verificacion", r)
+                self.assertIn("comprobaciones", r["verificacion"])
+                self.assertTrue(r["verificacion"]["verificado"])
+
+
 if __name__ == "__main__":
     unittest.main()

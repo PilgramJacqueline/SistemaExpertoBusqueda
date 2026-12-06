@@ -41,7 +41,9 @@ def _plan_a_dict(plan: PlanEjecucion) -> Dict[str, Any]:
         "experimentos": [_experimento_a_dict(e) for e in plan.experimentos],
         "experimento_sugerido": plan.experimento_sugerido,
         "reglas": [
-            {"id": r.id, "tipo": r.tipo, "si": r.si, "entonces": r.entonces, "activada": r.id in activadas}
+            {"id": r.id, "tipo": r.tipo, "si": r.si, "entonces": r.entonces,
+             "fundamento": r.fundamento, "referencia": r.referencia,
+             "activada": r.id in activadas}
             for r in inferencia.base_de_conocimientos()
         ],
         "orden_activacion": [r.id for r in plan.reglas_activadas],

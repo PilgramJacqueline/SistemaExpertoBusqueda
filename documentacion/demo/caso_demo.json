@@ -1,0 +1,10 @@
+{
+  "nombre": "Caso de demostración en vivo",
+  "grafo": {
+    "S": [["A", 2], ["B", 5]],
+    "A": [["C", 2]],
+    "B": [["C", 1]],
+    "C": []
+  },
+  "heuristica": {"S": 4, "A": 2, "B": 1, "C": 0}
+}

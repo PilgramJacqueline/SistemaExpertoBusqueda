@@ -153,8 +153,8 @@
         }
       ],
       "iteraciones": 11,
-      "tiempo_ms": 0.8996999968076125,
-      "memoria_kb": 11.7236328125,
+      "tiempo_ms": 0.7474000012734905,
+      "memoria_kb": 11.7939453125,
       "parametros": {
         "algoritmo": "bfs"
       },
@@ -408,6 +408,15 @@
           }
         }
       ],
+      "verificacion": {
+        "verificado": true,
+        "comprobaciones": {
+          "Traza registrada": true,
+          "Condición de terminación": true,
+          "Tiempo y memoria medidos": true,
+          "Ruta válida de inicio a meta": "No aplica: el algoritmo no alcanzó la meta"
+        }
+      },
       "ruta": [],
       "orden_busqueda": [
         "(0,0)",
@@ -540,8 +549,8 @@
         }
       ],
       "iteraciones": 11,
-      "tiempo_ms": 0.8323000074597076,
-      "memoria_kb": 10.8662109375,
+      "tiempo_ms": 7.788499991875142,
+      "memoria_kb": 10.9365234375,
       "parametros": {
         "algoritmo": "dfs"
       },
@@ -795,6 +804,15 @@
           }
         }
       ],
+      "verificacion": {
+        "verificado": true,
+        "comprobaciones": {
+          "Traza registrada": true,
+          "Condición de terminación": true,
+          "Tiempo y memoria medidos": true,
+          "Ruta válida de inicio a meta": "No aplica: el algoritmo no alcanzó la meta"
+        }
+      },
       "ruta": [],
       "orden_busqueda": [
         "(0,0)",
@@ -827,8 +845,8 @@
         "Pasos": "—",
         "Costo total": "—",
         "Nodos expandidos": 11,
-        "Tiempo (ms)": 0.9,
-        "Memoria (KB)": 11.7,
+        "Tiempo (ms)": 0.747,
+        "Memoria (KB)": 11.8,
         "Garantía": "Mínimo número de pasos (aristas)",
         "Terminación": "Sin camino: la frontera quedó vacía sin alcanzar el objetivo"
       },
@@ -839,7 +857,7 @@
         "Pasos": "—",
         "Costo total": "—",
         "Nodos expandidos": 11,
-        "Tiempo (ms)": 0.832,
+        "Tiempo (ms)": 7.788,
         "Memoria (KB)": 10.9,
         "Garantía": "Sin garantía de optimalidad",
         "Terminación": "Sin camino: la frontera quedó vacía sin alcanzar el objetivo"
@@ -859,7 +877,7 @@
     "favorecidos": [],
     "conclusion": {
       "Criterio prioritario": "menor número de pasos.",
-      "Resultados medidos": "BFS: — pasos, costo —, 11 expandidos, 0.9 ms; DFS: — pasos, costo —, 11 expandidos, 0.832 ms.",
+      "Resultados medidos": "BFS: — pasos, costo —, 11 expandidos, 0.747 ms; DFS: — pasos, costo —, 11 expandidos, 7.788 ms.",
       "Algoritmo favorecido": "Ninguno: ningún algoritmo alcanzó una solución válida.",
       "Justificación": "La ausencia de ruta es una propiedad de los datos (el objetivo no es alcanzable), no una falla de los algoritmos: todos terminaron al vaciar su frontera.",
       "Limitaciones del hallazgo": "Resultado de una sola instancia: no se generaliza a otros grafos ni tamaños. Con problemas pequeños, las diferencias de milisegundos y kilobytes dependen del equipo y del intérprete."
@@ -876,11 +894,11 @@
       "Costo total": {},
       "Pasos": {},
       "Tiempo (ms)": {
-        "BFS": 0.9,
-        "DFS": 0.832
+        "BFS": 0.747,
+        "DFS": 7.788
       },
       "Memoria (KB)": {
-        "BFS": 11.7,
+        "BFS": 11.8,
         "DFS": 10.9
       }
     }

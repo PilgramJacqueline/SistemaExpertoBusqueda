@@ -99,8 +99,8 @@
         }
       ],
       "iteraciones": 4,
-      "tiempo_ms": 0.5724000075133517,
-      "memoria_kb": 3.86328125,
+      "tiempo_ms": 0.4380000027595088,
+      "memoria_kb": 3.92578125,
       "parametros": {
         "algoritmo": "ucs"
       },
@@ -176,6 +176,17 @@
           }
         }
       ],
+      "verificacion": {
+        "verificado": true,
+        "comprobaciones": {
+          "Traza registrada": true,
+          "Condición de terminación": true,
+          "Tiempo y memoria medidos": true,
+          "Ruta válida de inicio a meta": true,
+          "Costo acumulado reproducible": true,
+          "Pasos coherentes con la ruta": true
+        }
+      },
       "ruta": [
         "A",
         "B",
@@ -249,8 +260,8 @@
         }
       ],
       "iteraciones": 4,
-      "tiempo_ms": 0.338700003339909,
-      "memoria_kb": 4.8603515625,
+      "tiempo_ms": 1.3032999995630234,
+      "memoria_kb": 4.9228515625,
       "parametros": {
         "algoritmo": "bfs"
       },
@@ -326,6 +337,17 @@
           }
         }
       ],
+      "verificacion": {
+        "verificado": true,
+        "comprobaciones": {
+          "Traza registrada": true,
+          "Condición de terminación": true,
+          "Tiempo y memoria medidos": true,
+          "Ruta válida de inicio a meta": true,
+          "Costo acumulado reproducible": true,
+          "Pasos coherentes con la ruta": true
+        }
+      },
       "ruta": [
         "A",
         "B",
@@ -391,8 +413,8 @@
         }
       ],
       "iteraciones": 3,
-      "tiempo_ms": 0.28310000197961926,
-      "memoria_kb": 3.4091796875,
+      "tiempo_ms": 0.23269999655894935,
+      "memoria_kb": 3.4716796875,
       "parametros": {
         "algoritmo": "dfs"
       },
@@ -453,6 +475,17 @@
           }
         }
       ],
+      "verificacion": {
+        "verificado": true,
+        "comprobaciones": {
+          "Traza registrada": true,
+          "Condición de terminación": true,
+          "Tiempo y memoria medidos": true,
+          "Ruta válida de inicio a meta": true,
+          "Costo acumulado reproducible": true,
+          "Pasos coherentes con la ruta": true
+        }
+      },
       "ruta": [
         "A",
         "B",
@@ -481,7 +514,7 @@
         "Pasos": 2,
         "Costo total": "5",
         "Nodos expandidos": 4,
-        "Tiempo (ms)": 0.572,
+        "Tiempo (ms)": 0.438,
         "Memoria (KB)": 3.9,
         "Garantía": "Costo mínimo (costos no negativos)",
         "Terminación": "Objetivo alcanzado"
@@ -493,7 +526,7 @@
         "Pasos": 2,
         "Costo total": "5",
         "Nodos expandidos": 4,
-        "Tiempo (ms)": 0.339,
+        "Tiempo (ms)": 1.303,
         "Memoria (KB)": 4.9,
         "Garantía": "Mínimo número de pasos (aristas)",
         "Terminación": "Objetivo alcanzado"
@@ -505,8 +538,8 @@
         "Pasos": 2,
         "Costo total": "5",
         "Nodos expandidos": 3,
-        "Tiempo (ms)": 0.283,
-        "Memoria (KB)": 3.4,
+        "Tiempo (ms)": 0.233,
+        "Memoria (KB)": 3.5,
         "Garantía": "Sin garantía de optimalidad",
         "Terminación": "Objetivo alcanzado"
       }
@@ -529,7 +562,7 @@
     ],
     "conclusion": {
       "Criterio prioritario": "menor costo total.",
-      "Resultados medidos": "UCS: 2 pasos, costo 5, 4 expandidos, 0.572 ms; BFS: 2 pasos, costo 5, 4 expandidos, 0.339 ms; DFS: 2 pasos, costo 5, 3 expandidos, 0.283 ms.",
+      "Resultados medidos": "UCS: 2 pasos, costo 5, 4 expandidos, 0.438 ms; BFS: 2 pasos, costo 5, 4 expandidos, 1.303 ms; DFS: 2 pasos, costo 5, 3 expandidos, 0.233 ms.",
       "Algoritmo favorecido": "Empate entre UCS, BFS, DFS (costo total = 5); no hay un ganador único.",
       "Justificación": "UCS expande siempre el nodo con menor costo acumulado g(n), lo que garantiza el costo mínimo con costos no negativos. BFS explora por niveles con una cola, así que la primera vez que extrae el objetivo lo hace con el mínimo de aristas. DFS profundiza siempre por el primer vecino con una pila; no considera pasos ni costos, por eso su ruta depende del orden de los vecinos. El costo es óptimo demostrado porque UCS garantiza la optimalidad bajo estas condiciones (costos no negativos).",
       "Limitaciones del hallazgo": "Resultado de una sola instancia: no se generaliza a otros grafos ni tamaños. Con problemas pequeños, las diferencias de milisegundos y kilobytes dependen del equipo y del intérprete."
@@ -555,14 +588,14 @@
         "DFS": 2
       },
       "Tiempo (ms)": {
-        "UCS": 0.572,
-        "BFS": 0.339,
-        "DFS": 0.283
+        "UCS": 0.438,
+        "BFS": 1.303,
+        "DFS": 0.233
       },
       "Memoria (KB)": {
         "UCS": 3.9,
         "BFS": 4.9,
-        "DFS": 3.4
+        "DFS": 3.5
       }
     }
   },

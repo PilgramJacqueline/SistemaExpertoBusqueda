@@ -118,8 +118,8 @@
         }
       ],
       "iteraciones": 5,
-      "tiempo_ms": 0.7350999949267134,
-      "memoria_kb": 5.314453125,
+      "tiempo_ms": 0.6018999993102625,
+      "memoria_kb": 5.384765625,
       "parametros": {
         "algoritmo": "a_estrella"
       },
@@ -230,6 +230,17 @@
           }
         }
       ],
+      "verificacion": {
+        "verificado": true,
+        "comprobaciones": {
+          "Traza registrada": true,
+          "Condición de terminación": true,
+          "Tiempo y memoria medidos": true,
+          "Ruta válida de inicio a meta": true,
+          "Costo acumulado reproducible": true,
+          "Pasos coherentes con la ruta": true
+        }
+      },
       "ruta": [
         "S",
         "B",
@@ -329,8 +340,8 @@
         }
       ],
       "iteraciones": 7,
-      "tiempo_ms": 0.7055999885778874,
-      "memoria_kb": 7.5205078125,
+      "tiempo_ms": 60.99500000709668,
+      "memoria_kb": 7.5908203125,
       "parametros": {
         "algoritmo": "ucs"
       },
@@ -484,6 +495,17 @@
           }
         }
       ],
+      "verificacion": {
+        "verificado": true,
+        "comprobaciones": {
+          "Traza registrada": true,
+          "Condición de terminación": true,
+          "Tiempo y memoria medidos": true,
+          "Ruta válida de inicio a meta": true,
+          "Costo acumulado reproducible": true,
+          "Pasos coherentes con la ruta": true
+        }
+      },
       "ruta": [
         "S",
         "B",
@@ -561,8 +583,8 @@
         }
       ],
       "iteraciones": 4,
-      "tiempo_ms": 0.4236999957356602,
-      "memoria_kb": 4.61328125,
+      "tiempo_ms": 0.3943999909097329,
+      "memoria_kb": 4.68359375,
       "parametros": {
         "algoritmo": "greedy"
       },
@@ -649,6 +671,17 @@
           }
         }
       ],
+      "verificacion": {
+        "verificado": true,
+        "comprobaciones": {
+          "Traza registrada": true,
+          "Condición de terminación": true,
+          "Tiempo y memoria medidos": true,
+          "Ruta válida de inicio a meta": true,
+          "Costo acumulado reproducible": true,
+          "Pasos coherentes con la ruta": true
+        }
+      },
       "ruta": [
         "S",
         "B",
@@ -679,8 +712,8 @@
         "Pasos": 3,
         "Costo total": "9",
         "Nodos expandidos": 5,
-        "Tiempo (ms)": 0.735,
-        "Memoria (KB)": 5.3,
+        "Tiempo (ms)": 0.602,
+        "Memoria (KB)": 5.4,
         "Garantía": "Costo mínimo (heurística admisible y costos no negativos)",
         "Terminación": "Objetivo alcanzado"
       },
@@ -691,8 +724,8 @@
         "Pasos": 3,
         "Costo total": "9",
         "Nodos expandidos": 7,
-        "Tiempo (ms)": 0.706,
-        "Memoria (KB)": 7.5,
+        "Tiempo (ms)": 60.995,
+        "Memoria (KB)": 7.6,
         "Garantía": "Costo mínimo (costos no negativos)",
         "Terminación": "Objetivo alcanzado"
       },
@@ -703,8 +736,8 @@
         "Pasos": 3,
         "Costo total": "11",
         "Nodos expandidos": 4,
-        "Tiempo (ms)": 0.424,
-        "Memoria (KB)": 4.6,
+        "Tiempo (ms)": 0.394,
+        "Memoria (KB)": 4.7,
         "Garantía": "Sin garantía de optimalidad",
         "Terminación": "Objetivo alcanzado"
       }
@@ -726,7 +759,7 @@
     ],
     "conclusion": {
       "Criterio prioritario": "menor costo total.",
-      "Resultados medidos": "A*: 3 pasos, costo 9, 5 expandidos, 0.735 ms; UCS: 3 pasos, costo 9, 7 expandidos, 0.706 ms; Greedy Best-First: 3 pasos, costo 11, 4 expandidos, 0.424 ms.",
+      "Resultados medidos": "A*: 3 pasos, costo 9, 5 expandidos, 0.602 ms; UCS: 3 pasos, costo 9, 7 expandidos, 60.995 ms; Greedy Best-First: 3 pasos, costo 11, 4 expandidos, 0.394 ms.",
       "Algoritmo favorecido": "Empate entre A*, UCS (costo total = 9); no hay un ganador único.",
       "Justificación": "A* ordena por f(n) = g(n) + h(n): combina el costo real recorrido con la estimación restante. UCS expande siempre el nodo con menor costo acumulado g(n), lo que garantiza el costo mínimo con costos no negativos. En cambio, Greedy Best-First expandió menos nodos (4). El costo es óptimo demostrado porque A* garantiza la optimalidad bajo estas condiciones (costos no negativos, heurística admisible).",
       "Limitaciones del hallazgo": "Resultado de una sola instancia: no se generaliza a otros grafos ni tamaños. Con problemas pequeños, las diferencias de milisegundos y kilobytes dependen del equipo y del intérprete."
@@ -752,14 +785,14 @@
         "Greedy Best-First": 3
       },
       "Tiempo (ms)": {
-        "A*": 0.735,
-        "UCS": 0.706,
-        "Greedy Best-First": 0.424
+        "A*": 0.602,
+        "UCS": 60.995,
+        "Greedy Best-First": 0.394
       },
       "Memoria (KB)": {
-        "A*": 5.3,
-        "UCS": 7.5,
-        "Greedy Best-First": 4.6
+        "A*": 5.4,
+        "UCS": 7.6,
+        "Greedy Best-First": 4.7
       }
     }
   },

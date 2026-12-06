@@ -72,7 +72,12 @@ def construir(evidencia: Dict[str, Any]) -> List[Bloque]:
         p(definicion)
         h3("Funcionamiento del algoritmo")
         p(funcionamiento)
-        figura(f"Esquema de funcionamiento de {titulo.split('. ')[-1]}", archivo_diagrama, 9.0)
+        numero = figura(f"Esquema de funcionamiento de {titulo.split('. ')[-1]}", archivo_diagrama, 7.5)
+        p(
+            f"La Figura {numero} resume el recorrido de {titulo.split('. ')[-1]}: recepción del JSON, "
+            "selección del siguiente estado, actualización de la estructura auxiliar y prueba de meta. "
+            "El esquema permite comparar su condición de parada con la de los demás algoritmos."
+        )
         h3("Requisitos e información de entrada")
         p(requisitos)
         h3("Propiedades del algoritmo")
@@ -458,22 +463,15 @@ def construir(evidencia: Dict[str, Any]) -> List[Bloque]:
         "la línea correspondiente; el validador distingue datos ambiguos, pide la dirección cuando no puede "
         "deducirla y rechaza celdas pared, nodos inexistentes y laberintos irregulares."
     )
-    n = tabla("Reglas IF–THEN representativas del motor", ["ID", "Condición", "Acción"], [
-        ["C1", "Problema de rutas con inicio y objetivo", "BFS y DFS compatibles"],
-        ["C4", "Existe costo negativo", "Descartar UCS y A*"],
-        ["C5", "h(n) completa y h(meta) = 0", "Greedy compatible"],
-        ["C6", "Greedy compatible y costos ≥ 0", "A* compatible"],
-        ["C8", "Existe evaluación de estados o movimientos", "Hill Climbing en tres variantes"],
-        ["C9", "Esquema de optimización 4.5", "Genético compatible; búsquedas de ruta no aplican"],
-        ["P1", "Objetivo de pocos pasos con costos unitarios", "Recomendar BFS"],
-        ["P4", "Objetivo de menor costo con heurística admisible", "Recomendar A*"],
-        ["P5", "Heurística no admisible", "Recomendar UCS y advertir"],
-        ["P12", "Objetivo de optimización", "Recomendar variantes de HC y GA"],
-    ])
+    n = tabla("Base de conocimientos completa (23 reglas IF–THEN)",
+              ["ID", "Tipo", "Condición IF", "Acción THEN", "Fundamento y referencia"],
+              [[r["id"], r["tipo"], r["si"], r["entonces"],
+                f"{r['fundamento']} ({r['referencia']})"]
+               for r in c_grafos["plan"]["reglas"]])
     p(
-        f"La Tabla {n} muestra diez de las 23 reglas implementadas. El plan expone recomendados, contrastes, "
-        "incompatibles con motivo, justificaciones, orden de activación y seis experimentos (EXP1 a EXP6), cada "
-        "uno con pregunta, hipótesis, algoritmos, métricas, condiciones, reglas y descartes."
+        f"La Tabla {n} presenta las 23 reglas con su fundamento y referencia bibliográfica. Once son de "
+        "compatibilidad (C1–C11) y doce de pertinencia (P1–P12). El plan expone además recomendados, "
+        "contrastes, descartes con motivo, justificaciones y orden de activación."
     )
 
     # ------------------------------------------------- 5 diseño experimental
@@ -499,6 +497,15 @@ def construir(evidencia: Dict[str, Any]) -> List[Bloque]:
         "pasos, costo, nodos expandidos, tiempo, memoria, garantía y condición de terminación. En optimización se "
         "añaden mejor valor, evaluaciones, reinicios y convergencia; las trazas incluyen padre, g(n), h(n) y f(n)."
     )
+    n = tabla("Experimentos diseñados: pregunta, hipótesis y condiciones",
+              ["ID", "Experimento", "Pregunta e hipótesis", "Algoritmos", "Métricas"],
+              [[e["id"], e["nombre"], f"{e['pregunta']} Hipótesis: {e['hipotesis']}",
+                ", ".join(a["nombre"] for a in e["algoritmos"]), ", ".join(e["metricas"])]
+               for e in c_grafos["plan"]["experimentos"]])
+    p(
+        f"La Tabla {n} registra los seis experimentos con los elementos que exige el manual: pregunta, hipótesis "
+        "formulada antes de ejecutar, algoritmos, métricas, condiciones comunes, reglas activadas y descartes."
+    )
 
     # ------------------------------------------- 6 experimentación
     h1("6. Experimentación y resultados")
@@ -512,6 +519,16 @@ def construir(evidencia: Dict[str, Any]) -> List[Bloque]:
         f"La Tabla {n} y la Figura {n2} muestran que A* y UCS obtuvieron costo 9; A* expandió menos nodos. Greedy "
         "expandió menos aún pero pagó costo 11. La hipótesis se verificó y la conclusión registró un empate entre "
         "A* y UCS, sin declarar un ganador único."
+    )
+    n = tabla("Verificación explícita por algoritmo en EXP3",
+              ["Algoritmo", "Verificado", "Comprobaciones"],
+              [[r["algoritmo"], "Sí" if r["verificacion"]["verificado"] else "No",
+                "; ".join(f"{k}: {'Sí' if v is True else ('No' if v is False else v)}"
+                          for k, v in r["verificacion"]["comprobaciones"].items())]
+               for r in c_grafos["resultado"]["resultados"]])
+    p(
+        f"La Tabla {n} hace verificable cada ejecución: traza, terminación, recursos medidos, coherencia de la "
+        "ruta y reproducibilidad del costo. La interfaz muestra estas comprobaciones junto al resumen de cada algoritmo."
     )
     n = tabla("Traza de A* (pasos y frontera)", ["Paso", "Nodo expandido", "g(n)", "h(n)", "f(n)"], [
         [t["Paso"], t["Nodo expandido"], t["g(n)"], t["h(n)"], t["f(n)"]]
@@ -647,5 +664,12 @@ def construir(evidencia: Dict[str, Any]) -> List[Bloque]:
     h2("D. Interfaz gráfica")
     n = figura("Módulo 1 de la interfaz web: carga de JSON y ejemplos", "figura7_interfaz.jpg", 14.0)
     p(f"La Figura {n} muestra la carga visible, los dieciséis ejemplos y la navegación por los seis módulos.")
+    h2("E. Uso declarado de apoyos de IA")
+    p(
+        "Para la redacción y organización de este reporte y para apoyar la implementación del código se utilizaron "
+        "herramientas de inteligencia artificial. Las fuentes bibliográficas fueron verificadas por los integrantes, "
+        "el contenido fue revisado con comprensión propia y cada decisión del sistema puede explicarse durante la "
+        "demostración con el guion de documentacion/demo/transcripcion.md."
+    )
 
     return bloques

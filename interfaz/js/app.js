@@ -265,6 +265,7 @@ function pintarInferencia() {
       el("span", { class: "insignia" }, r.tipo),
       el("span", {}, el("b", {}, "SI "), r.si),
       el("span", {}, el("b", {}, "ENTONCES "), r.entonces),
+      el("span", { class: "fundamento-regla" }, `Fundamento: ${r.fundamento} (${r.referencia})`),
       el("span", { class: "estado-regla" }, r.activada ? `Activada (#${plan.orden_activacion.indexOf(r.id) + 1})` : "—"))));
 
   const resumen = el("div", { class: "recomendacion escalonado" },
@@ -461,6 +462,9 @@ function mostrarAlgoritmo(zona, r, salida) {
           el("h4", {}, "Condición de terminación"),
           el("div", { class: "estado " + (r.exito ? "estado-ok" : "estado-aviso") }, r.condicion_terminacion),
           !optimizacion ? el("p", { class: "etiqueta" }, `Garantía: ${r.garantia}`) : null,
+          r.verificacion ? [el("h4", {}, "Verificación del algoritmo"),
+            el("ul", { class: "lista-simple" }, Object.entries(r.verificacion.comprobaciones).map(([k, v]) =>
+              el("li", {}, k, ": ", v === true ? "Correcto" : v === false ? "Sin verificar" : v)))] : null,
           r.notas.length ? el("ul", { class: "lista-simple" }, r.notas.map((n) => el("li", {}, n))) : null),
         el("div", { class: "tarjeta" },
           el("h3", {}, optimizacion ? "Mejor solución" : "Ruta objetivo"),

@@ -154,6 +154,8 @@ class Regla:
     entonces: str
     cuando: Callable[["MemoriaTrabajo"], bool] = field(repr=False)
     accion: Callable[["MemoriaTrabajo"], None] = field(repr=False)
+    fundamento: str = ""
+    referencia: str = ""
 
 
 @dataclass
@@ -223,6 +225,7 @@ class Resultado:
     parametros: Dict[str, Any] = field(default_factory=dict)
     notas: List[str] = field(default_factory=list)
     animacion: List[Dict[str, Any]] = field(default_factory=list)
+    verificacion: Dict[str, Any] = field(default_factory=dict)
 
 
 @dataclass

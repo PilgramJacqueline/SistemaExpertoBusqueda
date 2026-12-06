@@ -10,6 +10,36 @@ from . import algoritmos
 from .modelos import Configuracion, Experimento, PlanEjecucion, Problema, Resultado, ResultadoBusqueda
 
 
+def verificar_resultado(resultado: Resultado, problema: Problema) -> Dict[str, Any]:
+    """Comprobaciones explícitas que acompañan a cada algoritmo ejecutado."""
+    comprobaciones: Dict[str, Any] = {
+        "Traza registrada": len(resultado.traza) > 0,
+        "Condición de terminación": bool(resultado.condicion_terminacion),
+        "Tiempo y memoria medidos": resultado.tiempo_ms >= 0 and resultado.memoria_kb >= 0,
+    }
+    if isinstance(resultado, ResultadoBusqueda):
+        if resultado.exito:
+            ruta = resultado.ruta
+            valida = bool(ruta) and ruta[0] == problema.inicio and ruta[-1] == problema.objetivo
+            if valida:
+                for origen, destino in zip(ruta, ruta[1:]):
+                    if not any(vecino == destino for vecino, _ in problema.vecinos(origen)):
+                        valida = False
+                        break
+            comprobaciones["Ruta válida de inicio a meta"] = valida
+            calculado = sum(problema.costo_arista(o, d) or 0 for o, d in zip(ruta, ruta[1:]))
+            comprobaciones["Costo acumulado reproducible"] = abs(calculado - (resultado.costo_total or 0)) < 1e-6
+            comprobaciones["Pasos coherentes con la ruta"] = resultado.longitud == len(ruta) - 1
+        else:
+            comprobaciones["Ruta válida de inicio a meta"] = "No aplica: el algoritmo no alcanzó la meta"
+    else:
+        comprobaciones["Evaluaciones contabilizadas"] = resultado.evaluaciones > 0
+        comprobaciones["Mejor valor registrado"] = resultado.mejor_valor is not None
+        comprobaciones["Configuración reproducible"] = "semilla" in resultado.parametros
+    exitos = [v for v in comprobaciones.values() if isinstance(v, bool)]
+    return {"verificado": all(exitos), "comprobaciones": comprobaciones}
+
+
 def ejecutar_algoritmo(clave: str, problema: Problema, configuracion: Configuracion,
                        hechos: Dict[str, Any]) -> Resultado:
     """Ejecuta un algoritmo midiendo tiempo (ms) y memoria pico (KB).
@@ -32,6 +62,7 @@ def ejecutar_algoritmo(clave: str, problema: Problema, configuracion: Configurac
     resultado.tiempo_ms = tiempo
     resultado.memoria_kb = pico / 1024
     resultado.parametros.setdefault("algoritmo", clave)
+    resultado.verificacion = verificar_resultado(resultado, problema)
     if isinstance(resultado, ResultadoBusqueda) and clave == "a_estrella":
         resultado.garantia = (
             "Costo mínimo (heurística admisible y costos no negativos)"

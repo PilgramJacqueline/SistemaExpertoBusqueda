@@ -88,8 +88,8 @@
         }
       ],
       "iteraciones": 1,
-      "tiempo_ms": 0.2806999982567504,
-      "memoria_kb": 5.76953125,
+      "tiempo_ms": 4.307800001697615,
+      "memoria_kb": 5.83203125,
       "parametros": {
         "modo": "maximizar",
         "evaluacion": "aristas",
@@ -137,6 +137,17 @@
           "corrida": 1
         }
       ],
+      "verificacion": {
+        "verificado": true,
+        "comprobaciones": {
+          "Traza registrada": true,
+          "Condición de terminación": true,
+          "Tiempo y memoria medidos": true,
+          "Evaluaciones contabilizadas": true,
+          "Mejor valor registrado": true,
+          "Configuración reproducible": true
+        }
+      },
       "mejor_solucion": "C",
       "mejor_valor": 4.0,
       "recorrido": [
@@ -226,8 +237,8 @@
         }
       ],
       "iteraciones": 3,
-      "tiempo_ms": 0.3041000018129125,
-      "memoria_kb": 6.859375,
+      "tiempo_ms": 0.7098999922163785,
+      "memoria_kb": 6.921875,
       "parametros": {
         "modo": "maximizar",
         "evaluacion": "aristas",
@@ -300,6 +311,17 @@
           "corrida": 1
         }
       ],
+      "verificacion": {
+        "verificado": true,
+        "comprobaciones": {
+          "Traza registrada": true,
+          "Condición de terminación": true,
+          "Tiempo y memoria medidos": true,
+          "Evaluaciones contabilizadas": true,
+          "Mejor valor registrado": true,
+          "Configuración reproducible": true
+        }
+      },
       "mejor_solucion": "I",
       "mejor_valor": 4.0,
       "recorrido": [
@@ -554,8 +576,8 @@
         }
       ],
       "iteraciones": 4,
-      "tiempo_ms": 0.7277999975485727,
-      "memoria_kb": 13.01171875,
+      "tiempo_ms": 0.785399999585934,
+      "memoria_kb": 13.07421875,
       "parametros": {
         "modo": "maximizar",
         "evaluacion": "aristas",
@@ -763,6 +785,17 @@
           "corrida": 6
         }
       ],
+      "verificacion": {
+        "verificado": true,
+        "comprobaciones": {
+          "Traza registrada": true,
+          "Condición de terminación": true,
+          "Tiempo y memoria medidos": true,
+          "Evaluaciones contabilizadas": true,
+          "Mejor valor registrado": true,
+          "Configuración reproducible": true
+        }
+      },
       "mejor_solucion": "H",
       "mejor_valor": 8.0,
       "recorrido": [
@@ -810,7 +843,7 @@
         "Iteraciones/generaciones": 1,
         "Evaluaciones": 5,
         "Reinicios": 0,
-        "Tiempo (ms)": 0.281,
+        "Tiempo (ms)": 4.308,
         "Memoria (KB)": 5.8,
         "Óptimo global": "No",
         "Terminación": "Meseta: se agotaron los movimientos laterales"
@@ -822,7 +855,7 @@
         "Iteraciones/generaciones": 3,
         "Evaluaciones": 6,
         "Reinicios": 0,
-        "Tiempo (ms)": 0.304,
+        "Tiempo (ms)": 0.71,
         "Memoria (KB)": 6.9,
         "Óptimo global": "No",
         "Terminación": "Sin vecinos nuevos por evaluar"
@@ -834,8 +867,8 @@
         "Iteraciones/generaciones": 4,
         "Evaluaciones": 16,
         "Reinicios": 5,
-        "Tiempo (ms)": 0.728,
-        "Memoria (KB)": 13.0,
+        "Tiempo (ms)": 0.785,
+        "Memoria (KB)": 13.1,
         "Óptimo global": "Sí",
         "Terminación": "Sin vecinos nuevos por evaluar; reinicios agotados (5)"
       }
@@ -858,7 +891,7 @@
     ],
     "conclusion": {
       "Criterio prioritario": "mejor valor de la función objetivo (maximizar).",
-      "Resultados medidos": "Hill Climbing simple: valor 4 en C, 5 evaluaciones, 0.281 ms; Hill Climbing con laterales: valor 4 en I, 6 evaluaciones, 0.304 ms; Hill Climbing con reinicios: valor 8 en H, 16 evaluaciones, 0.728 ms.",
+      "Resultados medidos": "Hill Climbing simple: valor 4 en C, 5 evaluaciones, 4.308 ms; Hill Climbing con laterales: valor 4 en I, 6 evaluaciones, 0.71 ms; Hill Climbing con reinicios: valor 8 en H, 16 evaluaciones, 0.785 ms.",
       "Algoritmo favorecido": "Hill Climbing con reinicios (valor objetivo = 8).",
       "Justificación": "Hill Climbing con reinicios repite la búsqueda desde estados aleatorios y conserva la mejor solución, lo que reduce el riesgo de quedar en un óptimo local.",
       "Limitaciones del hallazgo": "Resultado de una sola instancia: no se generaliza a otros grafos ni tamaños. Con problemas pequeños, las diferencias de milisegundos y kilobytes dependen del equipo y del intérprete. Los algoritmos estocásticos se ejecutaron con una sola semilla; otra semilla puede cambiar el resultado. Algunas ejecuciones terminaron en un óptimo local, no en el óptimo global."
@@ -895,14 +928,14 @@
         ]
       },
       "Tiempo (ms)": {
-        "Hill Climbing simple": 0.281,
-        "Hill Climbing con laterales": 0.304,
-        "Hill Climbing con reinicios": 0.728
+        "Hill Climbing simple": 4.308,
+        "Hill Climbing con laterales": 0.71,
+        "Hill Climbing con reinicios": 0.785
       },
       "Memoria (KB)": {
         "Hill Climbing simple": 5.8,
         "Hill Climbing con laterales": 6.9,
-        "Hill Climbing con reinicios": 13.0
+        "Hill Climbing con reinicios": 13.1
       }
     }
   },

@@ -212,13 +212,14 @@ textarea { width: 100%; min-height: 90px; font-family: var(--mono); font-size: .
 .kpi .valor { font-size: 1.25rem; font-weight: 700; color: var(--primario-oscuro); margin-top: 4px; }
 .kpi.destacado { background: linear-gradient(135deg, var(--primario), #0ea5e9); border: 0; color: #fff; }
 .kpi.destacado .titulo { color: rgba(255, 255, 255, .8); } .kpi.destacado .valor { color: #fff; }
-.regla { display: grid; grid-template-columns: 54px 110px 1fr 1fr 90px; gap: 10px; align-items: start;
+.regla { display: grid; grid-template-columns: 54px 100px 1fr 1fr 1fr 86px; gap: 10px; align-items: start;
   padding: 10px 12px; border-radius: 10px; font-size: .82rem; transition: background 400ms, box-shadow 400ms; }
 .regla + .regla { border-top: 1px solid #eef1f6; }
 .regla .id { font-weight: 800; color: var(--primario-oscuro); }
 .regla.activada { background: var(--exito-suave); }
 .regla.disparando { animation: disparo 900ms ease; }
 @keyframes disparo { 0% { box-shadow: 0 0 0 0 rgba(5, 150, 105, .5); background: #c8f3df; } 100% { box-shadow: 0 0 0 12px rgba(5, 150, 105, 0); } }
+.regla .fundamento-regla { font-size: .78rem; color: var(--texto-suave); }
 .regla .estado-regla { font-weight: 700; color: var(--texto-suave); }
 .regla.activada .estado-regla { color: var(--exito); }
 @media (max-width: 960px) { .regla { grid-template-columns: 50px 1fr; } .regla > :nth-child(n+3) { grid-column: 2; } }

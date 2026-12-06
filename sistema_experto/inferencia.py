@@ -96,6 +96,34 @@ def _sin_recomendacion(m: MemoriaTrabajo) -> bool:
     return not m.recomendados
 
 
+# Fundamento técnico y fuente de cada regla, mostrados en la interfaz y en el reporte.
+FUNDAMENTOS = {
+    "C1": ("BFS y DFS solo requieren la lista de vecinos, inicio y objetivo.", "Cormen et al. (2022)"),
+    "C2": ("Una regla no puede dispararse sin hechos verificables; se solicita el dato ausente.", "Russell & Norvig (2021)"),
+    "C3": ("UCS es óptima con costos no negativos; sin costos se asume 1 y se informa.", "Dijkstra (1959); Felner (2011)"),
+    "C4": ("Costos negativos invalidan la optimalidad de UCS y A*.", "Cormen et al. (2022)"),
+    "C5": ("Greedy usa solo h(n); la heurística debe ser completa y h(meta) = 0.", "Doran & Michie (1966)"),
+    "C6": ("A* combina g(n) y h(n) y requiere costos no negativos.", "Hart et al. (1968)"),
+    "C7": ("Una búsqueda informada sin h(n) válida no es ejecutable.", "Pearl (1984); Russell & Norvig (2021)"),
+    "C8": ("HC evalúa una función de estados o movimientos, no requiere heurística de grafo.", "Selman & Gomes (2006)"),
+    "C9": ("El GA necesita dominio y función objetivo propios, no un grafo de rutas.", "Mitchell (1998)"),
+    "C10": ("El GA no se aplica a problemas de caminos sin esquema 4.5.", "Goldberg (1989)"),
+    "C11": ("La ausencia de camino es un hecho del grafo; debe reportarse, no silenciarse.", "Moore (1959)"),
+    "P1": ("BFS explora por niveles y minimiza aristas cuando el costo es unitario.", "Moore (1959)"),
+    "P2": ("DFS se usa como contraste de BFS: no garantiza la ruta más corta.", "Tarjan (1972)"),
+    "P3": ("UCS minimiza el costo acumulado cuando los pesos varían.", "Dijkstra (1959)"),
+    "P4": ("Con h admisible, A* conserva la optimalidad y suele expandir menos que UCS.", "Hart et al. (1968)"),
+    "P5": ("Una heurística no admisible hace perder la garantía a Greedy y A*.", "Pearl (1984)"),
+    "P6": ("Comparar Greedy con A* aísla el efecto de ignorar g(n).", "Doran & Michie (1966); Hart et al. (1968)"),
+    "P7": ("En laberintos, Manhattan es admisible y consistente con cuatro movimientos.", "Lee (1961)"),
+    "P8": ("Sin heurística, UCS es la única técnica óptima por costo.", "Russell & Norvig (2021)"),
+    "P9": ("La función de evaluación local del movimiento no equivale al costo acumulado.", "Selman & Gomes (2006)"),
+    "P10": ("Los laterales permiten cruzar mesetas; los reinicios reducen óptimos locales.", "Selman & Gomes (2006)"),
+    "P11": ("GA y HC se comparan solo con igual función objetivo y presupuesto.", "Mitchell (1998)"),
+    "P12": ("La optimización local se contrasta con una metaheurística poblacional.", "Goldberg (1989); Mitchell (1998)"),
+}
+
+
 # =========================================================================== base de conocimientos
 def base_de_conocimientos() -> List[Regla]:
     """Devuelve todas las reglas de producción del sistema."""
@@ -103,7 +131,8 @@ def base_de_conocimientos() -> List[Regla]:
 
     def regla(id_: str, tipo: str, si: str, entonces: str,
               cuando: Callable[[MemoriaTrabajo], bool], accion: Callable[[MemoriaTrabajo], None]) -> None:
-        reglas.append(Regla(id_, tipo, si, entonces, cuando, accion))
+        fundamento, referencia = FUNDAMENTOS[id_]
+        reglas.append(Regla(id_, tipo, si, entonces, cuando, accion, fundamento, referencia))
 
     # ------------------------------------------------------------ compatibilidad
     regla("C1", "compatibilidad",

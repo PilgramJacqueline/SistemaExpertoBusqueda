@@ -305,8 +305,8 @@
         }
       ],
       "iteraciones": 30,
-      "tiempo_ms": 15.558499988401309,
-      "memoria_kb": 56.0595703125,
+      "tiempo_ms": 176.73549999017268,
+      "memoria_kb": 56.1220703125,
       "parametros": {
         "modo": "maximizar",
         "poblacion": 10,
@@ -852,6 +852,17 @@
           "mejor": "x=8"
         }
       ],
+      "verificacion": {
+        "verificado": true,
+        "comprobaciones": {
+          "Traza registrada": true,
+          "Condición de terminación": true,
+          "Tiempo y memoria medidos": true,
+          "Evaluaciones contabilizadas": true,
+          "Mejor valor registrado": true,
+          "Configuración reproducible": true
+        }
+      },
       "mejor_solucion": "x=8",
       "mejor_valor": 12.0,
       "recorrido": [
@@ -1495,8 +1506,8 @@
         }
       ],
       "iteraciones": 10,
-      "tiempo_ms": 1.6343000024789944,
-      "memoria_kb": 21.26171875,
+      "tiempo_ms": 4.480500007048249,
+      "memoria_kb": 21.38671875,
       "parametros": {
         "modo": "maximizar",
         "evaluacion": "paisaje",
@@ -1789,6 +1800,17 @@
           "corrida": 6
         }
       ],
+      "verificacion": {
+        "verificado": true,
+        "comprobaciones": {
+          "Traza registrada": true,
+          "Condición de terminación": true,
+          "Tiempo y memoria medidos": true,
+          "Evaluaciones contabilizadas": true,
+          "Mejor valor registrado": true,
+          "Configuración reproducible": true
+        }
+      },
       "mejor_solucion": "x=8",
       "mejor_valor": 12.0,
       "recorrido": [
@@ -1909,7 +1931,7 @@
         }
       ],
       "iteraciones": 3,
-      "tiempo_ms": 0.440500007243827,
+      "tiempo_ms": 0.5996000109007582,
       "memoria_kb": 8.421875,
       "parametros": {
         "modo": "maximizar",
@@ -1982,6 +2004,17 @@
           "corrida": 1
         }
       ],
+      "verificacion": {
+        "verificado": true,
+        "comprobaciones": {
+          "Traza registrada": true,
+          "Condición de terminación": true,
+          "Tiempo y memoria medidos": true,
+          "Evaluaciones contabilizadas": true,
+          "Mejor valor registrado": true,
+          "Configuración reproducible": true
+        }
+      },
       "mejor_solucion": "x=3",
       "mejor_valor": 9.0,
       "recorrido": [
@@ -2019,7 +2052,7 @@
         "Iteraciones/generaciones": 30,
         "Evaluaciones": 310,
         "Reinicios": 0,
-        "Tiempo (ms)": 15.558,
+        "Tiempo (ms)": 176.735,
         "Memoria (KB)": 56.1,
         "Óptimo global": "Sí",
         "Terminación": "Límite de generaciones alcanzado (30)"
@@ -2031,8 +2064,8 @@
         "Iteraciones/generaciones": 10,
         "Evaluaciones": 27,
         "Reinicios": 5,
-        "Tiempo (ms)": 1.634,
-        "Memoria (KB)": 21.3,
+        "Tiempo (ms)": 4.481,
+        "Memoria (KB)": 21.4,
         "Óptimo global": "Sí",
         "Terminación": "Óptimo local: ningún vecino mejora el valor actual; reinicios agotados (5)"
       },
@@ -2043,7 +2076,7 @@
         "Iteraciones/generaciones": 3,
         "Evaluaciones": 5,
         "Reinicios": 0,
-        "Tiempo (ms)": 0.441,
+        "Tiempo (ms)": 0.6,
         "Memoria (KB)": 8.4,
         "Óptimo global": "No",
         "Terminación": "Óptimo local: ningún vecino mejora el valor actual"
@@ -2068,7 +2101,7 @@
     ],
     "conclusion": {
       "Criterio prioritario": "mejor valor de la función objetivo (maximizar).",
-      "Resultados medidos": "Algoritmo genético: valor 12 en x=8, 310 evaluaciones, 15.558 ms; Hill Climbing con reinicios: valor 12 en x=8, 27 evaluaciones, 1.634 ms; Hill Climbing simple: valor 9 en x=3, 5 evaluaciones, 0.441 ms.",
+      "Resultados medidos": "Algoritmo genético: valor 12 en x=8, 310 evaluaciones, 176.735 ms; Hill Climbing con reinicios: valor 12 en x=8, 27 evaluaciones, 4.481 ms; Hill Climbing simple: valor 9 en x=3, 5 evaluaciones, 0.6 ms.",
       "Algoritmo favorecido": "Empate entre Algoritmo genético, Hill Climbing con reinicios (valor objetivo = 12); no hay un ganador único.",
       "Justificación": "Algoritmo genético mantiene una población de soluciones y las recombina, de modo que explora varias regiones del dominio a la vez. Hill Climbing con reinicios repite la búsqueda desde estados aleatorios y conserva la mejor solución, lo que reduce el riesgo de quedar en un óptimo local.",
       "Limitaciones del hallazgo": "Resultado de una sola instancia: no se generaliza a otros grafos ni tamaños. Con problemas pequeños, las diferencias de milisegundos y kilobytes dependen del equipo y del intérprete. Los algoritmos estocásticos se ejecutaron con una sola semilla; otra semilla puede cambiar el resultado. Algunas ejecuciones terminaron en un óptimo local, no en el óptimo global."
@@ -2141,13 +2174,13 @@
         ]
       },
       "Tiempo (ms)": {
-        "Algoritmo genético": 15.558,
-        "Hill Climbing con reinicios": 1.634,
-        "Hill Climbing simple": 0.441
+        "Algoritmo genético": 176.735,
+        "Hill Climbing con reinicios": 4.481,
+        "Hill Climbing simple": 0.6
       },
       "Memoria (KB)": {
         "Algoritmo genético": 56.1,
-        "Hill Climbing con reinicios": 21.3,
+        "Hill Climbing con reinicios": 21.4,
         "Hill Climbing simple": 8.4
       }
     }
