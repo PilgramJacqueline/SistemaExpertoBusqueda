@@ -60,7 +60,7 @@ def main() -> None:
                 escritor.writeheader()
                 escritor.writerows(r["traza"])
         favorecido = resultado["comparacion"]["conclusion"]["Algoritmo favorecido"]
-        print(f"{archivo}: {plan['experimento_sugerido']} → {favorecido}")
+        print(f"{archivo}: {plan['experimento_sugerido']} -> {favorecido}")
     print(f"Evidencias guardadas en {salida}")
 
 
