@@ -96,7 +96,7 @@ async function subir(archivo) {
 
 function recibirArchivo(archivo) {
   Object.assign(estado, { archivo, respuestas: {}, proceso: null, experimento: null, ejecuciones: [], activa: -1,
-    algoritmos: new Set() });
+    algoritmos: new Set(), analisis: null });
   ["contenido-inferencia", "contenido-ejecucion", "contenido-comparacion", "contenido-preguntas"].forEach((id) => $(id).replaceChildren());
   const vista = $("vista-archivo");
   const bytes = new Blob([archivo.texto || ""]).size;
@@ -105,8 +105,11 @@ function recibirArchivo(archivo) {
       el("span", { class: "insignia primaria" }, archivo.nombre),
       el("span", { class: "insignia" }, `${bytes} bytes`),
       archivo.error ? el("span", { class: "insignia roja" }, "No se pudo leer") : el("span", { class: "insignia verde" }, "Archivo recibido")),
-    archivo.error ? el("div", { class: "estado estado-error" }, el("span", { class: "icono" }, "✕"), archivo.error) : null,
+    archivo.error ? el("div", { class: "estado estado-error" }, el("span", { class: "icono" }, "✕"), archivo.error) : "",
     el("pre", { class: "json", html: jsonColoreado(archivo.texto || "") }),
+    el("div", { class: "acciones" },
+      el("button", { class: "boton boton-primario", type: "button", onclick: continuarAValidacion },
+        "Continuar a la validación →")),
   );
   if (archivo.error) {
     habilitarHasta(2);
@@ -117,7 +120,13 @@ function recibirArchivo(archivo) {
     avisar("El archivo tiene errores: revisa el módulo 2.");
     return;
   }
-  consultar(true);
+  // Se analiza en segundo plano, pero no se cambia de módulo hasta que el usuario pulse "Continuar".
+  estado.analisis = consultar();
+}
+
+async function continuarAValidacion() {
+  await estado.analisis;
+  irA(2);
 }
 
 // =========================================================================== módulos 2-4 (consulta al servidor)
